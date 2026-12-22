@@ -33,7 +33,6 @@
     };
   </script>
   <style>
-    /* Custom subtle scrollbar for Kanban, tables & dropdowns */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -73,32 +72,37 @@
         </div>
       </div>
 
-      <!-- Controls: Scoped Identity Pill, Share Links, Export CSV, New Opportunity -->
+      <!-- Controls: Scoped Identity Pill, Share Links (Admin Only), Export Audit CSV, New Opportunity -->
       <div class="flex flex-wrap items-center gap-2">
         <!-- Active Session / Portal Identity Pill -->
         <div id="activeSessionBadge" class="flex items-center gap-2 bg-slate-900/95 border border-slate-700 rounded-lg px-3 py-1.5">
           <span id="sessionRoleDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <div class="text-xs">
-            <span class="text-slate-400">Portal:</span>
+            <span class="text-slate-400">Workspace:</span>
             <strong id="sessionOrgLabel" class="text-white ml-1">Channel / SE Admin</strong>
           </div>
+          <!-- Switch/Login button: ONLY visible to Admin -->
           <button id="openAccessGateBtn" type="button" class="ml-1.5 text-[11px] font-semibold text-[#ff6b00] hover:text-orange-300 underline cursor-pointer">
-            Switch / Login
+            Switch Workspace
           </button>
+          <span id="lockedBadgePill" class="hidden ml-1 inline-flex items-center gap-1 text-[10px] font-semibold bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">
+            <i data-lucide="lock" class="w-2.5 h-2.5 text-[#ff6b00]"></i>
+            Locked
+          </span>
         </div>
 
-        <!-- Share Public / Partner Links Button -->
+        <!-- Share Public / Partner Links Button (Admin Only) -->
         <button id="openShareLinksBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer">
           <i data-lucide="share-2" class="w-4 h-4 text-[#ff6b00]"></i>
           Share Portal Links
         </button>
 
-        <!-- Export CSV -->
+        <!-- Export Full Audit & Stage Report CSV -->
         <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer">
           <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
           </svg>
-          Export CSV
+          Export Final Audit Report
         </button>
 
         <!-- + New Opportunity -->
@@ -111,18 +115,15 @@
       </div>
     </div>
 
-    <!-- Strict Data Isolation Banner (shown when logged in as a specific Partner or Distributor) -->
+    <!-- Strict Data Isolation Banner (shown when logged in as a specific Partner or Distributor; NO Admin Switch link exposed) -->
     <div id="partnerScopeBanner" class="hidden bg-[#ff6b00]/15 border-t border-[#ff6b00]/30 px-4 py-1.5">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-orange-200">
         <span class="flex items-center gap-1.5">
-          <i data-lucide="lock" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
           <span>
-            <strong class="text-white">Isolated <span id="scopeRoleTypeLabel">Partner</span> Workspace:</strong> Data is strictly filtered to <strong id="partnerScopeName" class="text-[#ff6b00]"></strong>. Other partners and distributors cannot view your opportunities.
+            <strong class="text-white">Dedicated <span id="scopeRoleTypeLabel">Partner</span> Portal:</strong> Strictly locked to <strong id="partnerScopeName" class="text-[#ff6b00]"></strong>. Switching accounts is disabled; all stage edits and dated comments are automatically audited.
           </span>
         </span>
-        <button id="switchAdminQuickBtn" type="button" class="underline hover:text-white font-medium cursor-pointer">
-          Channel Admin Login
-        </button>
       </div>
     </div>
   </header>
@@ -136,9 +137,8 @@
       <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
     </div>
 
-    <!-- 2. KPI Summary Cards -->
+    <!-- KPI Summary Cards -->
     <section aria-label="Pipeline KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- KPI 1: Total Pipeline Value -->
       <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pipeline Value</span>
@@ -150,7 +150,6 @@
         </div>
       </div>
 
-      <!-- KPI 2: Active Demos -->
       <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Demos</span>
@@ -166,7 +165,6 @@
         </div>
       </div>
 
-      <!-- KPI 3: Active POCs -->
       <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active POCs</span>
@@ -182,7 +180,6 @@
         </div>
       </div>
 
-      <!-- KPI 4: Opportunities & Win Rate -->
       <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Opportunities &amp; Win Rate</span>
@@ -197,15 +194,14 @@
             <span id="kpiTotalOpps" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
             <span id="kpiWinRateBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0% Win Rate</span>
           </div>
-          <p id="kpiClosingSub" class="text-xs text-slate-500 mt-1">0 closing this quarter</p>
+          <p id="kpiClosingSub" class="text-xs text-slate-500 mt-1">0 closing in next 90 days</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Filter, Search & View Toggle Bar -->
+    <!-- Filter, Search & View Toggle Bar -->
     <section class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-sm space-y-3">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-        <!-- Search & Dropdowns -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 flex-1">
           <!-- Search Input -->
           <div class="relative">
@@ -215,14 +211,14 @@
             <input id="searchInput" type="text" placeholder="Search customer, owner, city..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
           </div>
 
-          <!-- Filter by Partner (hidden/locked when logged in as a Partner) -->
+          <!-- Filter by Partner (hidden when logged in as a Partner) -->
           <div id="partnerFilterWrapper">
             <select id="partnerFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
               <option value="ALL">Partner: All Partners</option>
             </select>
           </div>
 
-          <!-- Filter by Distributor (hidden/locked when logged in as a Distributor) -->
+          <!-- Filter by Distributor (hidden when logged in as a Distributor) -->
           <div id="distributorFilterWrapper">
             <select id="distributorFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
               <option value="ALL">Distributor: All</option>
@@ -263,7 +259,7 @@
           </div>
         </div>
 
-        <!-- View Mode Toggle & Reset -->
+        <!-- View Mode Toggle (Table / Kanban / Final Audit Report) & Reset -->
         <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
           <button id="resetFiltersBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 px-2.5 py-2 rounded-lg hover:bg-slate-100 transition cursor-pointer">
             Clear Filters
@@ -274,7 +270,7 @@
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
-              Table
+              Pipeline
             </button>
             <button id="kanbanViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -282,12 +278,16 @@
               </svg>
               Kanban
             </button>
+            <button id="reportViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <i data-lucide="file-check-2" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+              Final Report &amp; Audit
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4A. Table View Container -->
+    <!-- 4A. Pipeline Table View Container -->
     <section id="tableViewContainer" class="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -299,16 +299,13 @@
               <th class="py-3.5 px-4">Stage &amp; Timeline</th>
               <th class="py-3.5 px-4 text-right">Deal Value</th>
               <th class="py-3.5 px-4">Stakeholders (Partner &amp; Netskope)</th>
-              <th class="py-3.5 px-4">Latest Milestone</th>
+              <th class="py-3.5 px-4">Stage Comments (Dated)</th>
               <th class="py-3.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-            <!-- Populated dynamically via JS -->
-          </tbody>
+          <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
         </table>
       </div>
-      <!-- Empty State -->
       <div id="tableEmptyState" class="hidden py-12 px-4 text-center">
         <p class="text-sm font-semibold text-slate-700">No opportunities match your current portal view or filters.</p>
         <p class="text-xs text-slate-500 mt-1">Click "+ New Opportunity" to register a deal or clear active search filters.</p>
@@ -317,7 +314,28 @@
 
     <!-- 4B. Kanban Board Container -->
     <section id="kanbanViewContainer" class="hidden overflow-x-auto pb-4">
-      <div id="kanbanColumnsGrid" class="flex gap-4 min-w-max">
+      <div id="kanbanColumnsGrid" class="flex gap-4 min-w-max"></div>
+    </section>
+
+    <!-- 4C. Final Report & Full Stage Comment Audit View Container -->
+    <section id="reportViewContainer" class="hidden space-y-4">
+      <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Final Opportunity Report &amp; Stage-Wise Comment Audit Log</h2>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-[#ff6b00]">Immutable Audit Trail</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Displays all opportunities along with their complete chronological stage transitions, dated stage comments, field-level edit history, and author attribution.
+          </p>
+        </div>
+        <button type="button" id="reportExportCsvBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#0b132b] hover:bg-slate-800 text-white shadow-sm transition cursor-pointer shrink-0">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+          Download Full Audit CSV
+        </button>
+      </div>
+
+      <div id="finalReportCardsList" class="space-y-4">
         <!-- Populated dynamically via JS -->
       </div>
     </section>
@@ -328,25 +346,24 @@
   <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-auto">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
-        Netskope India Partner &amp; Distributor Enablement &bull; Scoped Pipeline &amp; Demo/POC Tracker
+        Netskope India Partner &amp; Distributor Enablement &bull; Scoped Pipeline &amp; Audited Stage Tracker
       </div>
       <div class="flex items-center gap-4">
         <span id="lastSavedIndicator" class="text-slate-400">Saved locally in browser</span>
-        <button id="resetDemoDataBtn" type="button" class="text-slate-500 hover:text-rose-600 underline font-medium cursor-pointer">
+        <button id="resetDemoDataBtn" type="button" class="hidden text-slate-500 hover:text-rose-600 underline font-medium cursor-pointer">
           Reset Demo Data
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL 1: New / Edit Opportunity Modal -->
+  <!-- MODAL 1: New / Edit Opportunity Modal (with Stage Comment & Date logging) -->
   <div id="newOppModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-6">
-      <!-- Modal Header -->
       <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
         <div>
           <h2 id="oppModalTitle" class="text-base sm:text-lg font-bold">Register New Partner Opportunity</h2>
-          <p id="oppModalSubtitle" class="text-xs text-slate-300">Log customer details, distributor routing, timeline dates, stakeholders, and Netskope product scope</p>
+          <p id="oppModalSubtitle" class="text-xs text-slate-300">All stage updates and comments are permanently logged with date &amp; user audit trail</p>
         </div>
         <button type="button" data-close-modal="newOppModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -355,7 +372,6 @@
         </button>
       </div>
 
-      <!-- Modal Form -->
       <form id="newOppForm" class="p-6 space-y-5 max-h-[84vh] overflow-y-auto">
         <input type="hidden" id="editingOppId" value="" />
 
@@ -363,29 +379,26 @@
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2.5">1. Partner, Distributor &amp; Customer Account</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <!-- Partner Name -->
+            <!-- Partner Selection Dropdown (Strictly Protechmanize, Essenvison, Teams Computer, Xploreteq) -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Organization *</label>
-              <input id="oppPartnerInput" list="partnerSuggestions" required placeholder="e.g., Gicel, Innovate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
-              <datalist id="partnerSuggestions">
-                <option value="Gicel"></option>
-                <option value="Innovate"></option>
-                <option value="TechSecure India"></option>
-                <option value="CloudEdge Solutions"></option>
-              </datalist>
+              <select id="oppPartnerInput" required class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+                <option value="">-- Select Partner --</option>
+                <option value="Protechmanize">Protechmanize</option>
+                <option value="Essenvison">Essenvison</option>
+                <option value="Teams Computer">Teams Computer</option>
+                <option value="Xploreteq">Xploreteq</option>
+              </select>
             </div>
 
-            <!-- Distributor Selection Dropdown -->
+            <!-- Distributor Selection Dropdown (Strictly RAH Infotech, Infow, Ivalue) -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Distributor *</label>
               <select id="oppDistributorInput" required class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
                 <option value="">-- Select Distributor --</option>
-                <option value="Redington India">Redington India</option>
-                <option value="Ingram Micro India">Ingram Micro India</option>
-                <option value="Exclusive Networks India">Exclusive Networks India</option>
-                <option value="Savex Technologies">Savex Technologies</option>
-                <option value="Rah Infotech">Rah Infotech</option>
-                <option value="Direct / No Distributor">Direct / No Distributor</option>
+                <option value="RAH Infotech">RAH Infotech</option>
+                <option value="Infow">Infow</option>
+                <option value="Ivalue">Ivalue</option>
               </select>
             </div>
 
@@ -416,10 +429,9 @@
         <!-- Section 2: Interactive Multi-Select Dropdown for Netskope Solution Offering -->
         <div>
           <label class="block text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-1.5">
-            2. Netskope Solution Offering * (Click dropdown to select one or more products)
+            2. Netskope Solution Offering * (Select one or more products from dropdown)
           </label>
           <div id="solutionDropdownContainer" class="relative">
-            <!-- Dropdown Trigger Button -->
             <button
               type="button"
               id="solutionDropdownTrigger"
@@ -437,12 +449,10 @@
               </div>
             </button>
 
-            <!-- Dropdown Menu Panel -->
             <div
               id="solutionDropdownMenu"
               class="hidden absolute left-0 right-0 mt-1.5 z-40 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden"
             >
-              <!-- Search & Select All / Clear Header -->
               <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <input
                   type="text"
@@ -464,10 +474,7 @@
                 </div>
               </div>
 
-              <!-- Scrollable Options List -->
-              <div id="solutionsDropdownList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 p-1.5">
-                <!-- Populated dynamically from NETSKOPE_PRODUCTS -->
-              </div>
+              <div id="solutionsDropdownList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 p-1.5"></div>
             </div>
           </div>
           <p id="solutionErrorMsg" class="hidden text-xs text-rose-600 mt-1 font-medium">Please select at least one Netskope product from the Solution Offering dropdown.</p>
@@ -477,25 +484,18 @@
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2">3. Stakeholder Mapping (Partner &amp; Netskope Owners)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-            <!-- Partner Sales Name -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Sales Name *</label>
               <input id="oppPartnerSalesInput" type="text" required placeholder="e.g., Rajesh Verma" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- Partner Presales Name -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Presales Name *</label>
               <input id="oppPartnerPresalesInput" type="text" required placeholder="e.g., Siddharth Menon" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- Netskope Sales Name -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Netskope Sales Name *</label>
               <input id="oppNetskopeSalesInput" type="text" required placeholder="e.g., Vikramaditya Rao" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- Assigned Netskope SE -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Netskope SE Name *</label>
               <input id="oppSeInput" type="text" required placeholder="e.g., Mukesh" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
@@ -507,7 +507,6 @@
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2">4. Stage, Opportunity Timeline &amp; Sizing</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            <!-- Current Stage -->
             <div class="lg:col-span-1">
               <label class="block text-xs font-semibold text-slate-700 mb-1">Current Stage *</label>
               <select id="oppStageInput" required class="w-full px-2.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]">
@@ -522,26 +521,18 @@
                 <option value="Closed Lost">Closed Lost</option>
               </select>
             </div>
-
-            <!-- Opportunity Start Date -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Opportunity Start Date *</label>
               <input id="oppStartDateInput" type="date" required class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- Target Closing Date -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Target Closing Date *</label>
               <input id="oppCloseDateInput" type="date" required class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- Estimated Deal Value (₹ Lakhs) -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Deal Value (₹ Lakhs) *</label>
               <input id="oppValueInput" type="number" step="0.5" min="1" required placeholder="e.g., 75" class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
             </div>
-
-            <!-- User Count -->
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">User Count *</label>
               <input id="oppUsersInput" type="number" min="25" required placeholder="e.g., 2000" class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
@@ -549,10 +540,24 @@
           </div>
         </div>
 
-        <!-- Initial Status Note (shown when creating new opportunity) -->
-        <div id="initialNoteWrapper">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Status Note / Demo or POC Scope *</label>
-          <textarea id="oppNoteInput" rows="2" required placeholder="e.g., Customer evaluating SkopeAI, Next Gen SWG & Endpoint DLP for 2,000 users; Demo scheduled for next week." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]"></textarea>
+        <!-- Section 5: Stage Comment & Comment Date (Always required for Create AND Edit so every stage update is documented & audited) -->
+        <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="stageCommentSectionTitle" class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00]">
+                5. Stage Comment &amp; Audit Date * (Recorded in Final Report)
+              </h3>
+              <p class="text-[11px] text-slate-600">Every stage entry or edit is logged with its stage name, date, and full change history.</p>
+            </div>
+            <div class="sm:w-44">
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">Comment / Milestone Date *</label>
+              <input id="oppCommentDateInput" type="date" required class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
+            </div>
+          </div>
+          <div>
+            <label id="oppNoteLabel" class="block text-xs font-semibold text-slate-700 mb-1">Stage Comment / Update Summary *</label>
+            <textarea id="oppNoteInput" rows="2" required placeholder="Enter detailed stage notes (e.g., Demo scope, POC success criteria, commercial status, or reason for edit)..." class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]"></textarea>
+          </div>
         </div>
 
         <!-- Form Actions -->
@@ -568,10 +573,9 @@
     </div>
   </div>
 
-  <!-- DRAWER / MODAL 2: Log Update & Activity Timeline -->
+  <!-- DRAWER / MODAL 2: Stage Comments & Full Audit Log Drawer -->
   <div id="activityModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end">
     <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col border-l border-slate-200">
-      <!-- Drawer Header -->
       <div class="bg-[#0b132b] text-white px-6 py-4 flex items-start justify-between border-b-2 border-[#ff6b00]">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -598,24 +602,20 @@
 
       <!-- Stakeholder & Product Summary Strip inside Drawer -->
       <div class="bg-slate-100 border-b border-slate-200 px-6 py-3 space-y-2.5">
-        <div id="drawerStakeholdersGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-          <!-- Populated dynamically -->
-        </div>
-        <div id="drawerSolutionsRow" class="flex flex-wrap gap-1 pt-1 border-t border-slate-200/80">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="drawerStakeholdersGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+        <div id="drawerSolutionsRow" class="flex flex-wrap gap-1 pt-1 border-t border-slate-200/80"></div>
       </div>
 
-      <!-- Post New Status Update Form -->
+      <!-- Post New Stage Comment Form -->
       <form id="addActivityForm" class="p-5 bg-slate-50 border-b border-slate-200 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Log Demo / POC Update</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Add Stage Comment &amp; Date (Audited)</span>
           <span id="drawerCurrentStageBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">Stage</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Update Stage (Optional)</label>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Stage *</label>
             <select id="drawerStageSelect" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]">
               <option value="Lead / Discovery">Lead / Discovery</option>
               <option value="Demo Scheduled">Demo Scheduled</option>
@@ -629,40 +629,45 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Milestone Type / Date</label>
-            <input id="drawerMilestoneInput" type="text" placeholder="e.g., Demo Done / POC Kickoff Dec 28" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Comment Date *</label>
+            <input id="drawerDateInput" type="date" required class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Milestone Title</label>
+            <input id="drawerMilestoneInput" type="text" placeholder="e.g., POC Sign-Off" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Activity / Technical Note *</label>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Stage Comment / Technical Update *</label>
           <textarea id="drawerNoteInput" rows="2" required placeholder="e.g., Completed AICC end-to-end demo; customer appreciated depth of product. Scheduling POC next." class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]"></textarea>
         </div>
 
         <div class="flex justify-end">
           <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0b132b] hover:bg-slate-800 text-white rounded-lg shadow-sm cursor-pointer">
-            Post Update to Timeline
+            Log Comment to Audit Trail
           </button>
         </div>
       </form>
 
-      <!-- Activity Timeline List -->
+      <!-- Chronological Stage Comments & Audit Trail -->
       <div class="flex-1 p-6 overflow-y-auto">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Activity &amp; Milestone History</h3>
-        <div id="drawerTimelineList" class="space-y-4 border-l-2 border-slate-200 ml-2 pl-4">
-          <!-- Populated dynamically via JS -->
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Chronological Stage Comments &amp; Field Change Audit</h3>
+          <span class="text-[11px] text-slate-400">Included in Final Report</span>
         </div>
+        <div id="drawerTimelineList" class="space-y-4 border-l-2 border-slate-200 ml-2 pl-4"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Portal Access Gate (Partner / Distributor / Channel Admin Login) -->
+  <!-- MODAL 3: Admin-Only Workspace Switcher (Inaccessible to Partner / Distributor sessions) -->
   <div id="accessGateModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
       <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">Select Scoped Portal Workspace</h2>
-          <p class="text-xs text-slate-300">Strict data isolation ensures each Partner &amp; Distributor only views their own pipeline</p>
+          <h2 class="text-base sm:text-lg font-bold">Admin Workspace Switcher</h2>
+          <p class="text-xs text-slate-300">Only Netskope Channel / SE Admins can switch across Partner &amp; Distributor workspaces</p>
         </div>
         <button type="button" data-close-modal="accessGateModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -673,39 +678,35 @@
 
       <form id="accessGateForm" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. Portal Role Type *</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. Target Workspace View *</label>
           <div class="grid grid-cols-3 gap-2">
             <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
-              <input type="radio" name="gateRoleType" value="partner" checked class="text-[#ff6b00] focus:ring-[#ff6b00]" />
-              Partner
+              <input type="radio" name="gateRoleType" value="admin" checked class="text-[#ff6b00] focus:ring-[#ff6b00]" />
+              Netskope Admin
+            </label>
+            <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
+              <input type="radio" name="gateRoleType" value="partner" class="text-[#ff6b00] focus:ring-[#ff6b00]" />
+              Partner Preview
             </label>
             <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
               <input type="radio" name="gateRoleType" value="distributor" class="text-[#ff6b00] focus:ring-[#ff6b00]" />
-              Distributor
-            </label>
-            <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
-              <input type="radio" name="gateRoleType" value="admin" class="text-[#ff6b00] focus:ring-[#ff6b00]" />
-              Netskope Admin
+              Disti Preview
             </label>
           </div>
         </div>
 
-        <!-- Partner / Distributor Organization Selector -->
-        <div id="gateOrgSelectWrapper">
-          <label id="gateOrgLabel" class="block text-xs font-semibold text-slate-700 mb-1">2. Select Partner Organization *</label>
-          <select id="gateOrgSelect" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]">
-            <!-- Populated dynamically -->
-          </select>
+        <div id="gateOrgSelectWrapper" class="hidden">
+          <label id="gateOrgLabel" class="block text-xs font-semibold text-slate-700 mb-1">2. Select Organization *</label>
+          <select id="gateOrgSelect" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]"></select>
         </div>
 
-        <!-- Admin PIN Box (shown only when Netskope Admin is chosen) -->
-        <div id="gateAdminPinWrapper" class="hidden bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+        <div id="gateAdminPinWrapper" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
           <div class="flex items-center justify-between">
-            <label for="gateAdminPinInput" class="text-xs font-semibold text-slate-700">Netskope Channel / SE Admin PIN *</label>
-            <span class="text-[11px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded">Demo PIN: 2026</span>
+            <label for="gateAdminPinInput" class="text-xs font-semibold text-slate-700">Confirm Netskope Admin PIN *</label>
+            <span class="text-[11px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded">PIN: 2026</span>
           </div>
           <input id="gateAdminPinInput" type="password" placeholder="Enter Admin PIN (2026)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
-          <p id="gatePinError" class="hidden text-xs text-rose-600 font-medium">Incorrect Admin PIN. Use 2026 for Channel / SE Admin access.</p>
+          <p id="gatePinError" class="hidden text-xs text-rose-600 font-medium">Incorrect Admin PIN. Only authorized Netskope Admins may switch workspaces.</p>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2">
@@ -713,20 +714,20 @@
             Cancel
           </button>
           <button type="submit" class="px-5 py-2 text-xs sm:text-sm font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white rounded-lg shadow-sm cursor-pointer">
-            Enter Isolated Workspace
+            Apply Workspace View
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 4: Share Public / Partner / Distributor Portal Links -->
+  <!-- MODAL 4: Share Public / Partner / Distributor Portal Links (Admin Only) -->
   <div id="shareLinksModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-6">
       <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">Shareable Public Portal Links (Scoped Isolation)</h2>
-          <p class="text-xs text-slate-300">Share dedicated URLs with each Partner &amp; Distributor—each link automatically locks visibility to that organization only</p>
+          <h2 class="text-base sm:text-lg font-bold">Shareable Locked Portal Links (Partner &amp; Distributor)</h2>
+          <p class="text-xs text-slate-300">Each Partner &amp; Distributor URL opens in a strictly locked workspace with login-switching disabled</p>
         </div>
         <button type="button" data-close-modal="shareLinksModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -736,39 +737,32 @@
       </div>
 
       <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-        <!-- Info Callout -->
         <div class="bg-orange-50 border border-orange-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
           <div class="font-bold text-[#0b132b] flex items-center gap-1.5">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#ff6b00]"></i>
-            How Public Link Isolation Works
+            <i data-lucide="lock" class="w-4 h-4 text-[#ff6b00]"></i>
+            Strict Role Lock &amp; Audit Guarantee
           </div>
           <p>
-            When you share a Partner link (<code class="bg-white px-1.5 py-0.5 rounded border border-orange-200 text-[11px]">?role=partner&amp;org=Gicel</code>) or Distributor link (<code class="bg-white px-1.5 py-0.5 rounded border border-orange-200 text-[11px]">?role=distributor&amp;org=Redington+India</code>), the portal opens directly into their isolated workspace. Other partners' and distributors' opportunities are hidden and inaccessible without the Netskope Admin PIN.
+            When a Partner or Distributor opens their dedicated URL below, the <strong>Switch Workspace</strong> and <strong>Share Portal Links</strong> controls are completely hidden and locked out. They can only view, create, and edit their own deals, and every stage change or comment is logged with dates in the Final Audit Report.
           </p>
         </div>
 
-        <!-- Partner Links Table -->
+        <!-- Partner Links List -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Partner-Scoped Portal Links</h3>
-          <div id="partnerShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-            <!-- Populated dynamically -->
-          </div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Partner-Locked Portal Links (4 Partners)</h3>
+          <div id="partnerShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
         </div>
 
-        <!-- Distributor Links Table -->
+        <!-- Distributor Links List -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Distributor-Scoped Portal Links</h3>
-          <div id="distributorShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-            <!-- Populated dynamically -->
-          </div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Distributor-Locked Portal Links (3 Distributors)</h3>
+          <div id="distributorShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden"></div>
         </div>
 
         <!-- Netskope Channel Admin Link -->
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Netskope Channel &amp; SE Master Admin Link</h3>
-          <div id="adminShareLinkBox" class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="adminShareLinkBox" class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2"></div>
         </div>
       </div>
     </div>
@@ -778,7 +772,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'netskope_india_partner_disti_portal_v3';
+      const STORAGE_KEY = 'netskope_india_partner_disti_portal_v4';
       const ADMIN_PIN = '2026';
 
       const STAGES = [
@@ -808,25 +802,30 @@
         'Digital Experience Management (DEM)'
       ];
 
-      // Core Distributors in India
-      const DEFAULT_DISTRIBUTORS = [
-        'Redington India',
-        'Ingram Micro India',
-        'Exclusive Networks India',
-        'Savex Technologies',
-        'Rah Infotech',
-        'Direct / No Distributor'
+      // Strictly Approved Partners
+      const APPROVED_PARTNERS = [
+        'Protechmanize',
+        'Essenvison',
+        'Teams Computer',
+        'Xploreteq'
       ];
 
-      // Pre-populated realistic Indian enterprise deals across South, North, and West
+      // Strictly Approved Distributors
+      const APPROVED_DISTRIBUTORS = [
+        'RAH Infotech',
+        'Infow',
+        'Ivalue'
+      ];
+
+      // Pre-populated realistic Indian enterprise deals mapped strictly to the approved Partners & Distributors
       const INITIAL_OPPORTUNITIES = [
         {
-          id: 'OPP-1001',
-          partner: 'Gicel',
-          distributor: 'Redington India',
-          region: 'South',
+          id: 'OPP-2001',
+          partner: 'Essenvison',
+          distributor: 'RAH Infotech',
+          region: 'West',
           customer: 'FinCore Global Services',
-          city: 'Bangalore',
+          city: 'Mumbai',
           partnerSales: 'Rajesh Verma',
           partnerPresales: 'Siddharth Menon',
           netskopeSales: 'Vikramaditya Rao',
@@ -839,35 +838,41 @@
           stage: 'Demo Completed',
           startDate: '2026-12-01',
           closeDate: '2027-02-15',
-          valueLakhs: 85,
+          valueLakhs: 95,
           users: 3200,
           activities: [
             {
               timestamp: '2026-12-20 16:30',
+              commentDate: '2026-12-20',
               author: 'Mukesh (Netskope SE)',
               stageSnapshot: 'Demo Completed',
-              milestone: 'AICC & Guardrails Demo Done',
-              note: 'Demonstrated AICC end-to-end and customer appreciated the depth of the product. Follow-up POC scoping call planned before current subscription expires.'
+              actionType: 'Stage & Comment',
+              milestone: 'AICC & Guardrails Demo Completed',
+              note: 'Demonstrated AICC end-to-end and customer appreciated the depth of the product. Follow-up POC scoping call planned before current subscription expires.',
+              changes: ['Stage: Demo Scheduled → Demo Completed']
             },
             {
               timestamp: '2026-12-10 11:00',
-              author: 'Gicel Sales Team',
+              commentDate: '2026-12-10',
+              author: 'Essenvison (Partner)',
               stageSnapshot: 'Demo Scheduled',
-              milestone: 'Discovery Completed',
-              note: 'Customer looking to govern employee ChatGPT/Copilot usage and prevent source code leakage.'
+              actionType: 'Opportunity Registered',
+              milestone: 'Discovery & Demo Scheduled',
+              note: 'Customer looking to govern employee ChatGPT/Copilot usage and prevent source code leakage across 3,200 users.',
+              changes: ['Initial registration via RAH Infotech']
             }
           ]
         },
         {
-          id: 'OPP-1002',
-          partner: 'Innovate',
-          distributor: 'Exclusive Networks India',
-          region: 'West',
+          id: 'OPP-2002',
+          partner: 'Protechmanize',
+          distributor: 'Ivalue',
+          region: 'South',
           customer: 'Apex Capital & Securities',
-          city: 'Mumbai',
-          partnerSales: 'Neha Kulkarni',
-          partnerPresales: 'Prashant Deshmukh',
-          netskopeSales: 'Amitabh Joshi',
+          city: 'Bangalore',
+          partnerSales: 'Suresh Reddy',
+          partnerPresales: 'Venkat Naidu',
+          netskopeSales: 'Vikramaditya Rao',
           se: 'Mukesh',
           solutions: [
             'Endpoint DLP',
@@ -883,24 +888,30 @@
           activities: [
             {
               timestamp: '2026-12-21 18:15',
-              author: 'Innovate Pre-Sales',
+              commentDate: '2026-12-21',
+              author: 'Protechmanize (Partner)',
               stageSnapshot: 'POC In Progress',
+              actionType: 'Stage & Comment',
               milestone: 'Next Gen Forensics S3 Configured',
-              note: 'Configured AWS S3 bucket for Web, SMTP Email Proxy, and Endpoint DLP forensics. Testing Aadhaar OCR & vertical split detection.'
+              note: 'Configured AWS S3 bucket for Web, SMTP Email Proxy, and Endpoint DLP forensics. Testing Aadhaar OCR & vertical split detection.',
+              changes: ['Stage: POC Requested → POC In Progress']
             },
             {
               timestamp: '2026-12-05 14:00',
+              commentDate: '2026-12-05',
               author: 'Mukesh (Netskope SE)',
               stageSnapshot: 'POC Requested',
+              actionType: 'Opportunity Registered',
               milestone: 'BOM3 Tenant Provisioned',
-              note: 'POC tenant provisioned on BOM3 MP for 250 pilot endpoints.'
+              note: 'POC tenant provisioned on BOM3 MP for 250 pilot endpoints.',
+              changes: ['Initial registration via Ivalue']
             }
           ]
         },
         {
-          id: 'OPP-1003',
-          partner: 'Gicel',
-          distributor: 'Ingram Micro India',
+          id: 'OPP-2003',
+          partner: 'Teams Computer',
+          distributor: 'Infow',
           region: 'North',
           customer: 'IndusHealth Pharma Corp',
           city: 'Delhi NCR',
@@ -921,22 +932,35 @@
           activities: [
             {
               timestamp: '2026-12-19 15:40',
-              author: 'Gicel Account Lead',
+              commentDate: '2026-12-19',
+              author: 'Teams Computer (Partner)',
               stageSnapshot: 'Proposal / Commercials',
-              milestone: 'POC Sign-Off Received',
-              note: 'VPN replacement POC passed all 14 success criteria. Final BOQ submitted via Ingram Micro India with 3-year enterprise pricing.'
+              actionType: 'Stage & Comment',
+              milestone: 'POC Sign-Off & Commercial BOQ',
+              note: 'VPN replacement POC passed all 14 success criteria. Final BOQ submitted via Infow with 3-year enterprise pricing.',
+              changes: ['Stage: POC Completed → Proposal / Commercials']
+            },
+            {
+              timestamp: '2026-11-28 12:00',
+              commentDate: '2026-11-28',
+              author: 'Rohit Sharma (Netskope SE)',
+              stageSnapshot: 'POC Completed',
+              actionType: 'Stage & Comment',
+              milestone: 'ZTNA Pilot Completed',
+              note: 'Zero-trust private app access verified for SAP & internal clinical portals.',
+              changes: ['Stage: POC In Progress → POC Completed']
             }
           ]
         },
         {
-          id: 'OPP-1004',
-          partner: 'TechSecure India',
-          distributor: 'Redington India',
+          id: 'OPP-2004',
+          partner: 'Xploreteq',
+          distributor: 'RAH Infotech',
           region: 'South',
           customer: 'Deccan BioLabs Ltd',
           city: 'Hyderabad',
-          partnerSales: 'Suresh Reddy',
-          partnerPresales: 'Venkat Naidu',
+          partnerSales: 'Aravind Swaminathan',
+          partnerPresales: 'Lakshmi Narayanan',
           netskopeSales: 'Vikramaditya Rao',
           se: 'Karthik R',
           solutions: [
@@ -947,54 +971,25 @@
           stage: 'POC Requested',
           startDate: '2026-12-04',
           closeDate: '2027-02-28',
-          valueLakhs: 68,
+          valueLakhs: 72,
           users: 1800,
           activities: [
             {
               timestamp: '2026-12-18 12:10',
-              author: 'TechSecure India SE',
+              commentDate: '2026-12-18',
+              author: 'Xploreteq (Partner)',
               stageSnapshot: 'POC Requested',
+              actionType: 'Stage & Comment',
               milestone: 'MCP & Copilot Studio Scope',
-              note: 'Customer building internal Microsoft Copilot Studio agents connecting to Jira/Confluence MCP servers; requested Agentic Reverse Proxy evaluation.'
+              note: 'Customer building internal Microsoft Copilot Studio agents connecting to Jira/Confluence MCP servers; requested Agentic Reverse Proxy evaluation.',
+              changes: ['Stage: Demo Completed → POC Requested']
             }
           ]
         },
         {
-          id: 'OPP-1005',
-          partner: 'CloudEdge Solutions',
-          distributor: 'Savex Technologies',
-          region: 'South',
-          customer: 'Coromandel Auto & Mobility',
-          city: 'Chennai',
-          partnerSales: 'Aravind Swaminathan',
-          partnerPresales: 'Lakshmi Narayanan',
-          netskopeSales: 'Vikramaditya Rao',
-          se: 'Ananya Nair',
-          solutions: [
-            'Next Gen SWG (Secure Web Gateway)',
-            'Endpoint DLP',
-            'Cloud Firewall (CFW) & ATP',
-            'Remote Browser Isolation (RBI)'
-          ],
-          stage: 'Demo Scheduled',
-          startDate: '2026-12-12',
-          closeDate: '2027-03-15',
-          valueLakhs: 54,
-          users: 2100,
-          activities: [
-            {
-              timestamp: '2026-12-17 10:20',
-              author: 'CloudEdge Solutions',
-              stageSnapshot: 'Demo Scheduled',
-              milestone: 'Executive Demo Set for Dec 29',
-              note: 'CISO wants deep-dive on USB device control + content-aware Endpoint DLP for CAD engineering files.'
-            }
-          ]
-        },
-        {
-          id: 'OPP-1006',
-          partner: 'Innovate',
-          distributor: 'Exclusive Networks India',
+          id: 'OPP-2005',
+          partner: 'Essenvison',
+          distributor: 'Ivalue',
           region: 'West',
           customer: 'Sahyadri Logistics & Ports',
           city: 'Pune',
@@ -1015,22 +1010,25 @@
           activities: [
             {
               timestamp: '2026-12-15 17:00',
-              author: 'Innovate Channel Lead',
+              commentDate: '2026-12-15',
+              author: 'Essenvison (Partner)',
               stageSnapshot: 'Closed Won',
+              actionType: 'Stage & Comment',
               milestone: 'PO Received & Tenant Live',
-              note: 'Purchase order received via Exclusive Networks India! Deployment kick-off scheduled for first week of January.'
+              note: 'Purchase order received via Ivalue! Deployment kick-off scheduled for first week of January.',
+              changes: ['Stage: Proposal / Commercials → Closed Won']
             }
           ]
         },
         {
-          id: 'OPP-1007',
-          partner: 'Gicel',
-          distributor: 'Redington India',
+          id: 'OPP-2006',
+          partner: 'Protechmanize',
+          distributor: 'Infow',
           region: 'South',
           customer: 'Kaveri Digital Payments',
-          city: 'Bangalore',
-          partnerSales: 'Rajesh Verma',
-          partnerPresales: 'Siddharth Menon',
+          city: 'Chennai',
+          partnerSales: 'Suresh Reddy',
+          partnerPresales: 'Venkat Naidu',
           netskopeSales: 'Vikramaditya Rao',
           se: 'Mukesh',
           solutions: [
@@ -1047,47 +1045,19 @@
           activities: [
             {
               timestamp: '2026-12-16 19:00',
+              commentDate: '2026-12-16',
               author: 'Mukesh (Netskope SE)',
               stageSnapshot: 'POC Completed',
+              actionType: 'Stage & Comment',
               milestone: 'Technical Win Confirmed',
-              note: 'Completed 3-week POC across 400 users; RBI compliance audit requirements fully met. Moving to commercial negotiation.'
-            }
-          ]
-        },
-        {
-          id: 'OPP-1008',
-          partner: 'TechSecure India',
-          distributor: 'Rah Infotech',
-          region: 'North',
-          customer: 'Yamuna Retail & E-Commerce',
-          city: 'Gurgaon',
-          partnerSales: 'Manish Malhotra',
-          partnerPresales: 'Ankit Bansal',
-          netskopeSales: 'Sandeep Kapoor',
-          se: 'Rohit Sharma',
-          solutions: [
-            'Next Gen SWG (Secure Web Gateway)',
-            'SkopeAI / AI Security & Agentic Reverse Proxy',
-            'Cloud Firewall (CFW) & ATP'
-          ],
-          stage: 'Lead / Discovery',
-          startDate: '2026-12-14',
-          closeDate: '2027-03-25',
-          valueLakhs: 42,
-          users: 1400,
-          activities: [
-            {
-              timestamp: '2026-12-14 14:45',
-              author: 'TechSecure India Sales',
-              stageSnapshot: 'Lead / Discovery',
-              milestone: 'Initial Discovery Call',
-              note: 'Legacy proxy renewal coming up in Q1; qualified for Netskope One SSE + Shadow AI visibility workshop.'
+              note: 'Completed 3-week POC across 400 users via Infow; RBI compliance audit requirements fully met. Moving to commercial negotiation.',
+              changes: ['Stage: POC In Progress → POC Completed']
             }
           ]
         }
       ];
 
-      // Application State with Scoped Access Control
+      // Application State with Strict Role Locking
       let state = {
         opportunities: [],
         session: {
@@ -1101,7 +1071,7 @@
         solutionFilter: 'ALL',
         regionFilter: 'ALL',
         stageFilter: 'ALL',
-        viewMode: 'TABLE', // 'TABLE' or 'KANBAN'
+        viewMode: 'TABLE', // 'TABLE' | 'KANBAN' | 'REPORT'
         selectedOppId: null
       };
 
@@ -1110,11 +1080,11 @@
         sessionRoleDot: document.getElementById('sessionRoleDot'),
         sessionOrgLabel: document.getElementById('sessionOrgLabel'),
         openAccessGateBtn: document.getElementById('openAccessGateBtn'),
+        lockedBadgePill: document.getElementById('lockedBadgePill'),
         openShareLinksBtn: document.getElementById('openShareLinksBtn'),
         partnerScopeBanner: document.getElementById('partnerScopeBanner'),
         scopeRoleTypeLabel: document.getElementById('scopeRoleTypeLabel'),
         partnerScopeName: document.getElementById('partnerScopeName'),
-        switchAdminQuickBtn: document.getElementById('switchAdminQuickBtn'),
         exportCsvBtn: document.getElementById('exportCsvBtn'),
         openNewOppModalBtn: document.getElementById('openNewOppModalBtn'),
         searchInput: document.getElementById('searchInput'),
@@ -1128,11 +1098,15 @@
         resetFiltersBtn: document.getElementById('resetFiltersBtn'),
         tableViewBtn: document.getElementById('tableViewBtn'),
         kanbanViewBtn: document.getElementById('kanbanViewBtn'),
+        reportViewBtn: document.getElementById('reportViewBtn'),
         tableViewContainer: document.getElementById('tableViewContainer'),
         kanbanViewContainer: document.getElementById('kanbanViewContainer'),
+        reportViewContainer: document.getElementById('reportViewContainer'),
         opportunitiesTableBody: document.getElementById('opportunitiesTableBody'),
         tableEmptyState: document.getElementById('tableEmptyState'),
         kanbanColumnsGrid: document.getElementById('kanbanColumnsGrid'),
+        finalReportCardsList: document.getElementById('finalReportCardsList'),
+        reportExportCsvBtn: document.getElementById('reportExportCsvBtn'),
         resetDemoDataBtn: document.getElementById('resetDemoDataBtn'),
         lastSavedIndicator: document.getElementById('lastSavedIndicator'),
         // KPIs
@@ -1169,7 +1143,7 @@
         doneSolutionsBtn: document.getElementById('doneSolutionsBtn'),
         solutionsDropdownList: document.getElementById('solutionsDropdownList'),
         solutionErrorMsg: document.getElementById('solutionErrorMsg'),
-        // Stakeholders & Dates
+        // Stakeholders, Dates & Stage Comment
         oppPartnerSalesInput: document.getElementById('oppPartnerSalesInput'),
         oppPartnerPresalesInput: document.getElementById('oppPartnerPresalesInput'),
         oppNetskopeSalesInput: document.getElementById('oppNetskopeSalesInput'),
@@ -1179,7 +1153,9 @@
         oppCloseDateInput: document.getElementById('oppCloseDateInput'),
         oppValueInput: document.getElementById('oppValueInput'),
         oppUsersInput: document.getElementById('oppUsersInput'),
-        initialNoteWrapper: document.getElementById('initialNoteWrapper'),
+        stageCommentSectionTitle: document.getElementById('stageCommentSectionTitle'),
+        oppCommentDateInput: document.getElementById('oppCommentDateInput'),
+        oppNoteLabel: document.getElementById('oppNoteLabel'),
         oppNoteInput: document.getElementById('oppNoteInput'),
         saveOppSubmitBtn: document.getElementById('saveOppSubmitBtn'),
         // Activity Drawer
@@ -1196,10 +1172,11 @@
         drawerCurrentStageBadge: document.getElementById('drawerCurrentStageBadge'),
         addActivityForm: document.getElementById('addActivityForm'),
         drawerStageSelect: document.getElementById('drawerStageSelect'),
+        drawerDateInput: document.getElementById('drawerDateInput'),
         drawerMilestoneInput: document.getElementById('drawerMilestoneInput'),
         drawerNoteInput: document.getElementById('drawerNoteInput'),
         drawerTimelineList: document.getElementById('drawerTimelineList'),
-        // Access Gate Modal
+        // Access Gate Modal (Admin Only)
         accessGateModal: document.getElementById('accessGateModal'),
         accessGateForm: document.getElementById('accessGateForm'),
         gateOrgSelectWrapper: document.getElementById('gateOrgSelectWrapper'),
@@ -1208,7 +1185,7 @@
         gateAdminPinWrapper: document.getElementById('gateAdminPinWrapper'),
         gateAdminPinInput: document.getElementById('gateAdminPinInput'),
         gatePinError: document.getElementById('gatePinError'),
-        // Share Links Modal
+        // Share Links Modal (Admin Only)
         shareLinksModal: document.getElementById('shareLinksModal'),
         partnerShareLinksList: document.getElementById('partnerShareLinksList'),
         distributorShareLinksList: document.getElementById('distributorShareLinksList'),
@@ -1218,7 +1195,7 @@
         toastMessage: document.getElementById('toastMessage')
       };
 
-      // Parse URL Query Params on Load for Scoped Public Links (?role=partner&org=Gicel or ?role=distributor&org=Redington+India)
+      // Parse URL Query Params on Load for Scoped Public Links (?role=partner&org=Protechmanize or ?role=distributor&org=RAH+Infotech)
       function applyUrlScopeParams() {
         try {
           const params = new URLSearchParams(window.location.search);
@@ -1226,10 +1203,13 @@
           const org = (params.get('org') || '').trim();
 
           if (role === 'partner' && org) {
-            state.session = { roleType: 'partner', orgName: org };
+            // Match exact casing from APPROVED_PARTNERS if present
+            const matchedPartner = APPROVED_PARTNERS.find((p) => p.toLowerCase() === org.toLowerCase()) || org;
+            state.session = { roleType: 'partner', orgName: matchedPartner };
           } else if (role === 'distributor' && org) {
-            state.session = { roleType: 'distributor', orgName: org };
-          } else if (role === 'admin') {
+            const matchedDisti = APPROVED_DISTRIBUTORS.find((d) => d.toLowerCase() === org.toLowerCase()) || org;
+            state.session = { roleType: 'distributor', orgName: matchedDisti };
+          } else {
             state.session = { roleType: 'admin', orgName: 'Channel / SE Admin' };
           }
         } catch (err) {
@@ -1237,7 +1217,7 @@
         }
       }
 
-      // Update browser URL cleanly without page reload when switching roles
+      // Update browser URL cleanly when Admin switches view
       function syncUrlQueryParams() {
         try {
           const url = new URL(window.location.href);
@@ -1250,7 +1230,7 @@
           }
           window.history.replaceState({}, '', url.toString());
         } catch (err) {
-          // Safe fallback inside sandboxed iframes
+          // Safe fallback
         }
       }
 
@@ -1267,7 +1247,6 @@
         renderSelectedSolutionChips();
       }
 
-      // Render options inside the interactive Solution Offering dropdown menu
       function renderSolutionDropdownOptions(filterText) {
         const q = (filterText || '').trim().toLowerCase();
         const matchingProducts = NETSKOPE_PRODUCTS.filter((p) => p.toLowerCase().includes(q));
@@ -1301,7 +1280,6 @@
           .join('');
       }
 
-      // Render selected product chips inside the Solution Offering Dropdown Trigger Button
       function renderSelectedSolutionChips() {
         const selected = state.selectedModalSolutions;
         if (selected.length === 0) {
@@ -1345,7 +1323,6 @@
         }
       }
 
-      // Compute Timeline Status Badge (Days Remaining / Overdue / Won / Lost)
       function getTimelineStatus(opp) {
         if (opp.stage === 'Closed Won') {
           return { label: 'Won', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
@@ -1370,7 +1347,6 @@
         return { label: `${diffDays}d left`, badgeClass: 'bg-sky-50 text-sky-700 border-sky-200' };
       }
 
-      // Format YYYY-MM-DD cleanly as "15 Feb 2027"
       function formatShortDate(dateStr) {
         if (!dateStr) return 'TBD';
         const d = new Date(dateStr + 'T00:00:00');
@@ -1378,7 +1354,6 @@
         return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       }
 
-      // Load from localStorage or seed initial data
       function loadData() {
         try {
           const saved = localStorage.getItem(STORAGE_KEY);
@@ -1401,7 +1376,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.opportunities));
           const now = new Date();
           els.lastSavedIndicator.textContent =
-            'Saved locally at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            'Saved & audited at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         } catch (err) {
           console.error('Error saving to localStorage:', err);
         }
@@ -1417,7 +1392,6 @@
         }, 3500);
       }
 
-      // Format INR Lakhs / Crores
       function formatINR(lakhs) {
         const val = Number(lakhs) || 0;
         if (val >= 100) {
@@ -1426,7 +1400,6 @@
         return '₹' + val.toFixed(1) + ' L';
       }
 
-      // Stage Badge Styling
       function getStageStyle(stage) {
         switch (stage) {
           case 'Lead / Discovery':
@@ -1452,66 +1425,55 @@
         }
       }
 
-      // Get unique Partners & Distributors lists
-      function getAllPartners() {
-        const base = ['Gicel', 'Innovate', 'TechSecure India', 'CloudEdge Solutions'];
-        const fromOpps = state.opportunities.map((o) => (o.partner || '').trim()).filter(Boolean);
-        return Array.from(new Set([...base, ...fromOpps])).sort();
-      }
-
-      function getAllDistributors() {
-        const fromOpps = state.opportunities.map((o) => (o.distributor || '').trim()).filter(Boolean);
-        return Array.from(new Set([...DEFAULT_DISTRIBUTORS, ...fromOpps]));
-      }
-
-      // Sync Partner & Distributor Dropdowns
+      // Sync strictly approved Partners (Protechmanize, Essenvison, Teams Computer, Xploreteq) & Distributors (RAH Infotech, Infow, Ivalue)
       function syncEntityDropdowns() {
-        const partners = getAllPartners();
-        const distributors = getAllDistributors();
-
         // Top Partner Filter
         const curPartnerFilter = state.partnerFilter;
         els.partnerFilter.innerHTML = '<option value="ALL">Partner: All Partners</option>';
-        partners.forEach((p) => {
+        APPROVED_PARTNERS.forEach((p) => {
           const opt = document.createElement('option');
           opt.value = p;
           opt.textContent = p;
           els.partnerFilter.appendChild(opt);
         });
-        els.partnerFilter.value = partners.includes(curPartnerFilter) ? curPartnerFilter : 'ALL';
+        els.partnerFilter.value = APPROVED_PARTNERS.includes(curPartnerFilter) ? curPartnerFilter : 'ALL';
 
         // Top Distributor Filter
         const curDistiFilter = state.distributorFilter;
         els.distributorFilter.innerHTML = '<option value="ALL">Distributor: All</option>';
-        distributors.forEach((d) => {
+        APPROVED_DISTRIBUTORS.forEach((d) => {
           const opt = document.createElement('option');
           opt.value = d;
           opt.textContent = d;
           els.distributorFilter.appendChild(opt);
         });
-        els.distributorFilter.value = distributors.includes(curDistiFilter) ? curDistiFilter : 'ALL';
+        els.distributorFilter.value = APPROVED_DISTRIBUTORS.includes(curDistiFilter) ? curDistiFilter : 'ALL';
+
+        // Modal Partner Dropdown
+        const curModalPartner = els.oppPartnerInput.value;
+        els.oppPartnerInput.innerHTML = '<option value="">-- Select Partner --</option>';
+        APPROVED_PARTNERS.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          els.oppPartnerInput.appendChild(opt);
+        });
+        if (APPROVED_PARTNERS.includes(curModalPartner)) {
+          els.oppPartnerInput.value = curModalPartner;
+        }
 
         // Modal Distributor Dropdown
         const curModalDisti = els.oppDistributorInput.value;
         els.oppDistributorInput.innerHTML = '<option value="">-- Select Distributor --</option>';
-        distributors.forEach((d) => {
+        APPROVED_DISTRIBUTORS.forEach((d) => {
           const opt = document.createElement('option');
           opt.value = d;
           opt.textContent = d;
           els.oppDistributorInput.appendChild(opt);
         });
-        if (distributors.includes(curModalDisti)) {
+        if (APPROVED_DISTRIBUTORS.includes(curModalDisti)) {
           els.oppDistributorInput.value = curModalDisti;
         }
-
-        // Modal Partner Datalist
-        const datalist = document.getElementById('partnerSuggestions');
-        datalist.innerHTML = '';
-        partners.forEach((p) => {
-          const opt = document.createElement('option');
-          opt.value = p;
-          datalist.appendChild(opt);
-        });
       }
 
       // Enforce Strict Data Isolation + User Search/Filters
@@ -1548,8 +1510,11 @@
             return false;
           }
 
-          // 3. Search Query
+          // 3. Search Query (includes stage comments)
           if (q) {
+            const commentsHaystack = (opp.activities || [])
+              .map((a) => `${a.stageSnapshot} ${a.milestone} ${a.note}`)
+              .join(' ');
             const haystack = [
               opp.customer,
               opp.city,
@@ -1561,6 +1526,7 @@
               opp.netskopeSales,
               opp.se,
               opp.stage,
+              commentsHaystack,
               ...(opp.solutions || [])
             ]
               .join(' ')
@@ -1578,26 +1544,22 @@
         els.kpiPipelineValue.textContent = formatINR(totalLakhs);
         els.kpiPipelineSub.textContent = `Across ${openOpps.length} active opportunit${openOpps.length === 1 ? 'y' : 'ies'}`;
 
-        // Active Demos
         const demoScheduled = filtered.filter((o) => o.stage === 'Demo Scheduled').length;
         const demoCompleted = filtered.filter((o) => o.stage === 'Demo Completed').length;
         els.kpiActiveDemos.textContent = demoScheduled + demoCompleted;
         els.kpiDemosSub.textContent = `${demoScheduled} Scheduled • ${demoCompleted} Completed`;
 
-        // Active POCs
         const pocReq = filtered.filter((o) => o.stage === 'POC Requested').length;
         const pocProg = filtered.filter((o) => o.stage === 'POC In Progress').length;
         const pocDone = filtered.filter((o) => o.stage === 'POC Completed').length;
         els.kpiActivePocs.textContent = pocReq + pocProg + pocDone;
         els.kpiPocsSub.textContent = `${pocReq} Requested • ${pocProg} In Progress • ${pocDone} Done`;
 
-        // Total Opps & Win Rate
         const total = filtered.length;
         const won = filtered.filter((o) => o.stage === 'Closed Won').length;
         const closed = won + filtered.filter((o) => o.stage === 'Closed Lost').length;
         const winRate = closed > 0 ? Math.round((won / closed) * 100) : won > 0 ? 100 : 0;
 
-        // Closing within next 90 days
         const now = new Date();
         const in90Days = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
         const closingSoon = openOpps.filter((o) => {
@@ -1611,7 +1573,6 @@
         els.kpiClosingSub.textContent = `${closingSoon} open deal${closingSoon === 1 ? '' : 's'} closing in next 90 days`;
       }
 
-      // Escape HTML to prevent XSS
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -1621,7 +1582,7 @@
           .replace(/'/g, '&#39;');
       }
 
-      // Render Table View
+      // Render Pipeline Table View
       function renderTable(filtered) {
         els.opportunitiesTableBody.innerHTML = '';
 
@@ -1632,7 +1593,7 @@
         els.tableEmptyState.classList.add('hidden');
 
         filtered.forEach((opp) => {
-          const latestActivity = opp.activities && opp.activities.length > 0 ? opp.activities[0] : null;
+          const activities = opp.activities || [];
           const timeline = getTimelineStatus(opp);
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-slate-50/90 transition align-top';
@@ -1648,27 +1609,50 @@
             )
             .join('');
 
+          // Show top 2 most recent dated stage comments inline so stage progression & dates are visible immediately
+          const recentCommentsHtml =
+            activities.length > 0
+              ? activities
+                  .slice(0, 2)
+                  .map((act) => {
+                    const displayDate = act.commentDate ? formatShortDate(act.commentDate) : act.timestamp;
+                    return `
+                      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-1.5 mb-1.5 last:mb-0">
+                        <div class="flex items-center justify-between gap-1 text-[10px]">
+                          <span class="font-bold text-[#0b132b] truncate">${escapeHtml(act.stageSnapshot)}</span>
+                          <span class="text-slate-400 shrink-0">${escapeHtml(displayDate)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5" title="${escapeHtml(act.note)}">${escapeHtml(act.note)}</p>
+                      </div>
+                    `;
+                  })
+                  .join('') +
+                (activities.length > 2
+                  ? `<div class="text-[10px] font-semibold text-[#ff6b00] mt-1">+ ${activities.length - 2} earlier audited entries</div>`
+                  : '')
+              : '<span class="text-xs text-slate-400">No comments yet</span>';
+
           tr.innerHTML = `
-            <td class="py-3.5 px-4 min-w-[175px]">
+            <td class="py-3.5 px-4 min-w-[170px]">
               <div class="font-bold text-slate-900">${escapeHtml(opp.customer)}</div>
               <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(opp.city)} &bull; ${Number(opp.users).toLocaleString()} users</div>
               <div class="text-[10px] text-slate-400 mt-0.5 font-mono">${escapeHtml(opp.id)}</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[165px]">
+            <td class="py-3.5 px-4 min-w-[160px]">
               <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#0b132b] text-white">
                 ${escapeHtml(opp.partner)}
               </span>
               <div class="mt-1">
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
-                  Disti: ${escapeHtml(opp.distributor || 'Direct')}
+                  Disti: ${escapeHtml(opp.distributor)}
                 </span>
               </div>
               <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(opp.region)} Region</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[205px] max-w-[235px]">
+            <td class="py-3.5 px-4 min-w-[195px] max-w-[225px]">
               <div class="flex flex-wrap">${solutionsBadges}</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[200px]">
+            <td class="py-3.5 px-4 min-w-[195px]">
               <select
                 data-action="quick-stage"
                 data-id="${escapeHtml(opp.id)}"
@@ -1689,7 +1673,7 @@
               <div class="font-bold text-slate-900">${formatINR(opp.valueLakhs)}</div>
               <div class="text-[11px] text-slate-400">₹${Number(opp.valueLakhs)} L</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[210px]">
+            <td class="py-3.5 px-4 min-w-[205px]">
               <div class="space-y-1 text-[11px]">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-slate-400">P. Sales:</span>
@@ -1709,14 +1693,8 @@
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-4 min-w-[205px] max-w-[235px]">
-              ${
-                latestActivity
-                  ? `<div class="text-xs font-semibold text-slate-800 truncate" title="${escapeHtml(latestActivity.milestone)}">${escapeHtml(latestActivity.milestone)}</div>
-                     <div class="text-[11px] text-slate-500 line-clamp-2 mt-0.5" title="${escapeHtml(latestActivity.note)}">${escapeHtml(latestActivity.note)}</div>
-                     <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(latestActivity.timestamp)}</div>`
-                  : '<span class="text-xs text-slate-400">No updates yet</span>'
-              }
+            <td class="py-3.5 px-4 min-w-[225px] max-w-[255px]">
+              ${recentCommentsHtml}
             </td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <div class="flex flex-col items-end gap-1.5">
@@ -1726,7 +1704,7 @@
                   data-id="${escapeHtml(opp.id)}"
                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer"
                 >
-                  Log / History (${opp.activities ? opp.activities.length : 0})
+                  Audit Log (${activities.length})
                 </button>
                 <button
                   type="button"
@@ -1734,7 +1712,7 @@
                   data-id="${escapeHtml(opp.id)}"
                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
                 >
-                  Edit Details
+                  Edit &amp; Add Comment
                 </button>
               </div>
             </td>
@@ -1764,6 +1742,7 @@
                     const prevStage = currentIdx > 0 ? STAGES[currentIdx - 1] : null;
                     const nextStage = currentIdx < STAGES.length - 1 ? STAGES[currentIdx + 1] : null;
                     const timeline = getTimelineStatus(opp);
+                    const latestAct = opp.activities && opp.activities[0];
 
                     return `
                       <div class="bg-white rounded-xl p-3.5 shadow-xs border border-slate-200 hover:border-[#ff6b00]/60 transition space-y-2.5">
@@ -1773,35 +1752,25 @@
                         </div>
                         <div>
                           <div class="font-bold text-sm text-slate-900 leading-snug">${escapeHtml(opp.customer)}</div>
-                          <div class="text-[11px] text-slate-500">${escapeHtml(opp.city)} (${escapeHtml(opp.region)}) &bull; <span class="text-[#ff6b00] font-semibold">${escapeHtml(opp.distributor || 'Direct')}</span></div>
+                          <div class="text-[11px] text-slate-500">${escapeHtml(opp.city)} (${escapeHtml(opp.region)}) &bull; <span class="text-[#ff6b00] font-semibold">${escapeHtml(opp.distributor)}</span></div>
                         </div>
 
-                        <!-- Timeline Dates -->
                         <div class="flex items-center justify-between text-[10px] bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-200/70">
                           <span class="text-slate-600">${escapeHtml(formatShortDate(opp.startDate))} &rarr; <strong>${escapeHtml(formatShortDate(opp.closeDate))}</strong></span>
                           <span class="font-semibold px-1.5 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
                         </div>
 
-                        <!-- Stakeholders Compact -->
-                        <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-600 bg-slate-50/60 p-2 rounded-lg border border-slate-100">
-                          <div class="truncate" title="Partner Sales: ${escapeHtml(opp.partnerSales)}"><span class="text-slate-400">P.Sales:</span> <strong>${escapeHtml(opp.partnerSales || '—')}</strong></div>
-                          <div class="truncate" title="Partner Presales: ${escapeHtml(opp.partnerPresales)}"><span class="text-slate-400">P.Pre:</span> <strong>${escapeHtml(opp.partnerPresales || '—')}</strong></div>
-                          <div class="truncate" title="Netskope Sales: ${escapeHtml(opp.netskopeSales)}"><span class="text-slate-400">NS Sales:</span> <strong>${escapeHtml(opp.netskopeSales || '—')}</strong></div>
-                          <div class="truncate" title="Netskope SE: ${escapeHtml(opp.se)}"><span class="text-slate-400">NS SE:</span> <strong class="text-[#ff6b00]">${escapeHtml(opp.se || '—')}</strong></div>
-                        </div>
-
-                        <!-- Solutions -->
-                        <div class="flex flex-wrap gap-1">
-                          ${(opp.solutions || [])
-                            .slice(0, 2)
-                            .map((s) => `<span class="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">${escapeHtml(s)}</span>`)
-                            .join('')}
-                          ${
-                            (opp.solutions || []).length > 2
-                              ? `<span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">+${opp.solutions.length - 2} more</span>`
-                              : ''
-                          }
-                        </div>
+                        ${
+                          latestAct
+                            ? `<div class="text-[10px] bg-orange-50/60 border border-orange-100 rounded-lg p-2 text-slate-700">
+                                 <div class="font-bold text-[#0b132b] flex justify-between">
+                                   <span>Latest (${escapeHtml(latestAct.stageSnapshot)})</span>
+                                   <span class="text-slate-400 font-normal">${escapeHtml(formatShortDate(latestAct.commentDate || latestAct.timestamp.slice(0, 10)))}</span>
+                                 </div>
+                                 <p class="line-clamp-2 mt-0.5 text-slate-600">${escapeHtml(latestAct.note)}</p>
+                               </div>`
+                            : ''
+                        }
 
                         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
                           <div class="flex items-center gap-1">
@@ -1821,7 +1790,7 @@
                               Edit
                             </button>
                             <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="text-[11px] font-semibold text-slate-700 hover:text-[#ff6b00] underline cursor-pointer">
-                              Notes (${opp.activities ? opp.activities.length : 0})
+                              Audit (${opp.activities ? opp.activities.length : 0})
                             </button>
                           </div>
                         </div>
@@ -1847,35 +1816,176 @@
         });
       }
 
-      // Main Render Cycle
+      // Render Final Report & Full Stage Comment Audit View
+      function renderFinalReport(filtered) {
+        els.finalReportCardsList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          els.finalReportCardsList.innerHTML = `
+            <div class="bg-white rounded-xl p-10 border border-slate-200 text-center">
+              <p class="text-sm font-semibold text-slate-700">No opportunities available for the Final Report under current filters.</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach((opp) => {
+          const activities = opp.activities || [];
+          const timeline = getTimelineStatus(opp);
+
+          const auditRowsHtml = activities
+            .map((act, idx) => {
+              const displayDate = act.commentDate ? formatShortDate(act.commentDate) : act.timestamp.slice(0, 10);
+              const changesList =
+                Array.isArray(act.changes) && act.changes.length > 0
+                  ? `<div class="mt-1 flex flex-wrap gap-1">
+                      ${act.changes
+                        .map(
+                          (c) =>
+                            `<span class="text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded">${escapeHtml(c)}</span>`
+                        )
+                        .join('')}
+                     </div>`
+                  : '';
+
+              return `
+                <tr class="border-b border-slate-100 last:border-b-0 align-top hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 text-xs font-mono text-slate-500 whitespace-nowrap">#${activities.length - idx}</td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <div class="text-xs font-bold text-slate-800">${escapeHtml(displayDate)}</div>
+                    <div class="text-[10px] text-slate-400">Logged: ${escapeHtml(act.timestamp)}</div>
+                  </td>
+                  <td class="py-2.5 px-3 whitespace-nowrap">
+                    <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full border ${getStageStyle(act.stageSnapshot)}">
+                      ${escapeHtml(act.stageSnapshot)}
+                    </span>
+                  </td>
+                  <td class="py-2.5 px-3">
+                    <div class="text-xs font-bold text-slate-900">${escapeHtml(act.milestone || 'Stage Update')}</div>
+                    <p class="text-xs text-slate-700 mt-0.5 leading-relaxed">${escapeHtml(act.note)}</p>
+                    ${changesList}
+                  </td>
+                  <td class="py-2.5 px-3 text-xs font-medium text-slate-600 whitespace-nowrap">
+                    ${escapeHtml(act.author)}
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden';
+          card.innerHTML = `
+            <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[11px] font-mono font-bold text-slate-500">${escapeHtml(opp.id)}</span>
+                  <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#0b132b] text-white">${escapeHtml(opp.partner)}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-orange-50 text-[#ff6b00] border border-orange-200">Disti: ${escapeHtml(opp.distributor)}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}">${escapeHtml(opp.stage)}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(opp.customer)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(opp.city)}, ${escapeHtml(opp.region)})</span></h3>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 text-xs">
+                <div>
+                  <span class="text-slate-400 block text-[10px] uppercase">Deal Value</span>
+                  <strong class="text-sm font-extrabold text-slate-900">${formatINR(opp.valueLakhs)}</strong> <span class="text-slate-400">(${Number(opp.users).toLocaleString()} users)</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block text-[10px] uppercase">Start &rarr; Close</span>
+                  <strong class="text-slate-800">${escapeHtml(formatShortDate(opp.startDate))} &rarr; ${escapeHtml(formatShortDate(opp.closeDate))}</strong>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">
+                    Edit Deal
+                  </button>
+                  <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white cursor-pointer">
+                    + Add Stage Comment
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stakeholders & Solutions Strip -->
+            <div class="px-5 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span><strong class="text-slate-400">Partner Sales:</strong> ${escapeHtml(opp.partnerSales || '—')}</span>
+                <span><strong class="text-slate-400">Partner Presales:</strong> ${escapeHtml(opp.partnerPresales || '—')}</span>
+                <span><strong class="text-slate-400">Netskope Sales:</strong> ${escapeHtml(opp.netskopeSales || '—')}</span>
+                <span><strong class="text-slate-400">Netskope SE:</strong> <strong class="text-[#ff6b00]">${escapeHtml(opp.se || '—')}</strong></span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${(opp.solutions || [])
+                  .map((s) => `<span class="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">${escapeHtml(s)}</span>`)
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Stage-Wise Dated Comments & Audit Table -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50/70 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-2 px-3 w-12">Seq</th>
+                    <th class="py-2 px-3 w-36">Comment Date &amp; Timestamp</th>
+                    <th class="py-2 px-3 w-44">Stage</th>
+                    <th class="py-2 px-3">Stage Comment &amp; Audited Field Changes</th>
+                    <th class="py-2 px-3 w-44">Logged By</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${auditRowsHtml}
+                </tbody>
+              </table>
+            </div>
+          `;
+          els.finalReportCardsList.appendChild(card);
+        });
+      }
+
+      // Main Render Cycle (Enforcing Strict Admin-Only Workspace Switching)
       function renderAll() {
         syncEntityDropdowns();
 
         const { roleType, orgName } = state.session;
 
-        // Update Top Session Badge & Isolation Banner
         if (roleType === 'admin') {
           els.sessionOrgLabel.textContent = 'Channel / SE Admin (All)';
           els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          // Admin-only controls ENABLED
+          els.openAccessGateBtn.classList.remove('hidden');
+          els.lockedBadgePill.classList.add('hidden');
+          els.openShareLinksBtn.classList.remove('hidden');
+          els.resetDemoDataBtn.classList.remove('hidden');
           els.partnerScopeBanner.classList.add('hidden');
           els.partnerFilterWrapper.classList.remove('hidden');
           els.distributorFilterWrapper.classList.remove('hidden');
         } else if (roleType === 'partner') {
           els.sessionOrgLabel.textContent = `Partner: ${orgName}`;
           els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-[#ff6b00]';
+          // Partner CANNOT switch login or view Share Links
+          els.openAccessGateBtn.classList.add('hidden');
+          els.lockedBadgePill.classList.remove('hidden');
+          els.openShareLinksBtn.classList.add('hidden');
+          els.resetDemoDataBtn.classList.add('hidden');
           els.partnerScopeBanner.classList.remove('hidden');
           els.scopeRoleTypeLabel.textContent = 'Partner';
           els.partnerScopeName.textContent = orgName;
-          // Hide Partner filter dropdown so Partner cannot view/query other partners
           els.partnerFilterWrapper.classList.add('hidden');
           els.distributorFilterWrapper.classList.remove('hidden');
         } else if (roleType === 'distributor') {
           els.sessionOrgLabel.textContent = `Distributor: ${orgName}`;
           els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-sky-400';
+          // Distributor CANNOT switch login or view Share Links
+          els.openAccessGateBtn.classList.add('hidden');
+          els.lockedBadgePill.classList.remove('hidden');
+          els.openShareLinksBtn.classList.add('hidden');
+          els.resetDemoDataBtn.classList.add('hidden');
           els.partnerScopeBanner.classList.remove('hidden');
           els.scopeRoleTypeLabel.textContent = 'Distributor';
           els.partnerScopeName.textContent = orgName;
-          // Hide Distributor filter dropdown so Distributor cannot view/query other distributors
           els.partnerFilterWrapper.classList.remove('hidden');
           els.distributorFilterWrapper.classList.add('hidden');
         }
@@ -1883,26 +1993,37 @@
         const filtered = getFilteredOpportunities();
         renderKPIs(filtered);
 
+        // Update View Toggle Button Active States
+        const activeBtnClass =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+        const inactiveBtnClass =
+          'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+        els.tableViewContainer.classList.add('hidden');
+        els.kanbanViewContainer.classList.add('hidden');
+        els.reportViewContainer.classList.add('hidden');
+        els.tableViewBtn.className = inactiveBtnClass;
+        els.kanbanViewBtn.className = inactiveBtnClass;
+        els.reportViewBtn.className = inactiveBtnClass;
+
         if (state.viewMode === 'TABLE') {
           els.tableViewContainer.classList.remove('hidden');
-          els.kanbanViewContainer.classList.add('hidden');
-          els.tableViewBtn.className =
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
-          els.kanbanViewBtn.className =
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          els.tableViewBtn.className = activeBtnClass;
           renderTable(filtered);
-        } else {
-          els.tableViewContainer.classList.add('hidden');
+        } else if (state.viewMode === 'KANBAN') {
           els.kanbanViewContainer.classList.remove('hidden');
-          els.kanbanViewBtn.className =
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
-          els.tableViewBtn.className =
-            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          els.kanbanViewBtn.className = activeBtnClass;
           renderKanban(filtered);
+        } else if (state.viewMode === 'REPORT') {
+          els.reportViewContainer.classList.remove('hidden');
+          els.reportViewBtn.className = activeBtnClass;
+          renderFinalReport(filtered);
         }
+
+        if (window.lucide) window.lucide.createIcons();
       }
 
-      // Update Opportunity Stage & Log Automatic Entry
+      // Quick Stage Dropdown / Kanban Advance -> Automatically Logs Dated Audit Entry
       function updateOpportunityStage(oppId, newStage) {
         const opp = state.opportunities.find((o) => o.id === oppId);
         if (!opp || opp.stage === newStage) return;
@@ -1912,6 +2033,7 @@
 
         const now = new Date();
         const ts = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
+        const todayStr = now.toISOString().slice(0, 10);
         const actor =
           state.session.roleType === 'admin'
             ? 'Channel / SE Admin'
@@ -1919,18 +2041,21 @@
 
         opp.activities.unshift({
           timestamp: ts,
+          commentDate: todayStr,
           author: actor,
           stageSnapshot: newStage,
+          actionType: 'Stage Transition',
           milestone: `Stage updated to ${newStage}`,
-          note: `Moved opportunity from "${oldStage}" to "${newStage}".`
+          note: `Moved opportunity from "${oldStage}" to "${newStage}".`,
+          changes: [`Stage: ${oldStage} → ${newStage}`]
         });
 
         saveData();
         renderAll();
-        showToast(`${opp.customer}: Stage updated to ${newStage}`);
+        showToast(`${opp.customer}: Stage updated to ${newStage} (Audited)`);
       }
 
-      // Open Activity / Log Drawer
+      // Open Activity / Audit Drawer
       function openActivityDrawer(oppId) {
         const opp = state.opportunities.find((o) => o.id === oppId);
         if (!opp) return;
@@ -1938,13 +2063,12 @@
         const timeline = getTimelineStatus(opp);
         state.selectedOppId = oppId;
         els.drawerPartnerBadge.textContent = opp.partner;
-        els.drawerDistributorBadge.textContent = `Disti: ${opp.distributor || 'Direct'}`;
+        els.drawerDistributorBadge.textContent = `Disti: ${opp.distributor}`;
         els.drawerRegionText.textContent = `${opp.region} Region • ${opp.city}`;
         els.drawerTimelinePill.textContent = timeline.label;
         els.drawerCustomerTitle.textContent = opp.customer;
         els.drawerDealMeta.textContent = `${formatINR(opp.valueLakhs)} • ${Number(opp.users).toLocaleString()} Users • Start: ${formatShortDate(opp.startDate)} → Close: ${formatShortDate(opp.closeDate)}`;
 
-        // Populate Stakeholder Grid inside Drawer
         els.drawerStakeholdersGrid.innerHTML = `
           <div class="bg-white p-2 rounded-lg border border-slate-200">
             <div class="text-[10px] text-slate-400 uppercase font-semibold">Partner Sales</div>
@@ -1964,7 +2088,6 @@
           </div>
         `;
 
-        // Populate Solution Badges inside Drawer
         els.drawerSolutionsRow.innerHTML = (opp.solutions || [])
           .map(
             (sol) =>
@@ -1975,6 +2098,7 @@
         els.drawerCurrentStageBadge.textContent = opp.stage;
         els.drawerCurrentStageBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}`;
         els.drawerStageSelect.value = opp.stage;
+        els.drawerDateInput.value = new Date().toISOString().slice(0, 10);
         els.drawerMilestoneInput.value = '';
         els.drawerNoteInput.value = '';
 
@@ -1983,7 +2107,7 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-      // Open Modal in Create or Edit Mode (Enforcing Partner / Distributor Lock)
+      // Open Modal in Create or Edit Mode (Enforcing Partner / Distributor Lock & Required Stage Comment + Date)
       function openOpportunityModal(oppIdToEdit = null) {
         els.newOppForm.reset();
         els.solutionErrorMsg.classList.add('hidden');
@@ -1991,20 +2115,26 @@
         toggleSolutionDropdown(false);
         syncEntityDropdowns();
 
-        // Unlock Partner/Distributor fields by default before checking session lock
-        els.oppPartnerInput.readOnly = false;
+        // Reset disabled states before checking session lock
+        els.oppPartnerInput.disabled = false;
         els.oppPartnerInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
         els.oppDistributorInput.disabled = false;
         els.oppDistributorInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+        els.oppCommentDateInput.value = todayStr;
 
         if (oppIdToEdit) {
           const opp = state.opportunities.find((o) => o.id === oppIdToEdit);
           if (!opp) return;
 
           els.editingOppId.value = opp.id;
-          els.oppModalTitle.textContent = `Edit Opportunity (${opp.id})`;
-          els.oppModalSubtitle.textContent = `Update stakeholders, distributor, timeline dates, or Netskope solution offering for ${opp.customer}`;
-          els.saveOppSubmitBtn.textContent = 'Update Opportunity';
+          els.oppModalTitle.textContent = `Edit Opportunity & Log Stage Comment (${opp.id})`;
+          els.oppModalSubtitle.textContent = `All edits and stage comments are recorded with date and user audit trail in the Final Report`;
+          els.saveOppSubmitBtn.textContent = 'Save Changes & Audit Log';
+          els.stageCommentSectionTitle.textContent = '5. Stage Comment & Edit Audit Note * (Required for Audit Trail)';
+          els.oppNoteLabel.textContent = 'Stage Comment / Reason for Update *';
+          els.oppNoteInput.placeholder = 'Describe the stage update, Demo/POC progress, or details edited...';
 
           els.oppPartnerInput.value = opp.partner || '';
           els.oppDistributorInput.value = opp.distributor || '';
@@ -2022,39 +2152,28 @@
           els.oppUsersInput.value = opp.users || '';
 
           state.selectedModalSolutions = Array.isArray(opp.solutions) ? [...opp.solutions] : [];
-
-          els.initialNoteWrapper.classList.add('hidden');
-          els.oppNoteInput.required = false;
         } else {
           els.editingOppId.value = '';
           els.oppModalTitle.textContent = 'Register New Opportunity';
           els.oppModalSubtitle.textContent = 'Log customer details, distributor routing, timeline dates, stakeholders, and Netskope product scope';
           els.saveOppSubmitBtn.textContent = 'Save Opportunity';
+          els.stageCommentSectionTitle.textContent = '5. Initial Stage Comment & Date * (Recorded in Final Report)';
+          els.oppNoteLabel.textContent = 'Initial Stage Comment / Demo or POC Scope *';
+          els.oppNoteInput.placeholder = 'e.g., Customer evaluating SkopeAI, Next Gen SWG & Endpoint DLP for 2,000 users; Demo scheduled for next week.';
 
           state.selectedModalSolutions = [];
 
-          const todayStr = new Date().toISOString().slice(0, 10);
           const futureStr = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
           els.oppStartDateInput.value = todayStr;
           els.oppCloseDateInput.value = futureStr;
-
-          els.initialNoteWrapper.classList.remove('hidden');
-          els.oppNoteInput.required = true;
         }
 
         // Enforce strict organization lock when logged in as a Partner or Distributor
         if (state.session.roleType === 'partner') {
           els.oppPartnerInput.value = state.session.orgName;
-          els.oppPartnerInput.readOnly = true;
+          els.oppPartnerInput.disabled = true;
           els.oppPartnerInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
         } else if (state.session.roleType === 'distributor') {
-          // Ensure distributor option exists in dropdown
-          if (!Array.from(els.oppDistributorInput.options).some((o) => o.value === state.session.orgName)) {
-            const opt = document.createElement('option');
-            opt.value = state.session.orgName;
-            opt.textContent = state.session.orgName;
-            els.oppDistributorInput.appendChild(opt);
-          }
           els.oppDistributorInput.value = state.session.orgName;
           els.oppDistributorInput.disabled = true;
           els.oppDistributorInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
@@ -2067,26 +2186,43 @@
 
       function renderTimelineList(opp) {
         els.drawerTimelineList.innerHTML = (opp.activities || [])
-          .map(
-            (act) => `
-            <div class="relative bg-slate-50 rounded-xl p-3.5 border border-slate-200">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ff6b00] absolute -left-[22px] top-4 ring-4 ring-white"></span>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-900">${escapeHtml(act.milestone)}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${getStageStyle(act.stageSnapshot)}">${escapeHtml(act.stageSnapshot)}</span>
+          .map((act) => {
+            const displayDate = act.commentDate ? formatShortDate(act.commentDate) : act.timestamp;
+            const changesHtml =
+              Array.isArray(act.changes) && act.changes.length > 0
+                ? `<div class="mt-2 flex flex-wrap gap-1">
+                    ${act.changes
+                      .map(
+                        (c) =>
+                          `<span class="text-[10px] font-mono bg-amber-50 text-amber-800 border border-amber-200 px-1.5 py-0.5 rounded">${escapeHtml(c)}</span>`
+                      )
+                      .join('')}
+                   </div>`
+                : '';
+
+            return `
+              <div class="relative bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff6b00] absolute -left-[22px] top-4 ring-4 ring-white"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(act.milestone)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200">${escapeHtml(displayDate)}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${getStageStyle(act.stageSnapshot)}">${escapeHtml(act.stageSnapshot)}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(act.note)}</p>
+                ${changesHtml}
+                <div class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
+                  <span>Logged by ${escapeHtml(act.author)}</span>
+                  <span>System TS: ${escapeHtml(act.timestamp)}</span>
+                </div>
               </div>
-              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(act.note)}</p>
-              <div class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
-                <span>By ${escapeHtml(act.author)}</span>
-                <span>${escapeHtml(act.timestamp)}</span>
-              </div>
-            </div>
-          `
-          )
+            `;
+          })
           .join('');
       }
 
-      // Export Filtered Opportunities to CSV
+      // Export Full Final Report & Complete Stage-Wise Dated Comments Audit to CSV
       function exportToCsv() {
         const filtered = getFilteredOpportunities();
         if (filtered.length === 0) {
@@ -2106,19 +2242,24 @@
           'Netskope Sales Name',
           'Netskope SE Name',
           'Solution Offering',
-          'Stage',
+          'Current Stage',
           'Opportunity Start Date',
           'Target Closing Date',
           'Deal Value (INR Lakhs)',
           'User Count',
-          'Latest Update'
+          'Total Audit Entries',
+          'Complete Stage-Wise Comments & Audit History (Chronological)'
         ];
 
         const rows = filtered.map((opp) => {
-          const latestNote =
-            opp.activities && opp.activities.length > 0
-              ? `${opp.activities[0].milestone}: ${opp.activities[0].note}`
-              : '';
+          const auditHistory = (opp.activities || [])
+            .map((a, idx) => {
+              const dt = a.commentDate || a.timestamp;
+              const chg = a.changes && a.changes.length ? ` [Changes: ${a.changes.join('; ')}]` : '';
+              return `(${opp.activities.length - idx}) [${dt} | Stage: ${a.stageSnapshot} | By: ${a.author}] ${a.milestone}: ${a.note}${chg}`;
+            })
+            .join(' || ');
+
           return [
             opp.id,
             opp.partner,
@@ -2136,7 +2277,8 @@
             opp.closeDate,
             opp.valueLakhs,
             opp.users,
-            latestNote
+            (opp.activities || []).length,
+            auditHistory
           ].map((field) => `"${String(field || '').replace(/"/g, '""')}"`);
         });
 
@@ -2149,111 +2291,93 @@
           state.session.roleType === 'admin'
             ? 'All_Partners_Distis'
             : `${state.session.roleType}_${state.session.orgName.replace(/\s+/g, '_')}`;
-        link.setAttribute('download', `Netskope_Pipeline_${scopeLabel}_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.setAttribute('download', `Netskope_Final_Audit_Report_${scopeLabel}_${new Date().toISOString().slice(0, 10)}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
 
-        showToast(`Exported ${filtered.length} opportunit${filtered.length === 1 ? 'y' : 'ies'} to CSV.`);
+        showToast(`Exported Final Audit Report (${filtered.length} deals) to CSV.`);
       }
 
-      // Access Gate Modal Logic
-      function openAccessGateModal(defaultRole = null) {
+      // Admin-Only Workspace Switcher Modal
+      function openAccessGateModal() {
+        if (state.session.roleType !== 'admin') {
+          showToast('Access Denied: Only Netskope Channel Admins can switch workspaces.');
+          return;
+        }
         els.gatePinError.classList.add('hidden');
         els.gateAdminPinInput.value = '';
-
-        const roleToSelect = defaultRole || state.session.roleType || 'partner';
-        const radio = document.querySelector(`input[name="gateRoleType"][value="${roleToSelect}"]`);
+        const radio = document.querySelector('input[name="gateRoleType"][value="admin"]');
         if (radio) radio.checked = true;
-
-        updateAccessGateFields(roleToSelect);
+        updateAccessGateFields('admin');
         els.accessGateModal.classList.remove('hidden');
       }
 
       function updateAccessGateFields(roleType) {
         if (roleType === 'admin') {
           els.gateOrgSelectWrapper.classList.add('hidden');
-          els.gateAdminPinWrapper.classList.remove('hidden');
         } else if (roleType === 'partner') {
           els.gateOrgSelectWrapper.classList.remove('hidden');
-          els.gateAdminPinWrapper.classList.add('hidden');
           els.gateOrgLabel.textContent = '2. Select Partner Organization *';
-          const partners = getAllPartners();
-          els.gateOrgSelect.innerHTML = partners
-            .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
-            .join('');
-          if (state.session.roleType === 'partner' && partners.includes(state.session.orgName)) {
-            els.gateOrgSelect.value = state.session.orgName;
-          }
+          els.gateOrgSelect.innerHTML = APPROVED_PARTNERS.map(
+            (p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`
+          ).join('');
         } else if (roleType === 'distributor') {
           els.gateOrgSelectWrapper.classList.remove('hidden');
-          els.gateAdminPinWrapper.classList.add('hidden');
           els.gateOrgLabel.textContent = '2. Select Distributor Organization *';
-          const distis = getAllDistributors().filter((d) => d !== 'Direct / No Distributor');
-          els.gateOrgSelect.innerHTML = distis
-            .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
-            .join('');
-          if (state.session.roleType === 'distributor' && distis.includes(state.session.orgName)) {
-            els.gateOrgSelect.value = state.session.orgName;
-          }
+          els.gateOrgSelect.innerHTML = APPROVED_DISTRIBUTORS.map(
+            (d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`
+          ).join('');
         }
       }
 
-      // Shareable Public Links Modal Logic
+      // Admin-Only Shareable Public Links Modal
       function openShareLinksModal() {
+        if (state.session.roleType !== 'admin') {
+          showToast('Access Denied: Only Netskope Channel Admins can view portal links.');
+          return;
+        }
         const baseUrl = window.location.origin + window.location.pathname;
-        const partners = getAllPartners();
-        const distis = getAllDistributors().filter((d) => d !== 'Direct / No Distributor');
 
-        els.partnerShareLinksList.innerHTML = partners
-          .map((p) => {
-            const link = `${baseUrl}?role=partner&org=${encodeURIComponent(p)}`;
-            return `
-              <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-bold text-slate-900">${escapeHtml(p)} <span class="text-[10px] font-normal text-slate-400">(Partner-Only View)</span></div>
-                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 rounded-lg transition cursor-pointer">
-                    Copy Link
-                  </button>
-                  <button type="button" data-preview-scope-role="partner" data-preview-scope-org="${escapeHtml(p)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">
-                    Preview
-                  </button>
-                </div>
+        els.partnerShareLinksList.innerHTML = APPROVED_PARTNERS.map((p) => {
+          const link = `${baseUrl}?role=partner&org=${encodeURIComponent(p)}`;
+          return `
+            <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(p)} <span class="text-[10px] font-semibold text-[#ff6b00] ml-1">(Locked Partner View — Login Switch Disabled)</span></div>
+                <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
               </div>
-            `;
-          })
-          .join('');
-
-        els.distributorShareLinksList.innerHTML = distis
-          .map((d) => {
-            const link = `${baseUrl}?role=distributor&org=${encodeURIComponent(d)}`;
-            return `
-              <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-bold text-slate-900">${escapeHtml(d)} <span class="text-[10px] font-normal text-slate-400">(Distributor-Only View)</span></div>
-                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 rounded-lg transition cursor-pointer">
-                    Copy Link
-                  </button>
-                  <button type="button" data-preview-scope-role="distributor" data-preview-scope-org="${escapeHtml(d)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">
-                    Preview
-                  </button>
-                </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 rounded-lg transition cursor-pointer">
+                  Copy Link
+                </button>
               </div>
-            `;
-          })
-          .join('');
+            </div>
+          `;
+        }).join('');
 
-        const adminLink = `${baseUrl}?role=admin`;
+        els.distributorShareLinksList.innerHTML = APPROVED_DISTRIBUTORS.map((d) => {
+          const link = `${baseUrl}?role=distributor&org=${encodeURIComponent(d)}`;
+          return `
+            <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-slate-900">${escapeHtml(d)} <span class="text-[10px] font-semibold text-sky-700 ml-1">(Locked Distributor View — Login Switch Disabled)</span></div>
+                <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 rounded-lg transition cursor-pointer">
+                  Copy Link
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const adminLink = `${baseUrl}`;
         els.adminShareLinkBox.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="text-xs font-bold text-[#0b132b]">Netskope Channel / SE Admin View <span class="text-[10px] font-mono bg-slate-200 px-1.5 py-0.5 rounded ml-1">Admin PIN: 2026</span></div>
+            <div class="text-xs font-bold text-[#0b132b]">Netskope Channel / SE Master Admin Link <span class="text-[10px] font-mono bg-slate-200 px-1.5 py-0.5 rounded ml-1">Admin PIN: 2026</span></div>
             <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(adminLink)}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -2267,7 +2391,6 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-      // Copy text helper using execCommand fallback for iframe compatibility
       function copyTextToClipboard(text) {
         const tempInput = document.createElement('textarea');
         tempInput.value = text;
@@ -2277,7 +2400,7 @@
         tempInput.select();
         try {
           document.execCommand('copy');
-          showToast('Portal link copied to clipboard!');
+          showToast('Locked portal link copied to clipboard!');
         } catch (err) {
           showToast('Could not copy automatically—please copy URL manually.');
         }
@@ -2285,8 +2408,7 @@
       }
 
       // Event Listeners
-      els.openAccessGateBtn.addEventListener('click', () => openAccessGateModal());
-      els.switchAdminQuickBtn.addEventListener('click', () => openAccessGateModal('admin'));
+      els.openAccessGateBtn.addEventListener('click', openAccessGateModal);
       els.openShareLinksBtn.addEventListener('click', openShareLinksModal);
 
       document.querySelectorAll('input[name="gateRoleType"]').forEach((radio) => {
@@ -2297,13 +2419,15 @@
 
       els.accessGateForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const selectedRole = document.querySelector('input[name="gateRoleType"]:checked').value;
+        if (state.session.roleType !== 'admin') return;
 
+        if (els.gateAdminPinInput.value.trim() !== ADMIN_PIN) {
+          els.gatePinError.classList.remove('hidden');
+          return;
+        }
+
+        const selectedRole = document.querySelector('input[name="gateRoleType"]:checked').value;
         if (selectedRole === 'admin') {
-          if (els.gateAdminPinInput.value.trim() !== ADMIN_PIN) {
-            els.gatePinError.classList.remove('hidden');
-            return;
-          }
           state.session = { roleType: 'admin', orgName: 'Channel / SE Admin' };
         } else {
           const chosenOrg = els.gateOrgSelect.value;
@@ -2315,7 +2439,7 @@
         syncUrlQueryParams();
         els.accessGateModal.classList.add('hidden');
         renderAll();
-        showToast(`Switched workspace to ${state.session.orgName}`);
+        showToast(`Workspace switched to ${state.session.orgName}`);
       });
 
       // Solution Multi-Select Dropdown Interactions
@@ -2375,7 +2499,6 @@
         }
       });
 
-      // Close Solution Dropdown when clicking outside
       document.addEventListener('click', (e) => {
         if (!els.solutionDropdownMenu.classList.contains('hidden')) {
           if (!els.solutionDropdownContainer.contains(e.target)) {
@@ -2441,9 +2564,14 @@
         renderAll();
       });
 
-      els.exportCsvBtn.addEventListener('click', exportToCsv);
+      els.reportViewBtn.addEventListener('click', () => {
+        state.viewMode = 'REPORT';
+        renderAll();
+      });
 
-      // Delegate Table, Kanban, Share Modal & Close Modal Actions
+      els.exportCsvBtn.addEventListener('click', exportToCsv);
+      els.reportExportCsvBtn.addEventListener('click', exportToCsv);
+
       document.addEventListener('change', (e) => {
         const target = e.target;
         if (target && target.dataset && target.dataset.action === 'quick-stage') {
@@ -2470,20 +2598,6 @@
           copyTextToClipboard(copyBtn.dataset.copyLink);
         }
 
-        const previewBtn = e.target.closest('[data-preview-scope-role]');
-        if (previewBtn) {
-          state.session = {
-            roleType: previewBtn.dataset.previewScopeRole,
-            orgName: previewBtn.dataset.previewScopeOrg
-          };
-          state.partnerFilter = 'ALL';
-          state.distributorFilter = 'ALL';
-          syncUrlQueryParams();
-          els.shareLinksModal.classList.add('hidden');
-          renderAll();
-          showToast(`Previewing isolated workspace: ${state.session.orgName}`);
-        }
-
         const closeModalBtn = e.target.closest('[data-close-modal]');
         if (closeModalBtn) {
           const modalId = closeModalBtn.dataset.closeModal;
@@ -2491,19 +2605,17 @@
         }
       });
 
-      // Open New Opportunity Modal
       els.openNewOppModalBtn.addEventListener('click', () => {
         openOpportunityModal(null);
       });
 
-      // Edit button inside Activity Drawer
       els.drawerEditOppBtn.addEventListener('click', () => {
         if (!state.selectedOppId) return;
         els.activityModal.classList.add('hidden');
         openOpportunityModal(state.selectedOppId);
       });
 
-      // Submit New or Edited Opportunity Form
+      // Submit New or Edited Opportunity Form with Complete Field-Level Audit & Stage Comment Logging
       els.newOppForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const checkedSolutions = [...state.selectedModalSolutions];
@@ -2519,13 +2631,15 @@
         const partnerName =
           state.session.roleType === 'partner'
             ? state.session.orgName
-            : els.oppPartnerInput.value.trim();
+            : els.oppPartnerInput.value;
         const distributorName =
           state.session.roleType === 'distributor'
             ? state.session.orgName
             : els.oppDistributorInput.value;
 
         const stage = els.oppStageInput.value;
+        const commentDate = els.oppCommentDateInput.value || new Date().toISOString().slice(0, 10);
+        const noteText = els.oppNoteInput.value.trim();
         const now = new Date();
         const ts = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
         const actor =
@@ -2536,6 +2650,35 @@
         if (editId) {
           const existing = state.opportunities.find((o) => o.id === editId);
           if (existing) {
+            const fieldChanges = [];
+            if (existing.stage !== stage) fieldChanges.push(`Stage: ${existing.stage} → ${stage}`);
+            if (existing.distributor !== distributorName) fieldChanges.push(`Distributor: ${existing.distributor} → ${distributorName}`);
+            if (existing.partner !== partnerName) fieldChanges.push(`Partner: ${existing.partner} → ${partnerName}`);
+            if (Number(existing.valueLakhs) !== Number(els.oppValueInput.value)) {
+              fieldChanges.push(`Value: ₹${existing.valueLakhs}L → ₹${els.oppValueInput.value}L`);
+            }
+            if (existing.startDate !== els.oppStartDateInput.value) {
+              fieldChanges.push(`Start Date: ${existing.startDate} → ${els.oppStartDateInput.value}`);
+            }
+            if (existing.closeDate !== els.oppCloseDateInput.value) {
+              fieldChanges.push(`Close Date: ${existing.closeDate} → ${els.oppCloseDateInput.value}`);
+            }
+            if (existing.partnerSales !== els.oppPartnerSalesInput.value.trim()) {
+              fieldChanges.push(`Partner Sales: ${existing.partnerSales} → ${els.oppPartnerSalesInput.value.trim()}`);
+            }
+            if (existing.partnerPresales !== els.oppPartnerPresalesInput.value.trim()) {
+              fieldChanges.push(`Partner Presales: ${existing.partnerPresales} → ${els.oppPartnerPresalesInput.value.trim()}`);
+            }
+            if (existing.netskopeSales !== els.oppNetskopeSalesInput.value.trim()) {
+              fieldChanges.push(`Netskope Sales: ${existing.netskopeSales} → ${els.oppNetskopeSalesInput.value.trim()}`);
+            }
+            if (existing.se !== els.oppSeInput.value.trim()) {
+              fieldChanges.push(`Netskope SE: ${existing.se} → ${els.oppSeInput.value.trim()}`);
+            }
+            if (JSON.stringify(existing.solutions) !== JSON.stringify(checkedSolutions)) {
+              fieldChanges.push(`Products updated (${checkedSolutions.length} selected)`);
+            }
+
             existing.partner = partnerName;
             existing.distributor = distributorName;
             existing.region = els.oppRegionInput.value;
@@ -2554,22 +2697,25 @@
 
             existing.activities.unshift({
               timestamp: ts,
+              commentDate: commentDate,
               author: actor,
               stageSnapshot: stage,
-              milestone: 'Opportunity Details Updated',
-              note: `Updated deal metadata, distributor (${distributorName}), timeline (${existing.startDate} to ${existing.closeDate}), stakeholders, or Netskope product scope.`
+              actionType: 'Opportunity Edited',
+              milestone: `Stage Comment & Deal Edit (${stage})`,
+              note: noteText,
+              changes: fieldChanges.length > 0 ? fieldChanges : ['Stage comment logged']
             });
 
             saveData();
             els.newOppModal.classList.add('hidden');
             renderAll();
-            showToast(`Updated "${existing.customer}" (${existing.id})!`);
+            showToast(`Updated & audited "${existing.customer}" (${existing.id})!`);
           }
           return;
         }
 
         const newOpp = {
-          id: 'OPP-' + Math.floor(1000 + Math.random() * 9000),
+          id: 'OPP-' + Math.floor(2000 + Math.random() * 7999),
           partner: partnerName,
           distributor: distributorName,
           region: els.oppRegionInput.value,
@@ -2588,10 +2734,13 @@
           activities: [
             {
               timestamp: ts,
+              commentDate: commentDate,
               author: actor,
               stageSnapshot: stage,
-              milestone: 'Opportunity Registered',
-              note: els.oppNoteInput.value.trim()
+              actionType: 'Opportunity Registered',
+              milestone: `Opportunity Registered (${stage})`,
+              note: noteText,
+              changes: [`Created via ${distributorName}`]
             }
           ]
         };
@@ -2600,17 +2749,19 @@
         saveData();
         els.newOppModal.classList.add('hidden');
         renderAll();
-        showToast(`Added "${newOpp.customer}" (${newOpp.partner} / ${newOpp.distributor})!`);
+        showToast(`Registered & audited "${newOpp.customer}" (${newOpp.partner} / ${newOpp.distributor})!`);
       });
 
-      // Submit Activity / Status Update inside Drawer
+      // Submit Stage Comment inside Drawer
       els.addActivityForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const opp = state.opportunities.find((o) => o.id === state.selectedOppId);
         if (!opp) return;
 
+        const oldStage = opp.stage;
         const chosenStage = els.drawerStageSelect.value;
-        const milestoneText = els.drawerMilestoneInput.value.trim() || `Update (${chosenStage})`;
+        const chosenDate = els.drawerDateInput.value || new Date().toISOString().slice(0, 10);
+        const milestoneText = els.drawerMilestoneInput.value.trim() || `Stage Update (${chosenStage})`;
         const noteText = els.drawerNoteInput.value.trim();
         if (!noteText) return;
 
@@ -2621,29 +2772,34 @@
             ? 'Channel / SE Admin'
             : `${state.session.orgName} (${state.session.roleType})`;
 
+        const changes = oldStage !== chosenStage ? [`Stage: ${oldStage} → ${chosenStage}`] : [];
+
         opp.stage = chosenStage;
         opp.activities.unshift({
           timestamp: ts,
+          commentDate: chosenDate,
           author: actor,
           stageSnapshot: chosenStage,
+          actionType: 'Stage Comment',
           milestone: milestoneText,
-          note: noteText
+          note: noteText,
+          changes: changes
         });
 
         saveData();
         renderAll();
 
-        // Refresh Drawer Header & Timeline
         els.drawerCurrentStageBadge.textContent = opp.stage;
         els.drawerCurrentStageBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}`;
         els.drawerMilestoneInput.value = '';
         els.drawerNoteInput.value = '';
         renderTimelineList(opp);
-        showToast(`Logged update for ${opp.customer}`);
+        showToast(`Stage comment & date logged to audit trail for ${opp.customer}`);
       });
 
-      // Reset Demo Data
+      // Reset Demo Data (Admin Only)
       els.resetDemoDataBtn.addEventListener('click', () => {
+        if (state.session.roleType !== 'admin') return;
         state.opportunities = JSON.parse(JSON.stringify(INITIAL_OPPORTUNITIES));
         saveData();
         renderAll();
