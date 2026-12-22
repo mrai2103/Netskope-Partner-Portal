@@ -698,8 +698,8 @@
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" id="drawerEditOppBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 cursor-pointer">
-            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-            Edit Deal
+            <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+            Edit Stage &amp; Dates
           </button>
           <button type="button" data-close-modal="activityModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -5648,9 +5648,9 @@
                   type="button"
                   data-action="edit-opp"
                   data-id="${escapeHtml(opp.id)}"
-                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[10px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[10px] font-semibold bg-[#0b132b] hover:bg-slate-800 text-white transition cursor-pointer"
                 >
-                  Edit Stage/Dates
+                  Edit Stage / Dates
                 </button>
               </div>
             </td>
@@ -5835,12 +5835,13 @@
                   <span class="text-slate-400 block text-[10px] uppercase">Est. Value</span>
                   <strong class="text-sm font-extrabold text-slate-900">${formatINR(opp.valueLakhs)}</strong>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer">
-                    Edit Deal
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b132b] hover:bg-slate-800 text-white shadow-2xs cursor-pointer">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+                    Edit Stage, Dates &amp; Comment
                   </button>
-                  <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white cursor-pointer">
-                    + Add Stage Comment
+                  <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-2xs cursor-pointer">
+                    + Add Comment
                   </button>
                 </div>
               </div>
@@ -6095,6 +6096,23 @@
           els.solutionDropdownTrigger.classList.add('bg-white', 'hover:border-[#ff6b00]', 'cursor-pointer');
           els.solutionDropdownTrigger.classList.remove('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'opacity-85');
         }
+
+        // Visually highlight editable Stage & Date fields when in Edit Mode
+        const editableControls = [
+          els.oppStageInput,
+          els.oppStartMonthInput,
+          els.oppCloseMonthInput,
+          els.oppStartDateInput,
+          els.oppCloseDateInput
+        ];
+        editableControls.forEach((ctrl) => {
+          if (!ctrl) return;
+          if (locked) {
+            ctrl.classList.add('ring-2', 'ring-[#ff6b00]/40', 'border-[#ff6b00]', 'bg-orange-50/30');
+          } else {
+            ctrl.classList.remove('ring-2', 'ring-[#ff6b00]/40', 'border-[#ff6b00]', 'bg-orange-50/30');
+          }
+        });
       }
 
       // Open Modal in Create or Edit Mode (Edit Mode restricts editing strictly to Stage, Dates & Comments)
