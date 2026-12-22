@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netskope Partner &amp; Distributor Pipeline Portal</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            netskope: {
+              navy: '#0b132b',
+              slate: '#1e293b',
+              orange: '#ff6b00',
+              orangeHover: '#e65c00',
+              orangeLight: '#fff7ed',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar for Kanban, tables & dropdowns */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Scoped Portal Bar -->
+  <header class="bg-[#0b132b] text-white border-b-4 border-[#ff6b00] sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-[#ff6b00] flex items-center justify-center font-extrabold text-white text-lg shadow-sm">
+            N
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-base sm:text-lg tracking-tight text-white">NETSKOPE</span>
+              <span class="text-[#ff6b00] font-bold">|</span>
+              <span class="text-sm sm:text-base font-medium text-slate-200">Partner &amp; Distributor Pipeline Portal</span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">India Channel &amp; SE Operations &bull; South, North &amp; West Regions</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Scoped Identity Pill, Share Links, Export CSV, New Opportunity -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Active Session / Portal Identity Pill -->
+        <div id="activeSessionBadge" class="flex items-center gap-2 bg-slate-900/95 border border-slate-700 rounded-lg px-3 py-1.5">
+          <span id="sessionRoleDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <div class="text-xs">
+            <span class="text-slate-400">Portal:</span>
+            <strong id="sessionOrgLabel" class="text-white ml-1">Channel / SE Admin</strong>
+          </div>
+          <button id="openAccessGateBtn" type="button" class="ml-1.5 text-[11px] font-semibold text-[#ff6b00] hover:text-orange-300 underline cursor-pointer">
+            Switch / Login
+          </button>
+        </div>
+
+        <!-- Share Public / Partner Links Button -->
+        <button id="openShareLinksBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer">
+          <i data-lucide="share-2" class="w-4 h-4 text-[#ff6b00]"></i>
+          Share Portal Links
+        </button>
+
+        <!-- Export CSV -->
+        <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Export CSV
+        </button>
+
+        <!-- + New Opportunity -->
+        <button id="openNewOppModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          New Opportunity
+        </button>
+      </div>
+    </div>
+
+    <!-- Strict Data Isolation Banner (shown when logged in as a specific Partner or Distributor) -->
+    <div id="partnerScopeBanner" class="hidden bg-[#ff6b00]/15 border-t border-[#ff6b00]/30 px-4 py-1.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-orange-200">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
+          <span>
+            <strong class="text-white">Isolated <span id="scopeRoleTypeLabel">Partner</span> Workspace:</strong> Data is strictly filtered to <strong id="partnerScopeName" class="text-[#ff6b00]"></strong>. Other partners and distributors cannot view your opportunities.
+          </span>
+        </span>
+        <button id="switchAdminQuickBtn" type="button" class="underline hover:text-white font-medium cursor-pointer">
+          Channel Admin Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Toast / Inline Notification Banner -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-[#0b132b] text-white border-l-4 border-[#ff6b00] px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 max-w-sm transition-all">
+      <div class="w-2 h-2 rounded-full bg-[#ff6b00]"></div>
+      <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
+    </div>
+
+    <!-- 2. KPI Summary Cards -->
+    <section aria-label="Pipeline KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1: Total Pipeline Value -->
+      <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pipeline Value</span>
+          <span class="w-8 h-8 rounded-lg bg-orange-50 text-[#ff6b00] flex items-center justify-center font-bold text-sm">₹</span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiPipelineValue" class="text-2xl sm:text-3xl font-extrabold text-slate-900">₹0.00 Cr</div>
+          <p id="kpiPipelineSub" class="text-xs text-slate-500 mt-1">Across 0 active opportunities</p>
+        </div>
+      </div>
+
+      <!-- KPI 2: Active Demos -->
+      <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Demos</span>
+          <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiActiveDemos" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+          <p id="kpiDemosSub" class="text-xs text-slate-500 mt-1">0 Scheduled &bull; 0 Completed</p>
+        </div>
+      </div>
+
+      <!-- KPI 3: Active POCs -->
+      <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active POCs</span>
+          <span class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-3">
+          <div id="kpiActivePocs" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+          <p id="kpiPocsSub" class="text-xs text-slate-500 mt-1">0 Requested &bull; 0 In Progress &bull; 0 Done</p>
+        </div>
+      </div>
+
+      <!-- KPI 4: Opportunities & Win Rate -->
+      <div class="bg-white rounded-xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Opportunities &amp; Win Rate</span>
+          <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div class="mt-3">
+          <div class="flex items-baseline gap-2">
+            <span id="kpiTotalOpps" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+            <span id="kpiWinRateBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0% Win Rate</span>
+          </div>
+          <p id="kpiClosingSub" class="text-xs text-slate-500 mt-1">0 closing this quarter</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Filter, Search & View Toggle Bar -->
+    <section class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <!-- Search & Dropdowns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 flex-1">
+          <!-- Search Input -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search customer, owner, city..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+          </div>
+
+          <!-- Filter by Partner (hidden/locked when logged in as a Partner) -->
+          <div id="partnerFilterWrapper">
+            <select id="partnerFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+              <option value="ALL">Partner: All Partners</option>
+            </select>
+          </div>
+
+          <!-- Filter by Distributor (hidden/locked when logged in as a Distributor) -->
+          <div id="distributorFilterWrapper">
+            <select id="distributorFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+              <option value="ALL">Distributor: All</option>
+            </select>
+          </div>
+
+          <!-- Filter by Netskope Product / Solution -->
+          <div>
+            <select id="solutionFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+              <option value="ALL">Product: All Solutions</option>
+            </select>
+          </div>
+
+          <!-- Filter by Region -->
+          <div>
+            <select id="regionFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+              <option value="ALL">Region: All Regions</option>
+              <option value="South">South (BLR / HYD / MAA)</option>
+              <option value="North">North (Delhi NCR / Gurgaon)</option>
+              <option value="West">West (Mumbai / Pune)</option>
+            </select>
+          </div>
+
+          <!-- Filter by Stage -->
+          <div>
+            <select id="stageFilter" class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+              <option value="ALL">Stage: All Stages</option>
+              <option value="Lead / Discovery">Lead / Discovery</option>
+              <option value="Demo Scheduled">Demo Scheduled</option>
+              <option value="Demo Completed">Demo Completed</option>
+              <option value="POC Requested">POC Requested</option>
+              <option value="POC In Progress">POC In Progress</option>
+              <option value="POC Completed">POC Completed</option>
+              <option value="Proposal / Commercials">Proposal / Commercials</option>
+              <option value="Closed Won">Closed Won</option>
+              <option value="Closed Lost">Closed Lost</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- View Mode Toggle & Reset -->
+        <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+          <button id="resetFiltersBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 px-2.5 py-2 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+            Clear Filters
+          </button>
+
+          <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+            <button id="tableViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              Table
+            </button>
+            <button id="kanbanViewBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+              </svg>
+              Kanban
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. Table View Container -->
+    <section id="tableViewContainer" class="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="py-3.5 px-4">Customer &amp; City</th>
+              <th class="py-3.5 px-4">Partner &amp; Distributor</th>
+              <th class="py-3.5 px-4">Solution Offering</th>
+              <th class="py-3.5 px-4">Stage &amp; Timeline</th>
+              <th class="py-3.5 px-4 text-right">Deal Value</th>
+              <th class="py-3.5 px-4">Stakeholders (Partner &amp; Netskope)</th>
+              <th class="py-3.5 px-4">Latest Milestone</th>
+              <th class="py-3.5 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+      <!-- Empty State -->
+      <div id="tableEmptyState" class="hidden py-12 px-4 text-center">
+        <p class="text-sm font-semibold text-slate-700">No opportunities match your current portal view or filters.</p>
+        <p class="text-xs text-slate-500 mt-1">Click "+ New Opportunity" to register a deal or clear active search filters.</p>
+      </div>
+    </section>
+
+    <!-- 4B. Kanban Board Container -->
+    <section id="kanbanViewContainer" class="hidden overflow-x-auto pb-4">
+      <div id="kanbanColumnsGrid" class="flex gap-4 min-w-max">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        Netskope India Partner &amp; Distributor Enablement &bull; Scoped Pipeline &amp; Demo/POC Tracker
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="lastSavedIndicator" class="text-slate-400">Saved locally in browser</span>
+        <button id="resetDemoDataBtn" type="button" class="text-slate-500 hover:text-rose-600 underline font-medium cursor-pointer">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: New / Edit Opportunity Modal -->
+  <div id="newOppModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-6">
+      <!-- Modal Header -->
+      <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
+        <div>
+          <h2 id="oppModalTitle" class="text-base sm:text-lg font-bold">Register New Partner Opportunity</h2>
+          <p id="oppModalSubtitle" class="text-xs text-slate-300">Log customer details, distributor routing, timeline dates, stakeholders, and Netskope product scope</p>
+        </div>
+        <button type="button" data-close-modal="newOppModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="newOppForm" class="p-6 space-y-5 max-h-[84vh] overflow-y-auto">
+        <input type="hidden" id="editingOppId" value="" />
+
+        <!-- Section 1: Partner, Distributor & Customer Account -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2.5">1. Partner, Distributor &amp; Customer Account</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Partner Name -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Organization *</label>
+              <input id="oppPartnerInput" list="partnerSuggestions" required placeholder="e.g., Gicel, Innovate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+              <datalist id="partnerSuggestions">
+                <option value="Gicel"></option>
+                <option value="Innovate"></option>
+                <option value="TechSecure India"></option>
+                <option value="CloudEdge Solutions"></option>
+              </datalist>
+            </div>
+
+            <!-- Distributor Selection Dropdown -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Distributor *</label>
+              <select id="oppDistributorInput" required class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00] cursor-pointer">
+                <option value="">-- Select Distributor --</option>
+                <option value="Redington India">Redington India</option>
+                <option value="Ingram Micro India">Ingram Micro India</option>
+                <option value="Exclusive Networks India">Exclusive Networks India</option>
+                <option value="Savex Technologies">Savex Technologies</option>
+                <option value="Rah Infotech">Rah Infotech</option>
+                <option value="Direct / No Distributor">Direct / No Distributor</option>
+              </select>
+            </div>
+
+            <!-- Region -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Region *</label>
+              <select id="oppRegionInput" required class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]">
+                <option value="South">South</option>
+                <option value="North">North</option>
+                <option value="West">West</option>
+              </select>
+            </div>
+
+            <!-- Customer Account Name -->
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Account *</label>
+              <input id="oppCustomerInput" type="text" required placeholder="e.g., FinServe Technologies Pvt Ltd" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- City -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">City *</label>
+              <input id="oppCityInput" type="text" required placeholder="e.g., Bangalore, Mumbai" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Interactive Multi-Select Dropdown for Netskope Solution Offering -->
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-1.5">
+            2. Netskope Solution Offering * (Click dropdown to select one or more products)
+          </label>
+          <div id="solutionDropdownContainer" class="relative">
+            <!-- Dropdown Trigger Button -->
+            <button
+              type="button"
+              id="solutionDropdownTrigger"
+              aria-expanded="false"
+              class="w-full min-h-[44px] px-3.5 py-2 text-left bg-white border border-slate-300 hover:border-[#ff6b00] rounded-xl shadow-2xs flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 cursor-pointer transition"
+            >
+              <div id="selectedSolutionsChips" class="flex flex-wrap items-center gap-1.5 flex-1">
+                <span class="text-sm text-slate-400">Select Netskope products from dropdown...</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="selectedSolutionsCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-[#ff6b00]">0</span>
+                <svg id="solutionDropdownChevron" class="w-4 h-4 text-slate-500 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Dropdown Menu Panel -->
+            <div
+              id="solutionDropdownMenu"
+              class="hidden absolute left-0 right-0 mt-1.5 z-40 bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden"
+            >
+              <!-- Search & Select All / Clear Header -->
+              <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <input
+                  type="text"
+                  id="solutionDropdownSearch"
+                  placeholder="Filter Netskope products (e.g., DLP, SWG, AI, NPA)..."
+                  class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]"
+                />
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="selectAllSolutionsBtn" class="text-[11px] font-semibold text-[#ff6b00] hover:underline cursor-pointer">
+                    Select All
+                  </button>
+                  <span class="text-slate-300">|</span>
+                  <button type="button" id="clearSolutionsBtn" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 hover:underline cursor-pointer">
+                    Clear
+                  </button>
+                  <button type="button" id="doneSolutionsBtn" class="ml-1 px-2.5 py-1 text-[11px] font-semibold bg-[#0b132b] text-white rounded-md cursor-pointer">
+                    Done
+                  </button>
+                </div>
+              </div>
+
+              <!-- Scrollable Options List -->
+              <div id="solutionsDropdownList" class="max-h-56 overflow-y-auto divide-y divide-slate-100 p-1.5">
+                <!-- Populated dynamically from NETSKOPE_PRODUCTS -->
+              </div>
+            </div>
+          </div>
+          <p id="solutionErrorMsg" class="hidden text-xs text-rose-600 mt-1 font-medium">Please select at least one Netskope product from the Solution Offering dropdown.</p>
+        </div>
+
+        <!-- Section 3: Stakeholder Mapping (Partner & Netskope Owners) -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2">3. Stakeholder Mapping (Partner &amp; Netskope Owners)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <!-- Partner Sales Name -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Sales Name *</label>
+              <input id="oppPartnerSalesInput" type="text" required placeholder="e.g., Rajesh Verma" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- Partner Presales Name -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Partner Presales Name *</label>
+              <input id="oppPartnerPresalesInput" type="text" required placeholder="e.g., Siddharth Menon" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- Netskope Sales Name -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Netskope Sales Name *</label>
+              <input id="oppNetskopeSalesInput" type="text" required placeholder="e.g., Vikramaditya Rao" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- Assigned Netskope SE -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Netskope SE Name *</label>
+              <input id="oppSeInput" type="text" required placeholder="e.g., Mukesh" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Stage, Timeline Dates & Commercials -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2">4. Stage, Opportunity Timeline &amp; Sizing</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <!-- Current Stage -->
+            <div class="lg:col-span-1">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Current Stage *</label>
+              <select id="oppStageInput" required class="w-full px-2.5 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]">
+                <option value="Lead / Discovery">Lead / Discovery</option>
+                <option value="Demo Scheduled">Demo Scheduled</option>
+                <option value="Demo Completed">Demo Completed</option>
+                <option value="POC Requested">POC Requested</option>
+                <option value="POC In Progress">POC In Progress</option>
+                <option value="POC Completed">POC Completed</option>
+                <option value="Proposal / Commercials">Proposal / Commercials</option>
+                <option value="Closed Won">Closed Won</option>
+                <option value="Closed Lost">Closed Lost</option>
+              </select>
+            </div>
+
+            <!-- Opportunity Start Date -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Opportunity Start Date *</label>
+              <input id="oppStartDateInput" type="date" required class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- Target Closing Date -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Target Closing Date *</label>
+              <input id="oppCloseDateInput" type="date" required class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- Estimated Deal Value (₹ Lakhs) -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Deal Value (₹ Lakhs) *</label>
+              <input id="oppValueInput" type="number" step="0.5" min="1" required placeholder="e.g., 75" class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+
+            <!-- User Count -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">User Count *</label>
+              <input id="oppUsersInput" type="number" min="25" required placeholder="e.g., 2000" class="w-full px-2.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Initial Status Note (shown when creating new opportunity) -->
+        <div id="initialNoteWrapper">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Initial Status Note / Demo or POC Scope *</label>
+          <textarea id="oppNoteInput" rows="2" required placeholder="e.g., Customer evaluating SkopeAI, Next Gen SWG & Endpoint DLP for 2,000 users; Demo scheduled for next week." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]"></textarea>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button type="button" data-close-modal="newOppModal" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="saveOppSubmitBtn" class="px-5 py-2 text-xs sm:text-sm font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white rounded-lg shadow-sm cursor-pointer">
+            Save Opportunity
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER / MODAL 2: Log Update & Activity Timeline -->
+  <div id="activityModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-2xl h-full shadow-2xl flex flex-col border-l border-slate-200">
+      <!-- Drawer Header -->
+      <div class="bg-[#0b132b] text-white px-6 py-4 flex items-start justify-between border-b-2 border-[#ff6b00]">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drawerPartnerBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#ff6b00] text-white">Partner</span>
+            <span id="drawerDistributorBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-orange-200 border border-slate-700">Distributor</span>
+            <span id="drawerRegionText" class="text-xs text-slate-300">Region &bull; City</span>
+            <span id="drawerTimelinePill" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-slate-700">Timeline</span>
+          </div>
+          <h2 id="drawerCustomerTitle" class="text-lg font-bold">Customer Account</h2>
+          <p id="drawerDealMeta" class="text-xs text-slate-300">₹0 L &bull; 0 Users &bull; Start: YYYY-MM-DD &rarr; Close: YYYY-MM-DD</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="drawerEditOppBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 cursor-pointer">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            Edit Deal
+          </button>
+          <button type="button" data-close-modal="activityModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stakeholder & Product Summary Strip inside Drawer -->
+      <div class="bg-slate-100 border-b border-slate-200 px-6 py-3 space-y-2.5">
+        <div id="drawerStakeholdersGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="drawerSolutionsRow" class="flex flex-wrap gap-1 pt-1 border-t border-slate-200/80">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Post New Status Update Form -->
+      <form id="addActivityForm" class="p-5 bg-slate-50 border-b border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Log Demo / POC Update</span>
+          <span id="drawerCurrentStageBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">Stage</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Update Stage (Optional)</label>
+            <select id="drawerStageSelect" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]">
+              <option value="Lead / Discovery">Lead / Discovery</option>
+              <option value="Demo Scheduled">Demo Scheduled</option>
+              <option value="Demo Completed">Demo Completed</option>
+              <option value="POC Requested">POC Requested</option>
+              <option value="POC In Progress">POC In Progress</option>
+              <option value="POC Completed">POC Completed</option>
+              <option value="Proposal / Commercials">Proposal / Commercials</option>
+              <option value="Closed Won">Closed Won</option>
+              <option value="Closed Lost">Closed Lost</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Milestone Type / Date</label>
+            <input id="drawerMilestoneInput" type="text" placeholder="e.g., Demo Done / POC Kickoff Dec 28" class="w-full px-2.5 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1">Activity / Technical Note *</label>
+          <textarea id="drawerNoteInput" rows="2" required placeholder="e.g., Completed AICC end-to-end demo; customer appreciated depth of product. Scheduling POC next." class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-4 py-2 text-xs font-semibold bg-[#0b132b] hover:bg-slate-800 text-white rounded-lg shadow-sm cursor-pointer">
+            Post Update to Timeline
+          </button>
+        </div>
+      </form>
+
+      <!-- Activity Timeline List -->
+      <div class="flex-1 p-6 overflow-y-auto">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Activity &amp; Milestone History</h3>
+        <div id="drawerTimelineList" class="space-y-4 border-l-2 border-slate-200 ml-2 pl-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Portal Access Gate (Partner / Distributor / Channel Admin Login) -->
+  <div id="accessGateModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Select Scoped Portal Workspace</h2>
+          <p class="text-xs text-slate-300">Strict data isolation ensures each Partner &amp; Distributor only views their own pipeline</p>
+        </div>
+        <button type="button" data-close-modal="accessGateModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="accessGateForm" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. Portal Role Type *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
+              <input type="radio" name="gateRoleType" value="partner" checked class="text-[#ff6b00] focus:ring-[#ff6b00]" />
+              Partner
+            </label>
+            <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
+              <input type="radio" name="gateRoleType" value="distributor" class="text-[#ff6b00] focus:ring-[#ff6b00]" />
+              Distributor
+            </label>
+            <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-slate-300 has-checked:border-[#ff6b00] has-checked:bg-orange-50 text-xs font-semibold cursor-pointer">
+              <input type="radio" name="gateRoleType" value="admin" class="text-[#ff6b00] focus:ring-[#ff6b00]" />
+              Netskope Admin
+            </label>
+          </div>
+        </div>
+
+        <!-- Partner / Distributor Organization Selector -->
+        <div id="gateOrgSelectWrapper">
+          <label id="gateOrgLabel" class="block text-xs font-semibold text-slate-700 mb-1">2. Select Partner Organization *</label>
+          <select id="gateOrgSelect" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Admin PIN Box (shown only when Netskope Admin is chosen) -->
+        <div id="gateAdminPinWrapper" class="hidden bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="gateAdminPinInput" class="text-xs font-semibold text-slate-700">Netskope Channel / SE Admin PIN *</label>
+            <span class="text-[11px] font-mono bg-slate-200 text-slate-700 px-2 py-0.5 rounded">Demo PIN: 2026</span>
+          </div>
+          <input id="gateAdminPinInput" type="password" placeholder="Enter Admin PIN (2026)" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#ff6b00]" />
+          <p id="gatePinError" class="hidden text-xs text-rose-600 font-medium">Incorrect Admin PIN. Use 2026 for Channel / SE Admin access.</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" data-close-modal="accessGateModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 text-xs sm:text-sm font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white rounded-lg shadow-sm cursor-pointer">
+            Enter Isolated Workspace
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Share Public / Partner / Distributor Portal Links -->
+  <div id="shareLinksModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-6">
+      <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">Shareable Public Portal Links (Scoped Isolation)</h2>
+          <p class="text-xs text-slate-300">Share dedicated URLs with each Partner &amp; Distributor—each link automatically locks visibility to that organization only</p>
+        </div>
+        <button type="button" data-close-modal="shareLinksModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Info Callout -->
+        <div class="bg-orange-50 border border-orange-200 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
+          <div class="font-bold text-[#0b132b] flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#ff6b00]"></i>
+            How Public Link Isolation Works
+          </div>
+          <p>
+            When you share a Partner link (<code class="bg-white px-1.5 py-0.5 rounded border border-orange-200 text-[11px]">?role=partner&amp;org=Gicel</code>) or Distributor link (<code class="bg-white px-1.5 py-0.5 rounded border border-orange-200 text-[11px]">?role=distributor&amp;org=Redington+India</code>), the portal opens directly into their isolated workspace. Other partners' and distributors' opportunities are hidden and inaccessible without the Netskope Admin PIN.
+          </p>
+        </div>
+
+        <!-- Partner Links Table -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Partner-Scoped Portal Links</h3>
+          <div id="partnerShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Distributor Links Table -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Distributor-Scoped Portal Links</h3>
+          <div id="distributorShareLinksList" class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Netskope Channel Admin Link -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Netskope Channel &amp; SE Master Admin Link</h3>
+          <div id="adminShareLinkBox" class="border border-slate-200 rounded-xl p-3 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'netskope_india_partner_disti_portal_v3';
+      const ADMIN_PIN = '2026';
+
+      const STAGES = [
+        'Lead / Discovery',
+        'Demo Scheduled',
+        'Demo Completed',
+        'POC Requested',
+        'POC In Progress',
+        'POC Completed',
+        'Proposal / Commercials',
+        'Closed Won',
+        'Closed Lost'
+      ];
+
+      // Comprehensive Netskope Product Portfolio (11 Solutions)
+      const NETSKOPE_PRODUCTS = [
+        'Next Gen SWG (Secure Web Gateway)',
+        'CASB (Inline & API)',
+        'Enterprise DLP (Web / SaaS)',
+        'Endpoint DLP',
+        'Email DLP (SMTP Proxy / API)',
+        'Netskope Private Access (NPA / ZTNA)',
+        'Cloud Firewall (CFW) & ATP',
+        'SSPM & CSPM',
+        'SkopeAI / AI Security & Agentic Reverse Proxy',
+        'Remote Browser Isolation (RBI)',
+        'Digital Experience Management (DEM)'
+      ];
+
+      // Core Distributors in India
+      const DEFAULT_DISTRIBUTORS = [
+        'Redington India',
+        'Ingram Micro India',
+        'Exclusive Networks India',
+        'Savex Technologies',
+        'Rah Infotech',
+        'Direct / No Distributor'
+      ];
+
+      // Pre-populated realistic Indian enterprise deals across South, North, and West
+      const INITIAL_OPPORTUNITIES = [
+        {
+          id: 'OPP-1001',
+          partner: 'Gicel',
+          distributor: 'Redington India',
+          region: 'South',
+          customer: 'FinCore Global Services',
+          city: 'Bangalore',
+          partnerSales: 'Rajesh Verma',
+          partnerPresales: 'Siddharth Menon',
+          netskopeSales: 'Vikramaditya Rao',
+          se: 'Mukesh',
+          solutions: [
+            'SkopeAI / AI Security & Agentic Reverse Proxy',
+            'Next Gen SWG (Secure Web Gateway)',
+            'Enterprise DLP (Web / SaaS)'
+          ],
+          stage: 'Demo Completed',
+          startDate: '2026-12-01',
+          closeDate: '2027-02-15',
+          valueLakhs: 85,
+          users: 3200,
+          activities: [
+            {
+              timestamp: '2026-12-20 16:30',
+              author: 'Mukesh (Netskope SE)',
+              stageSnapshot: 'Demo Completed',
+              milestone: 'AICC & Guardrails Demo Done',
+              note: 'Demonstrated AICC end-to-end and customer appreciated the depth of the product. Follow-up POC scoping call planned before current subscription expires.'
+            },
+            {
+              timestamp: '2026-12-10 11:00',
+              author: 'Gicel Sales Team',
+              stageSnapshot: 'Demo Scheduled',
+              milestone: 'Discovery Completed',
+              note: 'Customer looking to govern employee ChatGPT/Copilot usage and prevent source code leakage.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1002',
+          partner: 'Innovate',
+          distributor: 'Exclusive Networks India',
+          region: 'West',
+          customer: 'Apex Capital & Securities',
+          city: 'Mumbai',
+          partnerSales: 'Neha Kulkarni',
+          partnerPresales: 'Prashant Deshmukh',
+          netskopeSales: 'Amitabh Joshi',
+          se: 'Mukesh',
+          solutions: [
+            'Endpoint DLP',
+            'Email DLP (SMTP Proxy / API)',
+            'Enterprise DLP (Web / SaaS)',
+            'Next Gen SWG (Secure Web Gateway)'
+          ],
+          stage: 'POC In Progress',
+          startDate: '2026-11-18',
+          closeDate: '2027-01-30',
+          valueLakhs: 145,
+          users: 4500,
+          activities: [
+            {
+              timestamp: '2026-12-21 18:15',
+              author: 'Innovate Pre-Sales',
+              stageSnapshot: 'POC In Progress',
+              milestone: 'Next Gen Forensics S3 Configured',
+              note: 'Configured AWS S3 bucket for Web, SMTP Email Proxy, and Endpoint DLP forensics. Testing Aadhaar OCR & vertical split detection.'
+            },
+            {
+              timestamp: '2026-12-05 14:00',
+              author: 'Mukesh (Netskope SE)',
+              stageSnapshot: 'POC Requested',
+              milestone: 'BOM3 Tenant Provisioned',
+              note: 'POC tenant provisioned on BOM3 MP for 250 pilot endpoints.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1003',
+          partner: 'Gicel',
+          distributor: 'Ingram Micro India',
+          region: 'North',
+          customer: 'IndusHealth Pharma Corp',
+          city: 'Delhi NCR',
+          partnerSales: 'Manish Malhotra',
+          partnerPresales: 'Deepak Arora',
+          netskopeSales: 'Sandeep Kapoor',
+          se: 'Rohit Sharma',
+          solutions: [
+            'Netskope Private Access (NPA / ZTNA)',
+            'Next Gen SWG (Secure Web Gateway)',
+            'Digital Experience Management (DEM)'
+          ],
+          stage: 'Proposal / Commercials',
+          startDate: '2026-10-25',
+          closeDate: '2027-01-12',
+          valueLakhs: 110,
+          users: 2800,
+          activities: [
+            {
+              timestamp: '2026-12-19 15:40',
+              author: 'Gicel Account Lead',
+              stageSnapshot: 'Proposal / Commercials',
+              milestone: 'POC Sign-Off Received',
+              note: 'VPN replacement POC passed all 14 success criteria. Final BOQ submitted via Ingram Micro India with 3-year enterprise pricing.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1004',
+          partner: 'TechSecure India',
+          distributor: 'Redington India',
+          region: 'South',
+          customer: 'Deccan BioLabs Ltd',
+          city: 'Hyderabad',
+          partnerSales: 'Suresh Reddy',
+          partnerPresales: 'Venkat Naidu',
+          netskopeSales: 'Vikramaditya Rao',
+          se: 'Karthik R',
+          solutions: [
+            'SkopeAI / AI Security & Agentic Reverse Proxy',
+            'CASB (Inline & API)',
+            'SSPM & CSPM'
+          ],
+          stage: 'POC Requested',
+          startDate: '2026-12-04',
+          closeDate: '2027-02-28',
+          valueLakhs: 68,
+          users: 1800,
+          activities: [
+            {
+              timestamp: '2026-12-18 12:10',
+              author: 'TechSecure India SE',
+              stageSnapshot: 'POC Requested',
+              milestone: 'MCP & Copilot Studio Scope',
+              note: 'Customer building internal Microsoft Copilot Studio agents connecting to Jira/Confluence MCP servers; requested Agentic Reverse Proxy evaluation.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1005',
+          partner: 'CloudEdge Solutions',
+          distributor: 'Savex Technologies',
+          region: 'South',
+          customer: 'Coromandel Auto & Mobility',
+          city: 'Chennai',
+          partnerSales: 'Aravind Swaminathan',
+          partnerPresales: 'Lakshmi Narayanan',
+          netskopeSales: 'Vikramaditya Rao',
+          se: 'Ananya Nair',
+          solutions: [
+            'Next Gen SWG (Secure Web Gateway)',
+            'Endpoint DLP',
+            'Cloud Firewall (CFW) & ATP',
+            'Remote Browser Isolation (RBI)'
+          ],
+          stage: 'Demo Scheduled',
+          startDate: '2026-12-12',
+          closeDate: '2027-03-15',
+          valueLakhs: 54,
+          users: 2100,
+          activities: [
+            {
+              timestamp: '2026-12-17 10:20',
+              author: 'CloudEdge Solutions',
+              stageSnapshot: 'Demo Scheduled',
+              milestone: 'Executive Demo Set for Dec 29',
+              note: 'CISO wants deep-dive on USB device control + content-aware Endpoint DLP for CAD engineering files.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1006',
+          partner: 'Innovate',
+          distributor: 'Exclusive Networks India',
+          region: 'West',
+          customer: 'Sahyadri Logistics & Ports',
+          city: 'Pune',
+          partnerSales: 'Neha Kulkarni',
+          partnerPresales: 'Prashant Deshmukh',
+          netskopeSales: 'Amitabh Joshi',
+          se: 'Mukesh',
+          solutions: [
+            'Netskope Private Access (NPA / ZTNA)',
+            'Email DLP (SMTP Proxy / API)',
+            'CASB (Inline & API)'
+          ],
+          stage: 'Closed Won',
+          startDate: '2026-09-15',
+          closeDate: '2026-12-15',
+          valueLakhs: 92,
+          users: 2400,
+          activities: [
+            {
+              timestamp: '2026-12-15 17:00',
+              author: 'Innovate Channel Lead',
+              stageSnapshot: 'Closed Won',
+              milestone: 'PO Received & Tenant Live',
+              note: 'Purchase order received via Exclusive Networks India! Deployment kick-off scheduled for first week of January.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1007',
+          partner: 'Gicel',
+          distributor: 'Redington India',
+          region: 'South',
+          customer: 'Kaveri Digital Payments',
+          city: 'Bangalore',
+          partnerSales: 'Rajesh Verma',
+          partnerPresales: 'Siddharth Menon',
+          netskopeSales: 'Vikramaditya Rao',
+          se: 'Mukesh',
+          solutions: [
+            'SkopeAI / AI Security & Agentic Reverse Proxy',
+            'Endpoint DLP',
+            'Enterprise DLP (Web / SaaS)',
+            'Digital Experience Management (DEM)'
+          ],
+          stage: 'POC Completed',
+          startDate: '2026-11-02',
+          closeDate: '2027-01-25',
+          valueLakhs: 160,
+          users: 5000,
+          activities: [
+            {
+              timestamp: '2026-12-16 19:00',
+              author: 'Mukesh (Netskope SE)',
+              stageSnapshot: 'POC Completed',
+              milestone: 'Technical Win Confirmed',
+              note: 'Completed 3-week POC across 400 users; RBI compliance audit requirements fully met. Moving to commercial negotiation.'
+            }
+          ]
+        },
+        {
+          id: 'OPP-1008',
+          partner: 'TechSecure India',
+          distributor: 'Rah Infotech',
+          region: 'North',
+          customer: 'Yamuna Retail & E-Commerce',
+          city: 'Gurgaon',
+          partnerSales: 'Manish Malhotra',
+          partnerPresales: 'Ankit Bansal',
+          netskopeSales: 'Sandeep Kapoor',
+          se: 'Rohit Sharma',
+          solutions: [
+            'Next Gen SWG (Secure Web Gateway)',
+            'SkopeAI / AI Security & Agentic Reverse Proxy',
+            'Cloud Firewall (CFW) & ATP'
+          ],
+          stage: 'Lead / Discovery',
+          startDate: '2026-12-14',
+          closeDate: '2027-03-25',
+          valueLakhs: 42,
+          users: 1400,
+          activities: [
+            {
+              timestamp: '2026-12-14 14:45',
+              author: 'TechSecure India Sales',
+              stageSnapshot: 'Lead / Discovery',
+              milestone: 'Initial Discovery Call',
+              note: 'Legacy proxy renewal coming up in Q1; qualified for Netskope One SSE + Shadow AI visibility workshop.'
+            }
+          ]
+        }
+      ];
+
+      // Application State with Scoped Access Control
+      let state = {
+        opportunities: [],
+        session: {
+          roleType: 'admin', // 'admin' | 'partner' | 'distributor'
+          orgName: 'Channel / SE Admin'
+        },
+        selectedModalSolutions: [],
+        searchQuery: '',
+        partnerFilter: 'ALL',
+        distributorFilter: 'ALL',
+        solutionFilter: 'ALL',
+        regionFilter: 'ALL',
+        stageFilter: 'ALL',
+        viewMode: 'TABLE', // 'TABLE' or 'KANBAN'
+        selectedOppId: null
+      };
+
+      // DOM References
+      const els = {
+        sessionRoleDot: document.getElementById('sessionRoleDot'),
+        sessionOrgLabel: document.getElementById('sessionOrgLabel'),
+        openAccessGateBtn: document.getElementById('openAccessGateBtn'),
+        openShareLinksBtn: document.getElementById('openShareLinksBtn'),
+        partnerScopeBanner: document.getElementById('partnerScopeBanner'),
+        scopeRoleTypeLabel: document.getElementById('scopeRoleTypeLabel'),
+        partnerScopeName: document.getElementById('partnerScopeName'),
+        switchAdminQuickBtn: document.getElementById('switchAdminQuickBtn'),
+        exportCsvBtn: document.getElementById('exportCsvBtn'),
+        openNewOppModalBtn: document.getElementById('openNewOppModalBtn'),
+        searchInput: document.getElementById('searchInput'),
+        partnerFilterWrapper: document.getElementById('partnerFilterWrapper'),
+        partnerFilter: document.getElementById('partnerFilter'),
+        distributorFilterWrapper: document.getElementById('distributorFilterWrapper'),
+        distributorFilter: document.getElementById('distributorFilter'),
+        solutionFilter: document.getElementById('solutionFilter'),
+        regionFilter: document.getElementById('regionFilter'),
+        stageFilter: document.getElementById('stageFilter'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        tableViewBtn: document.getElementById('tableViewBtn'),
+        kanbanViewBtn: document.getElementById('kanbanViewBtn'),
+        tableViewContainer: document.getElementById('tableViewContainer'),
+        kanbanViewContainer: document.getElementById('kanbanViewContainer'),
+        opportunitiesTableBody: document.getElementById('opportunitiesTableBody'),
+        tableEmptyState: document.getElementById('tableEmptyState'),
+        kanbanColumnsGrid: document.getElementById('kanbanColumnsGrid'),
+        resetDemoDataBtn: document.getElementById('resetDemoDataBtn'),
+        lastSavedIndicator: document.getElementById('lastSavedIndicator'),
+        // KPIs
+        kpiPipelineValue: document.getElementById('kpiPipelineValue'),
+        kpiPipelineSub: document.getElementById('kpiPipelineSub'),
+        kpiActiveDemos: document.getElementById('kpiActiveDemos'),
+        kpiDemosSub: document.getElementById('kpiDemosSub'),
+        kpiActivePocs: document.getElementById('kpiActivePocs'),
+        kpiPocsSub: document.getElementById('kpiPocsSub'),
+        kpiTotalOpps: document.getElementById('kpiTotalOpps'),
+        kpiWinRateBadge: document.getElementById('kpiWinRateBadge'),
+        kpiClosingSub: document.getElementById('kpiClosingSub'),
+        // New / Edit Opp Modal
+        newOppModal: document.getElementById('newOppModal'),
+        oppModalTitle: document.getElementById('oppModalTitle'),
+        oppModalSubtitle: document.getElementById('oppModalSubtitle'),
+        editingOppId: document.getElementById('editingOppId'),
+        newOppForm: document.getElementById('newOppForm'),
+        oppPartnerInput: document.getElementById('oppPartnerInput'),
+        oppDistributorInput: document.getElementById('oppDistributorInput'),
+        oppRegionInput: document.getElementById('oppRegionInput'),
+        oppCustomerInput: document.getElementById('oppCustomerInput'),
+        oppCityInput: document.getElementById('oppCityInput'),
+        // Solution Multi-Select Dropdown inside Modal
+        solutionDropdownContainer: document.getElementById('solutionDropdownContainer'),
+        solutionDropdownTrigger: document.getElementById('solutionDropdownTrigger'),
+        selectedSolutionsChips: document.getElementById('selectedSolutionsChips'),
+        selectedSolutionsCountBadge: document.getElementById('selectedSolutionsCountBadge'),
+        solutionDropdownChevron: document.getElementById('solutionDropdownChevron'),
+        solutionDropdownMenu: document.getElementById('solutionDropdownMenu'),
+        solutionDropdownSearch: document.getElementById('solutionDropdownSearch'),
+        selectAllSolutionsBtn: document.getElementById('selectAllSolutionsBtn'),
+        clearSolutionsBtn: document.getElementById('clearSolutionsBtn'),
+        doneSolutionsBtn: document.getElementById('doneSolutionsBtn'),
+        solutionsDropdownList: document.getElementById('solutionsDropdownList'),
+        solutionErrorMsg: document.getElementById('solutionErrorMsg'),
+        // Stakeholders & Dates
+        oppPartnerSalesInput: document.getElementById('oppPartnerSalesInput'),
+        oppPartnerPresalesInput: document.getElementById('oppPartnerPresalesInput'),
+        oppNetskopeSalesInput: document.getElementById('oppNetskopeSalesInput'),
+        oppSeInput: document.getElementById('oppSeInput'),
+        oppStageInput: document.getElementById('oppStageInput'),
+        oppStartDateInput: document.getElementById('oppStartDateInput'),
+        oppCloseDateInput: document.getElementById('oppCloseDateInput'),
+        oppValueInput: document.getElementById('oppValueInput'),
+        oppUsersInput: document.getElementById('oppUsersInput'),
+        initialNoteWrapper: document.getElementById('initialNoteWrapper'),
+        oppNoteInput: document.getElementById('oppNoteInput'),
+        saveOppSubmitBtn: document.getElementById('saveOppSubmitBtn'),
+        // Activity Drawer
+        activityModal: document.getElementById('activityModal'),
+        drawerPartnerBadge: document.getElementById('drawerPartnerBadge'),
+        drawerDistributorBadge: document.getElementById('drawerDistributorBadge'),
+        drawerRegionText: document.getElementById('drawerRegionText'),
+        drawerTimelinePill: document.getElementById('drawerTimelinePill'),
+        drawerCustomerTitle: document.getElementById('drawerCustomerTitle'),
+        drawerDealMeta: document.getElementById('drawerDealMeta'),
+        drawerEditOppBtn: document.getElementById('drawerEditOppBtn'),
+        drawerStakeholdersGrid: document.getElementById('drawerStakeholdersGrid'),
+        drawerSolutionsRow: document.getElementById('drawerSolutionsRow'),
+        drawerCurrentStageBadge: document.getElementById('drawerCurrentStageBadge'),
+        addActivityForm: document.getElementById('addActivityForm'),
+        drawerStageSelect: document.getElementById('drawerStageSelect'),
+        drawerMilestoneInput: document.getElementById('drawerMilestoneInput'),
+        drawerNoteInput: document.getElementById('drawerNoteInput'),
+        drawerTimelineList: document.getElementById('drawerTimelineList'),
+        // Access Gate Modal
+        accessGateModal: document.getElementById('accessGateModal'),
+        accessGateForm: document.getElementById('accessGateForm'),
+        gateOrgSelectWrapper: document.getElementById('gateOrgSelectWrapper'),
+        gateOrgLabel: document.getElementById('gateOrgLabel'),
+        gateOrgSelect: document.getElementById('gateOrgSelect'),
+        gateAdminPinWrapper: document.getElementById('gateAdminPinWrapper'),
+        gateAdminPinInput: document.getElementById('gateAdminPinInput'),
+        gatePinError: document.getElementById('gatePinError'),
+        // Share Links Modal
+        shareLinksModal: document.getElementById('shareLinksModal'),
+        partnerShareLinksList: document.getElementById('partnerShareLinksList'),
+        distributorShareLinksList: document.getElementById('distributorShareLinksList'),
+        adminShareLinkBox: document.getElementById('adminShareLinkBox'),
+        // Toast
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      // Parse URL Query Params on Load for Scoped Public Links (?role=partner&org=Gicel or ?role=distributor&org=Redington+India)
+      function applyUrlScopeParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const role = (params.get('role') || '').toLowerCase();
+          const org = (params.get('org') || '').trim();
+
+          if (role === 'partner' && org) {
+            state.session = { roleType: 'partner', orgName: org };
+          } else if (role === 'distributor' && org) {
+            state.session = { roleType: 'distributor', orgName: org };
+          } else if (role === 'admin') {
+            state.session = { roleType: 'admin', orgName: 'Channel / SE Admin' };
+          }
+        } catch (err) {
+          console.error('URL param parse error:', err);
+        }
+      }
+
+      // Update browser URL cleanly without page reload when switching roles
+      function syncUrlQueryParams() {
+        try {
+          const url = new URL(window.location.href);
+          if (state.session.roleType === 'admin') {
+            url.searchParams.delete('role');
+            url.searchParams.delete('org');
+          } else {
+            url.searchParams.set('role', state.session.roleType);
+            url.searchParams.set('org', state.session.orgName);
+          }
+          window.history.replaceState({}, '', url.toString());
+        } catch (err) {
+          // Safe fallback inside sandboxed iframes
+        }
+      }
+
+      // Build Top Filter Dropdown & Interactive Multi-Select Dropdown inside Modal
+      function initNetskopeProductsUI() {
+        els.solutionFilter.innerHTML = '<option value="ALL">Product: All Solutions</option>';
+        NETSKOPE_PRODUCTS.forEach((prod) => {
+          const opt = document.createElement('option');
+          opt.value = prod;
+          opt.textContent = prod;
+          els.solutionFilter.appendChild(opt);
+        });
+        renderSolutionDropdownOptions('');
+        renderSelectedSolutionChips();
+      }
+
+      // Render options inside the interactive Solution Offering dropdown menu
+      function renderSolutionDropdownOptions(filterText) {
+        const q = (filterText || '').trim().toLowerCase();
+        const matchingProducts = NETSKOPE_PRODUCTS.filter((p) => p.toLowerCase().includes(q));
+
+        if (matchingProducts.length === 0) {
+          els.solutionsDropdownList.innerHTML =
+            '<div class="py-4 px-3 text-center text-xs text-slate-400">No Netskope products match your search.</div>';
+          return;
+        }
+
+        els.solutionsDropdownList.innerHTML = matchingProducts
+          .map((prod) => {
+            const isChecked = state.selectedModalSolutions.includes(prod);
+            return `
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-orange-50/70 cursor-pointer transition text-xs font-medium text-slate-800">
+                <input
+                  type="checkbox"
+                  data-solution-checkbox="${escapeHtml(prod)}"
+                  ${isChecked ? 'checked' : ''}
+                  class="rounded text-[#ff6b00] focus:ring-[#ff6b00] cursor-pointer"
+                />
+                <span class="flex-1">${escapeHtml(prod)}</span>
+                ${
+                  isChecked
+                    ? '<span class="text-[10px] font-bold text-[#ff6b00] bg-orange-100 px-1.5 py-0.5 rounded">Selected</span>'
+                    : ''
+                }
+              </label>
+            `;
+          })
+          .join('');
+      }
+
+      // Render selected product chips inside the Solution Offering Dropdown Trigger Button
+      function renderSelectedSolutionChips() {
+        const selected = state.selectedModalSolutions;
+        if (selected.length === 0) {
+          els.selectedSolutionsChips.innerHTML =
+            '<span class="text-sm text-slate-400">Click to select Netskope products from dropdown...</span>';
+          els.selectedSolutionsCountBadge.classList.add('hidden');
+        } else {
+          els.selectedSolutionsCountBadge.textContent = `${selected.length} selected`;
+          els.selectedSolutionsCountBadge.classList.remove('hidden');
+          els.selectedSolutionsChips.innerHTML = selected
+            .map(
+              (prod) => `
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-orange-50 text-[#0b132b] border border-orange-200 px-2 py-0.5 rounded-md">
+                <span>${escapeHtml(prod)}</span>
+                <button
+                  type="button"
+                  data-remove-solution="${escapeHtml(prod)}"
+                  class="text-slate-400 hover:text-rose-600 font-bold ml-0.5 cursor-pointer"
+                  title="Remove ${escapeHtml(prod)}"
+                >&times;</button>
+              </span>
+            `
+            )
+            .join('');
+        }
+      }
+
+      function toggleSolutionDropdown(forceState) {
+        const isHidden = els.solutionDropdownMenu.classList.contains('hidden');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+        if (shouldOpen) {
+          els.solutionDropdownMenu.classList.remove('hidden');
+          els.solutionDropdownTrigger.setAttribute('aria-expanded', 'true');
+          els.solutionDropdownChevron.classList.add('rotate-180');
+          els.solutionDropdownSearch.focus();
+        } else {
+          els.solutionDropdownMenu.classList.add('hidden');
+          els.solutionDropdownTrigger.setAttribute('aria-expanded', 'false');
+          els.solutionDropdownChevron.classList.remove('rotate-180');
+        }
+      }
+
+      // Compute Timeline Status Badge (Days Remaining / Overdue / Won / Lost)
+      function getTimelineStatus(opp) {
+        if (opp.stage === 'Closed Won') {
+          return { label: 'Won', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+        if (opp.stage === 'Closed Lost') {
+          return { label: 'Closed Lost', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
+        }
+        if (!opp.closeDate) {
+          return { label: 'Close Date TBD', badgeClass: 'bg-slate-100 text-slate-600 border-slate-200' };
+        }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(opp.closeDate + 'T00:00:00');
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+
+        if (diffDays < 0) {
+          return { label: `Overdue ${Math.abs(diffDays)}d`, badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' };
+        }
+        if (diffDays <= 21) {
+          return { label: `${diffDays}d left`, badgeClass: 'bg-amber-50 text-amber-800 border-amber-200' };
+        }
+        return { label: `${diffDays}d left`, badgeClass: 'bg-sky-50 text-sky-700 border-sky-200' };
+      }
+
+      // Format YYYY-MM-DD cleanly as "15 Feb 2027"
+      function formatShortDate(dateStr) {
+        if (!dateStr) return 'TBD';
+        const d = new Date(dateStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      // Load from localStorage or seed initial data
+      function loadData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              state.opportunities = parsed;
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Error reading localStorage:', err);
+        }
+        state.opportunities = JSON.parse(JSON.stringify(INITIAL_OPPORTUNITIES));
+        saveData();
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.opportunities));
+          const now = new Date();
+          els.lastSavedIndicator.textContent =
+            'Saved locally at ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (err) {
+          console.error('Error saving to localStorage:', err);
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastBanner.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastBanner.classList.add('hidden');
+        }, 3500);
+      }
+
+      // Format INR Lakhs / Crores
+      function formatINR(lakhs) {
+        const val = Number(lakhs) || 0;
+        if (val >= 100) {
+          return '₹' + (val / 100).toFixed(2) + ' Cr';
+        }
+        return '₹' + val.toFixed(1) + ' L';
+      }
+
+      // Stage Badge Styling
+      function getStageStyle(stage) {
+        switch (stage) {
+          case 'Lead / Discovery':
+            return 'bg-slate-100 text-slate-700 border-slate-300';
+          case 'Demo Scheduled':
+            return 'bg-sky-50 text-sky-700 border-sky-200';
+          case 'Demo Completed':
+            return 'bg-blue-100 text-blue-800 border-blue-300';
+          case 'POC Requested':
+            return 'bg-amber-50 text-amber-800 border-amber-300';
+          case 'POC In Progress':
+            return 'bg-purple-100 text-purple-800 border-purple-300';
+          case 'POC Completed':
+            return 'bg-indigo-100 text-indigo-800 border-indigo-300';
+          case 'Proposal / Commercials':
+            return 'bg-orange-100 text-orange-800 border-orange-300';
+          case 'Closed Won':
+            return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+          case 'Closed Lost':
+            return 'bg-rose-100 text-rose-800 border-rose-300';
+          default:
+            return 'bg-slate-100 text-slate-700 border-slate-200';
+        }
+      }
+
+      // Get unique Partners & Distributors lists
+      function getAllPartners() {
+        const base = ['Gicel', 'Innovate', 'TechSecure India', 'CloudEdge Solutions'];
+        const fromOpps = state.opportunities.map((o) => (o.partner || '').trim()).filter(Boolean);
+        return Array.from(new Set([...base, ...fromOpps])).sort();
+      }
+
+      function getAllDistributors() {
+        const fromOpps = state.opportunities.map((o) => (o.distributor || '').trim()).filter(Boolean);
+        return Array.from(new Set([...DEFAULT_DISTRIBUTORS, ...fromOpps]));
+      }
+
+      // Sync Partner & Distributor Dropdowns
+      function syncEntityDropdowns() {
+        const partners = getAllPartners();
+        const distributors = getAllDistributors();
+
+        // Top Partner Filter
+        const curPartnerFilter = state.partnerFilter;
+        els.partnerFilter.innerHTML = '<option value="ALL">Partner: All Partners</option>';
+        partners.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          opt.textContent = p;
+          els.partnerFilter.appendChild(opt);
+        });
+        els.partnerFilter.value = partners.includes(curPartnerFilter) ? curPartnerFilter : 'ALL';
+
+        // Top Distributor Filter
+        const curDistiFilter = state.distributorFilter;
+        els.distributorFilter.innerHTML = '<option value="ALL">Distributor: All</option>';
+        distributors.forEach((d) => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          els.distributorFilter.appendChild(opt);
+        });
+        els.distributorFilter.value = distributors.includes(curDistiFilter) ? curDistiFilter : 'ALL';
+
+        // Modal Distributor Dropdown
+        const curModalDisti = els.oppDistributorInput.value;
+        els.oppDistributorInput.innerHTML = '<option value="">-- Select Distributor --</option>';
+        distributors.forEach((d) => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          els.oppDistributorInput.appendChild(opt);
+        });
+        if (distributors.includes(curModalDisti)) {
+          els.oppDistributorInput.value = curModalDisti;
+        }
+
+        // Modal Partner Datalist
+        const datalist = document.getElementById('partnerSuggestions');
+        datalist.innerHTML = '';
+        partners.forEach((p) => {
+          const opt = document.createElement('option');
+          opt.value = p;
+          datalist.appendChild(opt);
+        });
+      }
+
+      // Enforce Strict Data Isolation + User Search/Filters
+      function getFilteredOpportunities() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const { roleType, orgName } = state.session;
+
+        return state.opportunities.filter((opp) => {
+          // 1. STRICT SCOPED ISOLATION GATE
+          if (roleType === 'partner') {
+            if ((opp.partner || '').toLowerCase() !== orgName.toLowerCase()) {
+              return false;
+            }
+          } else if (roleType === 'distributor') {
+            if ((opp.distributor || '').toLowerCase() !== orgName.toLowerCase()) {
+              return false;
+            }
+          }
+
+          // 2. Top Filter Bar
+          if (roleType === 'admin' && state.partnerFilter !== 'ALL' && opp.partner !== state.partnerFilter) {
+            return false;
+          }
+          if (roleType !== 'distributor' && state.distributorFilter !== 'ALL' && opp.distributor !== state.distributorFilter) {
+            return false;
+          }
+          if (state.solutionFilter !== 'ALL' && !(opp.solutions || []).includes(state.solutionFilter)) {
+            return false;
+          }
+          if (state.regionFilter !== 'ALL' && opp.region !== state.regionFilter) {
+            return false;
+          }
+          if (state.stageFilter !== 'ALL' && opp.stage !== state.stageFilter) {
+            return false;
+          }
+
+          // 3. Search Query
+          if (q) {
+            const haystack = [
+              opp.customer,
+              opp.city,
+              opp.partner,
+              opp.distributor,
+              opp.region,
+              opp.partnerSales,
+              opp.partnerPresales,
+              opp.netskopeSales,
+              opp.se,
+              opp.stage,
+              ...(opp.solutions || [])
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      // Update KPI Cards dynamically
+      function renderKPIs(filtered) {
+        const openOpps = filtered.filter((o) => o.stage !== 'Closed Lost');
+        const totalLakhs = openOpps.reduce((sum, o) => sum + (Number(o.valueLakhs) || 0), 0);
+        els.kpiPipelineValue.textContent = formatINR(totalLakhs);
+        els.kpiPipelineSub.textContent = `Across ${openOpps.length} active opportunit${openOpps.length === 1 ? 'y' : 'ies'}`;
+
+        // Active Demos
+        const demoScheduled = filtered.filter((o) => o.stage === 'Demo Scheduled').length;
+        const demoCompleted = filtered.filter((o) => o.stage === 'Demo Completed').length;
+        els.kpiActiveDemos.textContent = demoScheduled + demoCompleted;
+        els.kpiDemosSub.textContent = `${demoScheduled} Scheduled • ${demoCompleted} Completed`;
+
+        // Active POCs
+        const pocReq = filtered.filter((o) => o.stage === 'POC Requested').length;
+        const pocProg = filtered.filter((o) => o.stage === 'POC In Progress').length;
+        const pocDone = filtered.filter((o) => o.stage === 'POC Completed').length;
+        els.kpiActivePocs.textContent = pocReq + pocProg + pocDone;
+        els.kpiPocsSub.textContent = `${pocReq} Requested • ${pocProg} In Progress • ${pocDone} Done`;
+
+        // Total Opps & Win Rate
+        const total = filtered.length;
+        const won = filtered.filter((o) => o.stage === 'Closed Won').length;
+        const closed = won + filtered.filter((o) => o.stage === 'Closed Lost').length;
+        const winRate = closed > 0 ? Math.round((won / closed) * 100) : won > 0 ? 100 : 0;
+
+        // Closing within next 90 days
+        const now = new Date();
+        const in90Days = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000);
+        const closingSoon = openOpps.filter((o) => {
+          if (!o.closeDate) return false;
+          const d = new Date(o.closeDate);
+          return d >= now && d <= in90Days;
+        }).length;
+
+        els.kpiTotalOpps.textContent = total;
+        els.kpiWinRateBadge.textContent = `${winRate}% Win Rate (${won} Won)`;
+        els.kpiClosingSub.textContent = `${closingSoon} open deal${closingSoon === 1 ? '' : 's'} closing in next 90 days`;
+      }
+
+      // Escape HTML to prevent XSS
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Render Table View
+      function renderTable(filtered) {
+        els.opportunitiesTableBody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          els.tableEmptyState.classList.remove('hidden');
+          return;
+        }
+        els.tableEmptyState.classList.add('hidden');
+
+        filtered.forEach((opp) => {
+          const latestActivity = opp.activities && opp.activities.length > 0 ? opp.activities[0] : null;
+          const timeline = getTimelineStatus(opp);
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/90 transition align-top';
+
+          const stageOptionsHtml = STAGES.map(
+            (st) => `<option value="${escapeHtml(st)}" ${opp.stage === st ? 'selected' : ''}>${escapeHtml(st)}</option>`
+          ).join('');
+
+          const solutionsBadges = (opp.solutions || [])
+            .map(
+              (sol) =>
+                `<span class="inline-block text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded mr-1 mb-1">${escapeHtml(sol)}</span>`
+            )
+            .join('');
+
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 min-w-[175px]">
+              <div class="font-bold text-slate-900">${escapeHtml(opp.customer)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(opp.city)} &bull; ${Number(opp.users).toLocaleString()} users</div>
+              <div class="text-[10px] text-slate-400 mt-0.5 font-mono">${escapeHtml(opp.id)}</div>
+            </td>
+            <td class="py-3.5 px-4 min-w-[165px]">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#0b132b] text-white">
+                ${escapeHtml(opp.partner)}
+              </span>
+              <div class="mt-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
+                  Disti: ${escapeHtml(opp.distributor || 'Direct')}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(opp.region)} Region</div>
+            </td>
+            <td class="py-3.5 px-4 min-w-[205px] max-w-[235px]">
+              <div class="flex flex-wrap">${solutionsBadges}</div>
+            </td>
+            <td class="py-3.5 px-4 min-w-[200px]">
+              <select
+                data-action="quick-stage"
+                data-id="${escapeHtml(opp.id)}"
+                aria-label="Update stage for ${escapeHtml(opp.customer)}"
+                class="w-full text-xs font-semibold px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 ${getStageStyle(opp.stage)}"
+              >
+                ${stageOptionsHtml}
+              </select>
+              <div class="mt-1.5 space-y-0.5 text-[11px] text-slate-500">
+                <div>Start: <strong class="text-slate-700 font-medium">${escapeHtml(formatShortDate(opp.startDate))}</strong></div>
+                <div class="flex items-center justify-between gap-2">
+                  <span>Close: <strong class="text-slate-700 font-medium">${escapeHtml(formatShortDate(opp.closeDate))}</strong></span>
+                  <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="font-bold text-slate-900">${formatINR(opp.valueLakhs)}</div>
+              <div class="text-[11px] text-slate-400">₹${Number(opp.valueLakhs)} L</div>
+            </td>
+            <td class="py-3.5 px-4 min-w-[210px]">
+              <div class="space-y-1 text-[11px]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">P. Sales:</span>
+                  <span class="font-semibold text-slate-800">${escapeHtml(opp.partnerSales || '—')}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">P. Presales:</span>
+                  <span class="font-semibold text-slate-800">${escapeHtml(opp.partnerPresales || '—')}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-slate-100">
+                  <span class="text-slate-400">NS Sales:</span>
+                  <span class="font-semibold text-[#0b132b]">${escapeHtml(opp.netskopeSales || '—')}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-400">NS SE:</span>
+                  <span class="font-semibold text-[#ff6b00]">${escapeHtml(opp.se || '—')}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 min-w-[205px] max-w-[235px]">
+              ${
+                latestActivity
+                  ? `<div class="text-xs font-semibold text-slate-800 truncate" title="${escapeHtml(latestActivity.milestone)}">${escapeHtml(latestActivity.milestone)}</div>
+                     <div class="text-[11px] text-slate-500 line-clamp-2 mt-0.5" title="${escapeHtml(latestActivity.note)}">${escapeHtml(latestActivity.note)}</div>
+                     <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(latestActivity.timestamp)}</div>`
+                  : '<span class="text-xs text-slate-400">No updates yet</span>'
+              }
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="flex flex-col items-end gap-1.5">
+                <button
+                  type="button"
+                  data-action="open-activity"
+                  data-id="${escapeHtml(opp.id)}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer"
+                >
+                  Log / History (${opp.activities ? opp.activities.length : 0})
+                </button>
+                <button
+                  type="button"
+                  data-action="edit-opp"
+                  data-id="${escapeHtml(opp.id)}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                >
+                  Edit Details
+                </button>
+              </div>
+            </td>
+          `;
+
+          els.opportunitiesTableBody.appendChild(tr);
+        });
+      }
+
+      // Render Kanban Board View
+      function renderKanban(filtered) {
+        els.kanbanColumnsGrid.innerHTML = '';
+
+        STAGES.forEach((stage) => {
+          const stageOpps = filtered.filter((o) => o.stage === stage);
+          const stageTotalLakhs = stageOpps.reduce((sum, o) => sum + (Number(o.valueLakhs) || 0), 0);
+
+          const col = document.createElement('div');
+          col.className = 'w-76 shrink-0 bg-slate-200/70 rounded-xl p-3 border border-slate-200 flex flex-col max-h-[70vh]';
+
+          const cardsHtml =
+            stageOpps.length === 0
+              ? `<div class="text-center py-8 text-xs text-slate-400 border border-dashed border-slate-300 rounded-lg">No deals in ${escapeHtml(stage)}</div>`
+              : stageOpps
+                  .map((opp) => {
+                    const currentIdx = STAGES.indexOf(opp.stage);
+                    const prevStage = currentIdx > 0 ? STAGES[currentIdx - 1] : null;
+                    const nextStage = currentIdx < STAGES.length - 1 ? STAGES[currentIdx + 1] : null;
+                    const timeline = getTimelineStatus(opp);
+
+                    return `
+                      <div class="bg-white rounded-xl p-3.5 shadow-xs border border-slate-200 hover:border-[#ff6b00]/60 transition space-y-2.5">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#0b132b] text-white">${escapeHtml(opp.partner)}</span>
+                          <span class="text-xs font-extrabold text-slate-900">${formatINR(opp.valueLakhs)}</span>
+                        </div>
+                        <div>
+                          <div class="font-bold text-sm text-slate-900 leading-snug">${escapeHtml(opp.customer)}</div>
+                          <div class="text-[11px] text-slate-500">${escapeHtml(opp.city)} (${escapeHtml(opp.region)}) &bull; <span class="text-[#ff6b00] font-semibold">${escapeHtml(opp.distributor || 'Direct')}</span></div>
+                        </div>
+
+                        <!-- Timeline Dates -->
+                        <div class="flex items-center justify-between text-[10px] bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-200/70">
+                          <span class="text-slate-600">${escapeHtml(formatShortDate(opp.startDate))} &rarr; <strong>${escapeHtml(formatShortDate(opp.closeDate))}</strong></span>
+                          <span class="font-semibold px-1.5 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
+                        </div>
+
+                        <!-- Stakeholders Compact -->
+                        <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-600 bg-slate-50/60 p-2 rounded-lg border border-slate-100">
+                          <div class="truncate" title="Partner Sales: ${escapeHtml(opp.partnerSales)}"><span class="text-slate-400">P.Sales:</span> <strong>${escapeHtml(opp.partnerSales || '—')}</strong></div>
+                          <div class="truncate" title="Partner Presales: ${escapeHtml(opp.partnerPresales)}"><span class="text-slate-400">P.Pre:</span> <strong>${escapeHtml(opp.partnerPresales || '—')}</strong></div>
+                          <div class="truncate" title="Netskope Sales: ${escapeHtml(opp.netskopeSales)}"><span class="text-slate-400">NS Sales:</span> <strong>${escapeHtml(opp.netskopeSales || '—')}</strong></div>
+                          <div class="truncate" title="Netskope SE: ${escapeHtml(opp.se)}"><span class="text-slate-400">NS SE:</span> <strong class="text-[#ff6b00]">${escapeHtml(opp.se || '—')}</strong></div>
+                        </div>
+
+                        <!-- Solutions -->
+                        <div class="flex flex-wrap gap-1">
+                          ${(opp.solutions || [])
+                            .slice(0, 2)
+                            .map((s) => `<span class="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">${escapeHtml(s)}</span>`)
+                            .join('')}
+                          ${
+                            (opp.solutions || []).length > 2
+                              ? `<span class="text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">+${opp.solutions.length - 2} more</span>`
+                              : ''
+                          }
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
+                          <div class="flex items-center gap-1">
+                            ${
+                              prevStage
+                                ? `<button type="button" data-action="move-stage" data-id="${escapeHtml(opp.id)}" data-target="${escapeHtml(prevStage)}" title="Move back to ${escapeHtml(prevStage)}" class="px-2 py-1 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded cursor-pointer">&larr;</button>`
+                                : ''
+                            }
+                            ${
+                              nextStage
+                                ? `<button type="button" data-action="move-stage" data-id="${escapeHtml(opp.id)}" data-target="${escapeHtml(nextStage)}" title="Advance to ${escapeHtml(nextStage)}" class="px-2 py-1 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white rounded cursor-pointer">Advance &rarr;</button>`
+                                : ''
+                            }
+                          </div>
+                          <div class="flex items-center gap-2">
+                            <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="text-[11px] font-medium text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                              Edit
+                            </button>
+                            <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="text-[11px] font-semibold text-slate-700 hover:text-[#ff6b00] underline cursor-pointer">
+                              Notes (${opp.activities ? opp.activities.length : 0})
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('');
+
+          col.innerHTML = `
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <div>
+                <h3 class="text-xs font-bold text-slate-800">${escapeHtml(stage)}</h3>
+                <p class="text-[11px] text-slate-500 font-medium">${formatINR(stageTotalLakhs)}</p>
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white text-slate-700 border border-slate-200">${stageOpps.length}</span>
+            </div>
+            <div class="space-y-2.5 overflow-y-auto pr-0.5 flex-1">
+              ${cardsHtml}
+            </div>
+          `;
+
+          els.kanbanColumnsGrid.appendChild(col);
+        });
+      }
+
+      // Main Render Cycle
+      function renderAll() {
+        syncEntityDropdowns();
+
+        const { roleType, orgName } = state.session;
+
+        // Update Top Session Badge & Isolation Banner
+        if (roleType === 'admin') {
+          els.sessionOrgLabel.textContent = 'Channel / SE Admin (All)';
+          els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          els.partnerScopeBanner.classList.add('hidden');
+          els.partnerFilterWrapper.classList.remove('hidden');
+          els.distributorFilterWrapper.classList.remove('hidden');
+        } else if (roleType === 'partner') {
+          els.sessionOrgLabel.textContent = `Partner: ${orgName}`;
+          els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-[#ff6b00]';
+          els.partnerScopeBanner.classList.remove('hidden');
+          els.scopeRoleTypeLabel.textContent = 'Partner';
+          els.partnerScopeName.textContent = orgName;
+          // Hide Partner filter dropdown so Partner cannot view/query other partners
+          els.partnerFilterWrapper.classList.add('hidden');
+          els.distributorFilterWrapper.classList.remove('hidden');
+        } else if (roleType === 'distributor') {
+          els.sessionOrgLabel.textContent = `Distributor: ${orgName}`;
+          els.sessionRoleDot.className = 'w-2 h-2 rounded-full bg-sky-400';
+          els.partnerScopeBanner.classList.remove('hidden');
+          els.scopeRoleTypeLabel.textContent = 'Distributor';
+          els.partnerScopeName.textContent = orgName;
+          // Hide Distributor filter dropdown so Distributor cannot view/query other distributors
+          els.partnerFilterWrapper.classList.remove('hidden');
+          els.distributorFilterWrapper.classList.add('hidden');
+        }
+
+        const filtered = getFilteredOpportunities();
+        renderKPIs(filtered);
+
+        if (state.viewMode === 'TABLE') {
+          els.tableViewContainer.classList.remove('hidden');
+          els.kanbanViewContainer.classList.add('hidden');
+          els.tableViewBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+          els.kanbanViewBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          renderTable(filtered);
+        } else {
+          els.tableViewContainer.classList.add('hidden');
+          els.kanbanViewContainer.classList.remove('hidden');
+          els.kanbanViewBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+          els.tableViewBtn.className =
+            'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          renderKanban(filtered);
+        }
+      }
+
+      // Update Opportunity Stage & Log Automatic Entry
+      function updateOpportunityStage(oppId, newStage) {
+        const opp = state.opportunities.find((o) => o.id === oppId);
+        if (!opp || opp.stage === newStage) return;
+
+        const oldStage = opp.stage;
+        opp.stage = newStage;
+
+        const now = new Date();
+        const ts = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
+        const actor =
+          state.session.roleType === 'admin'
+            ? 'Channel / SE Admin'
+            : `${state.session.orgName} (${state.session.roleType})`;
+
+        opp.activities.unshift({
+          timestamp: ts,
+          author: actor,
+          stageSnapshot: newStage,
+          milestone: `Stage updated to ${newStage}`,
+          note: `Moved opportunity from "${oldStage}" to "${newStage}".`
+        });
+
+        saveData();
+        renderAll();
+        showToast(`${opp.customer}: Stage updated to ${newStage}`);
+      }
+
+      // Open Activity / Log Drawer
+      function openActivityDrawer(oppId) {
+        const opp = state.opportunities.find((o) => o.id === oppId);
+        if (!opp) return;
+
+        const timeline = getTimelineStatus(opp);
+        state.selectedOppId = oppId;
+        els.drawerPartnerBadge.textContent = opp.partner;
+        els.drawerDistributorBadge.textContent = `Disti: ${opp.distributor || 'Direct'}`;
+        els.drawerRegionText.textContent = `${opp.region} Region • ${opp.city}`;
+        els.drawerTimelinePill.textContent = timeline.label;
+        els.drawerCustomerTitle.textContent = opp.customer;
+        els.drawerDealMeta.textContent = `${formatINR(opp.valueLakhs)} • ${Number(opp.users).toLocaleString()} Users • Start: ${formatShortDate(opp.startDate)} → Close: ${formatShortDate(opp.closeDate)}`;
+
+        // Populate Stakeholder Grid inside Drawer
+        els.drawerStakeholdersGrid.innerHTML = `
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Partner Sales</div>
+            <div class="font-bold text-slate-800 truncate">${escapeHtml(opp.partnerSales || '—')}</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Partner Presales</div>
+            <div class="font-bold text-slate-800 truncate">${escapeHtml(opp.partnerPresales || '—')}</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Netskope Sales</div>
+            <div class="font-bold text-[#0b132b] truncate">${escapeHtml(opp.netskopeSales || '—')}</div>
+          </div>
+          <div class="bg-white p-2 rounded-lg border border-slate-200">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Netskope SE</div>
+            <div class="font-bold text-[#ff6b00] truncate">${escapeHtml(opp.se || '—')}</div>
+          </div>
+        `;
+
+        // Populate Solution Badges inside Drawer
+        els.drawerSolutionsRow.innerHTML = (opp.solutions || [])
+          .map(
+            (sol) =>
+              `<span class="text-[10px] font-semibold bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-md">${escapeHtml(sol)}</span>`
+          )
+          .join('');
+
+        els.drawerCurrentStageBadge.textContent = opp.stage;
+        els.drawerCurrentStageBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}`;
+        els.drawerStageSelect.value = opp.stage;
+        els.drawerMilestoneInput.value = '';
+        els.drawerNoteInput.value = '';
+
+        renderTimelineList(opp);
+        els.activityModal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Open Modal in Create or Edit Mode (Enforcing Partner / Distributor Lock)
+      function openOpportunityModal(oppIdToEdit = null) {
+        els.newOppForm.reset();
+        els.solutionErrorMsg.classList.add('hidden');
+        els.solutionDropdownSearch.value = '';
+        toggleSolutionDropdown(false);
+        syncEntityDropdowns();
+
+        // Unlock Partner/Distributor fields by default before checking session lock
+        els.oppPartnerInput.readOnly = false;
+        els.oppPartnerInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+        els.oppDistributorInput.disabled = false;
+        els.oppDistributorInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+
+        if (oppIdToEdit) {
+          const opp = state.opportunities.find((o) => o.id === oppIdToEdit);
+          if (!opp) return;
+
+          els.editingOppId.value = opp.id;
+          els.oppModalTitle.textContent = `Edit Opportunity (${opp.id})`;
+          els.oppModalSubtitle.textContent = `Update stakeholders, distributor, timeline dates, or Netskope solution offering for ${opp.customer}`;
+          els.saveOppSubmitBtn.textContent = 'Update Opportunity';
+
+          els.oppPartnerInput.value = opp.partner || '';
+          els.oppDistributorInput.value = opp.distributor || '';
+          els.oppRegionInput.value = opp.region || 'South';
+          els.oppCustomerInput.value = opp.customer || '';
+          els.oppCityInput.value = opp.city || '';
+          els.oppPartnerSalesInput.value = opp.partnerSales || '';
+          els.oppPartnerPresalesInput.value = opp.partnerPresales || '';
+          els.oppNetskopeSalesInput.value = opp.netskopeSales || '';
+          els.oppSeInput.value = opp.se || '';
+          els.oppStageInput.value = opp.stage || 'Lead / Discovery';
+          els.oppStartDateInput.value = opp.startDate || '';
+          els.oppCloseDateInput.value = opp.closeDate || '';
+          els.oppValueInput.value = opp.valueLakhs || '';
+          els.oppUsersInput.value = opp.users || '';
+
+          state.selectedModalSolutions = Array.isArray(opp.solutions) ? [...opp.solutions] : [];
+
+          els.initialNoteWrapper.classList.add('hidden');
+          els.oppNoteInput.required = false;
+        } else {
+          els.editingOppId.value = '';
+          els.oppModalTitle.textContent = 'Register New Opportunity';
+          els.oppModalSubtitle.textContent = 'Log customer details, distributor routing, timeline dates, stakeholders, and Netskope product scope';
+          els.saveOppSubmitBtn.textContent = 'Save Opportunity';
+
+          state.selectedModalSolutions = [];
+
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const futureStr = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          els.oppStartDateInput.value = todayStr;
+          els.oppCloseDateInput.value = futureStr;
+
+          els.initialNoteWrapper.classList.remove('hidden');
+          els.oppNoteInput.required = true;
+        }
+
+        // Enforce strict organization lock when logged in as a Partner or Distributor
+        if (state.session.roleType === 'partner') {
+          els.oppPartnerInput.value = state.session.orgName;
+          els.oppPartnerInput.readOnly = true;
+          els.oppPartnerInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+        } else if (state.session.roleType === 'distributor') {
+          // Ensure distributor option exists in dropdown
+          if (!Array.from(els.oppDistributorInput.options).some((o) => o.value === state.session.orgName)) {
+            const opt = document.createElement('option');
+            opt.value = state.session.orgName;
+            opt.textContent = state.session.orgName;
+            els.oppDistributorInput.appendChild(opt);
+          }
+          els.oppDistributorInput.value = state.session.orgName;
+          els.oppDistributorInput.disabled = true;
+          els.oppDistributorInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+        }
+
+        renderSolutionDropdownOptions('');
+        renderSelectedSolutionChips();
+        els.newOppModal.classList.remove('hidden');
+      }
+
+      function renderTimelineList(opp) {
+        els.drawerTimelineList.innerHTML = (opp.activities || [])
+          .map(
+            (act) => `
+            <div class="relative bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff6b00] absolute -left-[22px] top-4 ring-4 ring-white"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-900">${escapeHtml(act.milestone)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${getStageStyle(act.stageSnapshot)}">${escapeHtml(act.stageSnapshot)}</span>
+              </div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${escapeHtml(act.note)}</p>
+              <div class="text-[11px] text-slate-400 mt-2 flex items-center justify-between">
+                <span>By ${escapeHtml(act.author)}</span>
+                <span>${escapeHtml(act.timestamp)}</span>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Export Filtered Opportunities to CSV
+      function exportToCsv() {
+        const filtered = getFilteredOpportunities();
+        if (filtered.length === 0) {
+          showToast('No opportunities to export with current filters.');
+          return;
+        }
+
+        const headers = [
+          'Opportunity ID',
+          'Partner',
+          'Distributor',
+          'Region',
+          'Customer Account',
+          'City',
+          'Partner Sales Name',
+          'Partner Presales Name',
+          'Netskope Sales Name',
+          'Netskope SE Name',
+          'Solution Offering',
+          'Stage',
+          'Opportunity Start Date',
+          'Target Closing Date',
+          'Deal Value (INR Lakhs)',
+          'User Count',
+          'Latest Update'
+        ];
+
+        const rows = filtered.map((opp) => {
+          const latestNote =
+            opp.activities && opp.activities.length > 0
+              ? `${opp.activities[0].milestone}: ${opp.activities[0].note}`
+              : '';
+          return [
+            opp.id,
+            opp.partner,
+            opp.distributor,
+            opp.region,
+            opp.customer,
+            opp.city,
+            opp.partnerSales,
+            opp.partnerPresales,
+            opp.netskopeSales,
+            opp.se,
+            (opp.solutions || []).join('; '),
+            opp.stage,
+            opp.startDate,
+            opp.closeDate,
+            opp.valueLakhs,
+            opp.users,
+            latestNote
+          ].map((field) => `"${String(field || '').replace(/"/g, '""')}"`);
+        });
+
+        const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        const scopeLabel =
+          state.session.roleType === 'admin'
+            ? 'All_Partners_Distis'
+            : `${state.session.roleType}_${state.session.orgName.replace(/\s+/g, '_')}`;
+        link.setAttribute('download', `Netskope_Pipeline_${scopeLabel}_${new Date().toISOString().slice(0, 10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(`Exported ${filtered.length} opportunit${filtered.length === 1 ? 'y' : 'ies'} to CSV.`);
+      }
+
+      // Access Gate Modal Logic
+      function openAccessGateModal(defaultRole = null) {
+        els.gatePinError.classList.add('hidden');
+        els.gateAdminPinInput.value = '';
+
+        const roleToSelect = defaultRole || state.session.roleType || 'partner';
+        const radio = document.querySelector(`input[name="gateRoleType"][value="${roleToSelect}"]`);
+        if (radio) radio.checked = true;
+
+        updateAccessGateFields(roleToSelect);
+        els.accessGateModal.classList.remove('hidden');
+      }
+
+      function updateAccessGateFields(roleType) {
+        if (roleType === 'admin') {
+          els.gateOrgSelectWrapper.classList.add('hidden');
+          els.gateAdminPinWrapper.classList.remove('hidden');
+        } else if (roleType === 'partner') {
+          els.gateOrgSelectWrapper.classList.remove('hidden');
+          els.gateAdminPinWrapper.classList.add('hidden');
+          els.gateOrgLabel.textContent = '2. Select Partner Organization *';
+          const partners = getAllPartners();
+          els.gateOrgSelect.innerHTML = partners
+            .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+            .join('');
+          if (state.session.roleType === 'partner' && partners.includes(state.session.orgName)) {
+            els.gateOrgSelect.value = state.session.orgName;
+          }
+        } else if (roleType === 'distributor') {
+          els.gateOrgSelectWrapper.classList.remove('hidden');
+          els.gateAdminPinWrapper.classList.add('hidden');
+          els.gateOrgLabel.textContent = '2. Select Distributor Organization *';
+          const distis = getAllDistributors().filter((d) => d !== 'Direct / No Distributor');
+          els.gateOrgSelect.innerHTML = distis
+            .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
+            .join('');
+          if (state.session.roleType === 'distributor' && distis.includes(state.session.orgName)) {
+            els.gateOrgSelect.value = state.session.orgName;
+          }
+        }
+      }
+
+      // Shareable Public Links Modal Logic
+      function openShareLinksModal() {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const partners = getAllPartners();
+        const distis = getAllDistributors().filter((d) => d !== 'Direct / No Distributor');
+
+        els.partnerShareLinksList.innerHTML = partners
+          .map((p) => {
+            const link = `${baseUrl}?role=partner&org=${encodeURIComponent(p)}`;
+            return `
+              <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-slate-900">${escapeHtml(p)} <span class="text-[10px] font-normal text-slate-400">(Partner-Only View)</span></div>
+                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 rounded-lg transition cursor-pointer">
+                    Copy Link
+                  </button>
+                  <button type="button" data-preview-scope-role="partner" data-preview-scope-org="${escapeHtml(p)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">
+                    Preview
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        els.distributorShareLinksList.innerHTML = distis
+          .map((d) => {
+            const link = `${baseUrl}?role=distributor&org=${encodeURIComponent(d)}`;
+            return `
+              <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-bold text-slate-900">${escapeHtml(d)} <span class="text-[10px] font-normal text-slate-400">(Distributor-Only View)</span></div>
+                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 rounded-lg transition cursor-pointer">
+                    Copy Link
+                  </button>
+                  <button type="button" data-preview-scope-role="distributor" data-preview-scope-org="${escapeHtml(d)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">
+                    Preview
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const adminLink = `${baseUrl}?role=admin`;
+        els.adminShareLinkBox.innerHTML = `
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-[#0b132b]">Netskope Channel / SE Admin View <span class="text-[10px] font-mono bg-slate-200 px-1.5 py-0.5 rounded ml-1">Admin PIN: 2026</span></div>
+            <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(adminLink)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-copy-link="${escapeHtml(adminLink)}" class="px-3 py-1.5 text-[11px] font-semibold bg-[#0b132b] hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
+              Copy Admin Link
+            </button>
+          </div>
+        `;
+
+        els.shareLinksModal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Copy text helper using execCommand fallback for iframe compatibility
+      function copyTextToClipboard(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Portal link copied to clipboard!');
+        } catch (err) {
+          showToast('Could not copy automatically—please copy URL manually.');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      // Event Listeners
+      els.openAccessGateBtn.addEventListener('click', () => openAccessGateModal());
+      els.switchAdminQuickBtn.addEventListener('click', () => openAccessGateModal('admin'));
+      els.openShareLinksBtn.addEventListener('click', openShareLinksModal);
+
+      document.querySelectorAll('input[name="gateRoleType"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          updateAccessGateFields(e.target.value);
+        });
+      });
+
+      els.accessGateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const selectedRole = document.querySelector('input[name="gateRoleType"]:checked').value;
+
+        if (selectedRole === 'admin') {
+          if (els.gateAdminPinInput.value.trim() !== ADMIN_PIN) {
+            els.gatePinError.classList.remove('hidden');
+            return;
+          }
+          state.session = { roleType: 'admin', orgName: 'Channel / SE Admin' };
+        } else {
+          const chosenOrg = els.gateOrgSelect.value;
+          state.session = { roleType: selectedRole, orgName: chosenOrg };
+        }
+
+        state.partnerFilter = 'ALL';
+        state.distributorFilter = 'ALL';
+        syncUrlQueryParams();
+        els.accessGateModal.classList.add('hidden');
+        renderAll();
+        showToast(`Switched workspace to ${state.session.orgName}`);
+      });
+
+      // Solution Multi-Select Dropdown Interactions
+      els.solutionDropdownTrigger.addEventListener('click', (e) => {
+        if (e.target.closest('[data-remove-solution]')) return;
+        toggleSolutionDropdown();
+      });
+
+      els.solutionDropdownSearch.addEventListener('input', (e) => {
+        renderSolutionDropdownOptions(e.target.value);
+      });
+
+      els.selectAllSolutionsBtn.addEventListener('click', () => {
+        state.selectedModalSolutions = [...NETSKOPE_PRODUCTS];
+        renderSolutionDropdownOptions(els.solutionDropdownSearch.value);
+        renderSelectedSolutionChips();
+        els.solutionErrorMsg.classList.add('hidden');
+      });
+
+      els.clearSolutionsBtn.addEventListener('click', () => {
+        state.selectedModalSolutions = [];
+        renderSolutionDropdownOptions(els.solutionDropdownSearch.value);
+        renderSelectedSolutionChips();
+      });
+
+      els.doneSolutionsBtn.addEventListener('click', () => {
+        toggleSolutionDropdown(false);
+      });
+
+      els.solutionsDropdownList.addEventListener('change', (e) => {
+        const cb = e.target;
+        if (cb && cb.dataset && cb.dataset.solutionCheckbox) {
+          const prod = cb.dataset.solutionCheckbox;
+          if (cb.checked) {
+            if (!state.selectedModalSolutions.includes(prod)) {
+              state.selectedModalSolutions.push(prod);
+            }
+          } else {
+            state.selectedModalSolutions = state.selectedModalSolutions.filter((p) => p !== prod);
+          }
+          renderSolutionDropdownOptions(els.solutionDropdownSearch.value);
+          renderSelectedSolutionChips();
+          if (state.selectedModalSolutions.length > 0) {
+            els.solutionErrorMsg.classList.add('hidden');
+          }
+        }
+      });
+
+      els.selectedSolutionsChips.addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('[data-remove-solution]');
+        if (removeBtn) {
+          e.stopPropagation();
+          const prod = removeBtn.dataset.removeSolution;
+          state.selectedModalSolutions = state.selectedModalSolutions.filter((p) => p !== prod);
+          renderSolutionDropdownOptions(els.solutionDropdownSearch.value);
+          renderSelectedSolutionChips();
+        }
+      });
+
+      // Close Solution Dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!els.solutionDropdownMenu.classList.contains('hidden')) {
+          if (!els.solutionDropdownContainer.contains(e.target)) {
+            toggleSolutionDropdown(false);
+          }
+        }
+      });
+
+      // Search & Filter Listeners
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+
+      els.partnerFilter.addEventListener('change', (e) => {
+        state.partnerFilter = e.target.value;
+        renderAll();
+      });
+
+      els.distributorFilter.addEventListener('change', (e) => {
+        state.distributorFilter = e.target.value;
+        renderAll();
+      });
+
+      els.solutionFilter.addEventListener('change', (e) => {
+        state.solutionFilter = e.target.value;
+        renderAll();
+      });
+
+      els.regionFilter.addEventListener('change', (e) => {
+        state.regionFilter = e.target.value;
+        renderAll();
+      });
+
+      els.stageFilter.addEventListener('change', (e) => {
+        state.stageFilter = e.target.value;
+        renderAll();
+      });
+
+      els.resetFiltersBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        els.searchInput.value = '';
+        state.partnerFilter = 'ALL';
+        els.partnerFilter.value = 'ALL';
+        state.distributorFilter = 'ALL';
+        els.distributorFilter.value = 'ALL';
+        state.solutionFilter = 'ALL';
+        els.solutionFilter.value = 'ALL';
+        state.regionFilter = 'ALL';
+        els.regionFilter.value = 'ALL';
+        state.stageFilter = 'ALL';
+        els.stageFilter.value = 'ALL';
+        renderAll();
+      });
+
+      els.tableViewBtn.addEventListener('click', () => {
+        state.viewMode = 'TABLE';
+        renderAll();
+      });
+
+      els.kanbanViewBtn.addEventListener('click', () => {
+        state.viewMode = 'KANBAN';
+        renderAll();
+      });
+
+      els.exportCsvBtn.addEventListener('click', exportToCsv);
+
+      // Delegate Table, Kanban, Share Modal & Close Modal Actions
+      document.addEventListener('change', (e) => {
+        const target = e.target;
+        if (target && target.dataset && target.dataset.action === 'quick-stage') {
+          updateOpportunityStage(target.dataset.id, target.value);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (btn) {
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+          if (action === 'open-activity') {
+            openActivityDrawer(id);
+          } else if (action === 'edit-opp') {
+            openOpportunityModal(id);
+          } else if (action === 'move-stage') {
+            updateOpportunityStage(id, btn.dataset.target);
+          }
+        }
+
+        const copyBtn = e.target.closest('[data-copy-link]');
+        if (copyBtn) {
+          copyTextToClipboard(copyBtn.dataset.copyLink);
+        }
+
+        const previewBtn = e.target.closest('[data-preview-scope-role]');
+        if (previewBtn) {
+          state.session = {
+            roleType: previewBtn.dataset.previewScopeRole,
+            orgName: previewBtn.dataset.previewScopeOrg
+          };
+          state.partnerFilter = 'ALL';
+          state.distributorFilter = 'ALL';
+          syncUrlQueryParams();
+          els.shareLinksModal.classList.add('hidden');
+          renderAll();
+          showToast(`Previewing isolated workspace: ${state.session.orgName}`);
+        }
+
+        const closeModalBtn = e.target.closest('[data-close-modal]');
+        if (closeModalBtn) {
+          const modalId = closeModalBtn.dataset.closeModal;
+          document.getElementById(modalId).classList.add('hidden');
+        }
+      });
+
+      // Open New Opportunity Modal
+      els.openNewOppModalBtn.addEventListener('click', () => {
+        openOpportunityModal(null);
+      });
+
+      // Edit button inside Activity Drawer
+      els.drawerEditOppBtn.addEventListener('click', () => {
+        if (!state.selectedOppId) return;
+        els.activityModal.classList.add('hidden');
+        openOpportunityModal(state.selectedOppId);
+      });
+
+      // Submit New or Edited Opportunity Form
+      els.newOppForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const checkedSolutions = [...state.selectedModalSolutions];
+
+        if (checkedSolutions.length === 0) {
+          els.solutionErrorMsg.classList.remove('hidden');
+          toggleSolutionDropdown(true);
+          return;
+        }
+        els.solutionErrorMsg.classList.add('hidden');
+
+        const editId = els.editingOppId.value.trim();
+        const partnerName =
+          state.session.roleType === 'partner'
+            ? state.session.orgName
+            : els.oppPartnerInput.value.trim();
+        const distributorName =
+          state.session.roleType === 'distributor'
+            ? state.session.orgName
+            : els.oppDistributorInput.value;
+
+        const stage = els.oppStageInput.value;
+        const now = new Date();
+        const ts = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
+        const actor =
+          state.session.roleType === 'admin'
+            ? 'Channel / SE Admin'
+            : `${state.session.orgName} (${state.session.roleType})`;
+
+        if (editId) {
+          const existing = state.opportunities.find((o) => o.id === editId);
+          if (existing) {
+            existing.partner = partnerName;
+            existing.distributor = distributorName;
+            existing.region = els.oppRegionInput.value;
+            existing.customer = els.oppCustomerInput.value.trim();
+            existing.city = els.oppCityInput.value.trim();
+            existing.partnerSales = els.oppPartnerSalesInput.value.trim();
+            existing.partnerPresales = els.oppPartnerPresalesInput.value.trim();
+            existing.netskopeSales = els.oppNetskopeSalesInput.value.trim();
+            existing.se = els.oppSeInput.value.trim();
+            existing.solutions = checkedSolutions;
+            existing.stage = stage;
+            existing.startDate = els.oppStartDateInput.value;
+            existing.closeDate = els.oppCloseDateInput.value;
+            existing.valueLakhs = parseFloat(els.oppValueInput.value) || 0;
+            existing.users = parseInt(els.oppUsersInput.value, 10) || 100;
+
+            existing.activities.unshift({
+              timestamp: ts,
+              author: actor,
+              stageSnapshot: stage,
+              milestone: 'Opportunity Details Updated',
+              note: `Updated deal metadata, distributor (${distributorName}), timeline (${existing.startDate} to ${existing.closeDate}), stakeholders, or Netskope product scope.`
+            });
+
+            saveData();
+            els.newOppModal.classList.add('hidden');
+            renderAll();
+            showToast(`Updated "${existing.customer}" (${existing.id})!`);
+          }
+          return;
+        }
+
+        const newOpp = {
+          id: 'OPP-' + Math.floor(1000 + Math.random() * 9000),
+          partner: partnerName,
+          distributor: distributorName,
+          region: els.oppRegionInput.value,
+          customer: els.oppCustomerInput.value.trim(),
+          city: els.oppCityInput.value.trim(),
+          partnerSales: els.oppPartnerSalesInput.value.trim(),
+          partnerPresales: els.oppPartnerPresalesInput.value.trim(),
+          netskopeSales: els.oppNetskopeSalesInput.value.trim(),
+          se: els.oppSeInput.value.trim(),
+          solutions: checkedSolutions,
+          stage: stage,
+          startDate: els.oppStartDateInput.value,
+          closeDate: els.oppCloseDateInput.value,
+          valueLakhs: parseFloat(els.oppValueInput.value) || 0,
+          users: parseInt(els.oppUsersInput.value, 10) || 100,
+          activities: [
+            {
+              timestamp: ts,
+              author: actor,
+              stageSnapshot: stage,
+              milestone: 'Opportunity Registered',
+              note: els.oppNoteInput.value.trim()
+            }
+          ]
+        };
+
+        state.opportunities.unshift(newOpp);
+        saveData();
+        els.newOppModal.classList.add('hidden');
+        renderAll();
+        showToast(`Added "${newOpp.customer}" (${newOpp.partner} / ${newOpp.distributor})!`);
+      });
+
+      // Submit Activity / Status Update inside Drawer
+      els.addActivityForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const opp = state.opportunities.find((o) => o.id === state.selectedOppId);
+        if (!opp) return;
+
+        const chosenStage = els.drawerStageSelect.value;
+        const milestoneText = els.drawerMilestoneInput.value.trim() || `Update (${chosenStage})`;
+        const noteText = els.drawerNoteInput.value.trim();
+        if (!noteText) return;
+
+        const now = new Date();
+        const ts = now.toISOString().slice(0, 10) + ' ' + now.toTimeString().slice(0, 5);
+        const actor =
+          state.session.roleType === 'admin'
+            ? 'Channel / SE Admin'
+            : `${state.session.orgName} (${state.session.roleType})`;
+
+        opp.stage = chosenStage;
+        opp.activities.unshift({
+          timestamp: ts,
+          author: actor,
+          stageSnapshot: chosenStage,
+          milestone: milestoneText,
+          note: noteText
+        });
+
+        saveData();
+        renderAll();
+
+        // Refresh Drawer Header & Timeline
+        els.drawerCurrentStageBadge.textContent = opp.stage;
+        els.drawerCurrentStageBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}`;
+        els.drawerMilestoneInput.value = '';
+        els.drawerNoteInput.value = '';
+        renderTimelineList(opp);
+        showToast(`Logged update for ${opp.customer}`);
+      });
+
+      // Reset Demo Data
+      els.resetDemoDataBtn.addEventListener('click', () => {
+        state.opportunities = JSON.parse(JSON.stringify(INITIAL_OPPORTUNITIES));
+        saveData();
+        renderAll();
+        showToast('Demo pipeline data reset to default.');
+      });
+
+      // Initialize App
+      initNetskopeProductsUI();
+      loadData();
+      applyUrlScopeParams();
+      renderAll();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
