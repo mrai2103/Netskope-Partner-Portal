@@ -54,7 +54,7 @@
 
   <!-- Top Navigation & Scoped Portal Bar -->
   <header class="bg-[#0b132b] text-white border-b-4 border-[#ff6b00] sticky top-0 z-30 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <!-- Brand Identity -->
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -117,7 +117,7 @@
 
     <!-- Strict Data Isolation Banner (shown when logged in as a specific Partner or Distributor; NO Admin Switch link exposed) -->
     <div id="partnerScopeBanner" class="hidden bg-[#ff6b00]/15 border-t border-[#ff6b00]/30 px-4 py-1.5">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-orange-200">
+      <div class="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-orange-200">
         <span class="flex items-center gap-1.5">
           <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
           <span>
@@ -129,7 +129,7 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 w-full max-w-[1920px] mx-auto px-3 sm:px-5 py-6 space-y-6">
 
     <!-- Toast / Inline Notification Banner -->
     <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-[#0b132b] text-white border-l-4 border-[#ff6b00] px-4 py-3 rounded-lg shadow-xl flex items-center gap-3 max-w-sm transition-all">
@@ -363,15 +363,15 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <th class="py-3.5 px-4">Customer &amp; Activity</th>
-              <th class="py-3.5 px-4">Partner &amp; Distributor</th>
-              <th class="py-3.5 px-4">Solution Offering</th>
-              <th class="py-3.5 px-4">Stage &amp; Months</th>
-              <th class="py-3.5 px-4 text-right">Deal Value</th>
-              <th class="py-3.5 px-4">Stakeholders (Disti / Partner &amp; NS)</th>
-              <th class="py-3.5 px-4">Stage Comments (Dated)</th>
-              <th class="py-3.5 px-4 text-right">Actions</th>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <th class="py-3 px-2.5 w-[13%]">Customer &amp; Activity</th>
+              <th class="py-3 px-2.5 w-[12%]">Partner &amp; Distributor</th>
+              <th class="py-3 px-2.5 w-[15%]">Solution Offering</th>
+              <th class="py-3 px-2.5 w-[14%]">Stage &amp; Months</th>
+              <th class="py-3 px-2.5 w-[7%] text-right">Deal Value</th>
+              <th class="py-3 px-2.5 w-[14%]">Stakeholders</th>
+              <th class="py-3 px-2.5 w-[16%]">Stage Comments (Dated)</th>
+              <th class="py-3 px-2.5 w-[9%] text-right">Actions</th>
             </tr>
           </thead>
           <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
@@ -413,7 +413,7 @@
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 lg:px-8 mt-auto">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <div class="w-full max-w-[1920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <div>
         Netskope India Partner &amp; Distributor Enablement &bull; FY27 December Tracker &amp; Audited Stage Portal
       </div>
@@ -5563,94 +5563,94 @@
               : '<span class="text-xs text-slate-400">No comments yet</span>';
 
           tr.innerHTML = `
-            <td class="py-3.5 px-4 min-w-[175px]">
-              <div class="font-bold text-slate-900">${escapeHtml(opp.customer)}</div>
-              <div class="flex items-center gap-1.5 mt-1">
+            <td class="py-3 px-2.5 break-words">
+              <div class="font-bold text-xs sm:text-[13px] text-slate-900 leading-snug">${escapeHtml(opp.customer)}</div>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">${escapeHtml(opp.activityType || 'DEMO')}</span>
                 <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(opp.id)}</span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(opp.city)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(opp.city)}</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[165px]">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#0b132b] text-white">
+            <td class="py-3 px-2.5 break-words">
+              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-[#0b132b] text-white leading-tight">
                 ${escapeHtml(opp.partner)}
               </span>
               <div class="mt-1">
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
                   Disti: ${escapeHtml(opp.distributor)}
                 </span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-1">${escapeHtml(opp.region)} Region</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(opp.region)} Region</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[195px] max-w-[230px]">
+            <td class="py-3 px-2.5">
               <div class="flex flex-wrap">${solutionsBadges}</div>
               ${
                 opp.rawSolution
-                  ? `<div class="text-[10px] text-slate-400 mt-1 line-clamp-1" title="${escapeHtml(opp.rawSolution)}">Sheet: ${escapeHtml(opp.rawSolution)}</div>`
+                  ? `<div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1" title="${escapeHtml(opp.rawSolution)}">Sheet: ${escapeHtml(opp.rawSolution)}</div>`
                   : ''
               }
             </td>
-            <td class="py-3.5 px-4 min-w-[195px]">
+            <td class="py-3 px-2.5">
               <select
                 data-action="quick-stage"
                 data-id="${escapeHtml(opp.id)}"
                 aria-label="Update stage for ${escapeHtml(opp.customer)}"
-                class="w-full text-xs font-semibold px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 ${getStageStyle(opp.stage)}"
+                class="w-full text-[11px] font-semibold px-2 py-1 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 ${getStageStyle(opp.stage)}"
               >
                 ${stageOptionsHtml}
               </select>
-              <div class="mt-1.5 space-y-0.5 text-[11px] text-slate-500">
-                <div>Start Month: <strong class="text-slate-800">${escapeHtml(opp.startMonth || '—')}</strong></div>
-                <div class="flex items-center justify-between gap-1.5">
-                  <span>Closing: <strong class="text-slate-800">${escapeHtml(opp.closingMonth || '—')}</strong></span>
-                  <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
+              <div class="mt-1 space-y-0.5 text-[10px] text-slate-500">
+                <div>Start: <strong class="text-slate-800">${escapeHtml(opp.startMonth || '—')}</strong></div>
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span>Close: <strong class="text-slate-800">${escapeHtml(opp.closingMonth || '—')}</strong></span>
+                  <span class="text-[9px] font-semibold px-1 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <div class="font-bold text-slate-900">${formatINR(opp.valueLakhs)}</div>
-              <div class="text-[11px] text-slate-400">₹${Number(opp.valueLakhs)} L</div>
+            <td class="py-3 px-2.5 text-right whitespace-nowrap">
+              <div class="font-bold text-xs sm:text-[13px] text-slate-900">${formatINR(opp.valueLakhs)}</div>
+              <div class="text-[10px] text-slate-400">₹${Number(opp.valueLakhs)} L</div>
             </td>
-            <td class="py-3.5 px-4 min-w-[205px]">
-              <div class="space-y-1 text-[11px]">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Disti AM:</span>
-                  <span class="font-semibold text-slate-800">${escapeHtml(opp.partnerSales || '—')}</span>
+            <td class="py-3 px-2.5">
+              <div class="space-y-0.5 text-[10px]">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-slate-400 shrink-0">Disti AM:</span>
+                  <span class="font-semibold text-slate-800 truncate" title="${escapeHtml(opp.partnerSales || '—')}">${escapeHtml(opp.partnerSales || '—')}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">Disti Tech:</span>
-                  <span class="font-semibold text-slate-800">${escapeHtml(opp.partnerPresales || '—')}</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-slate-400 shrink-0">Disti Tech:</span>
+                  <span class="font-semibold text-slate-800 truncate" title="${escapeHtml(opp.partnerPresales || '—')}">${escapeHtml(opp.partnerPresales || '—')}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-slate-100">
-                  <span class="text-slate-400">NS AM:</span>
-                  <span class="font-semibold text-[#0b132b]">${escapeHtml(opp.netskopeSales || '—')}</span>
+                <div class="flex items-center justify-between gap-1 pt-0.5 border-t border-slate-100">
+                  <span class="text-slate-400 shrink-0">NS AM:</span>
+                  <span class="font-semibold text-[#0b132b] truncate" title="${escapeHtml(opp.netskopeSales || '—')}">${escapeHtml(opp.netskopeSales || '—')}</span>
                 </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-slate-400">SE / Tech:</span>
-                  <span class="font-semibold text-[#ff6b00]">${escapeHtml(opp.se || '—')}</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-slate-400 shrink-0">SE/Tech:</span>
+                  <span class="font-semibold text-[#ff6b00] truncate" title="${escapeHtml(opp.se || '—')}">${escapeHtml(opp.se || '—')}</span>
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-4 min-w-[225px] max-w-[260px]">
+            <td class="py-3 px-2.5">
               ${recentCommentsHtml}
             </td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <div class="flex flex-col items-end gap-1.5">
+            <td class="py-3 px-2.5 text-right whitespace-nowrap">
+              <div class="flex flex-col items-end gap-1">
                 <button
                   type="button"
                   data-action="open-activity"
                   data-id="${escapeHtml(opp.id)}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer"
+                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer"
                 >
-                  Audit Log (${activities.length})
+                  Audit (${activities.length})
                 </button>
                 <button
                   type="button"
                   data-action="edit-opp"
                   data-id="${escapeHtml(opp.id)}"
-                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[10px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
                 >
-                  Edit Stage / Dates
+                  Edit Stage/Dates
                 </button>
               </div>
             </td>
