@@ -886,9 +886,15 @@
   <div id="shareLinksModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 my-6">
       <div class="bg-[#0b132b] text-white px-6 py-4 flex items-center justify-between border-b-2 border-[#ff6b00]">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold">Shareable Locked Portal Links (Partner &amp; Distributor)</h2>
-          <p class="text-xs text-slate-300">Each Partner &amp; Distributor URL opens in a strictly locked workspace with login-switching disabled</p>
+        <div class="flex flex-wrap items-center justify-between gap-3 flex-1 pr-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">Shareable Locked Portal Links (Partner &amp; Distributor)</h2>
+            <p class="text-xs text-slate-300">Each Partner &amp; Distributor URL is protected with a unique random password &amp; locked workspace</p>
+          </div>
+          <button type="button" id="downloadCredentialsCsvBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-sm cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            Download All Links &amp; Passwords (CSV)
+          </button>
         </div>
         <button type="button" data-close-modal="shareLinksModal" class="text-slate-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -11909,15 +11915,106 @@
         );
       }
 
-      // Deterministic Password Generator for every Partner & Distributor
+      // Cryptographically Random Passwords Assigned per Partner & Distributor Account
       const EXPLICIT_PASSWORDS = {
-        'distributor:inflow': 'Inflow@NS2026',
-        'distributor:rah infotech': 'RAH@NS2026',
-        'distributor:ivalue': 'Ivalue@NS2026',
-        'partner:protechmanize': 'Protech@NS2026',
-        'partner:essenvison': 'Essen@NS2026',
-        'partner:teams computer': 'Teams@NS2026',
-        'partner:xploreteq': 'Xplore@NS2026'
+        "distributor:inflow": "@9rfYep0lU8O",
+        "distributor:rah infotech": "80*9cerAzpdB",
+        "distributor:ivalue": "eyM77zTo2&yO",
+        "partner:63sats cybertech": "b7Gs1nSjs%o0",
+        "partner:airowire": "mw1aP06#DGf6",
+        "partner:alliance pro": "xn&Dbd12q8Bd",
+        "partner:alyeska": "YpO3@91ByQwi",
+        "partner:arche global": "y4A!1d21snxJ",
+        "partner:arminfo solution": "O*3iggE3xe0j",
+        "partner:aspire techno global": "q4y72&O1juEk",
+        "partner:aspirenext": "ze67GOob3T@2",
+        "partner:axima": "oy7Cw4zkP44@",
+        "partner:bbp": "!i3tl0GSa5ov",
+        "partner:brilyant it": "abp3moRPe9#1",
+        "partner:bullz eye strategy": "4%Md1djQj0f5",
+        "partner:cartel": "2X2nGX*kp2Kx",
+        "partner:caveo infosystems": "o99#rC5MVIqk",
+        "partner:comnet": "NiFe!m23ko0n",
+        "partner:conceptnxt": "Z%26n92HKuhh",
+        "partner:cyberforce": "&fwQRM9l01qg",
+        "partner:cyberintelsys": "yLej6yiFg1!8",
+        "partner:cyberpawn": "mW11jC0fFn*7",
+        "partner:cyberspace": "rlBB!0Bs1lc4",
+        "partner:datapoem": "#1qr13YQ6fp9",
+        "partner:defendnetix": "uQwj3Wu0uA!9",
+        "partner:delta it": "4XkRDab9rG7@",
+        "partner:dev system": "lJkx7!vI38S5",
+        "partner:dievastechnologies": "Awwm*9gFP8o3",
+        "partner:digital track": "1c80%ChwplTN",
+        "partner:doyen infosolutions": "NZt5l9ws7!eG",
+        "partner:ect cloud": "HbG1Z3vp%g8p",
+        "partner:embee": "Nv%n7b9Qlfp1",
+        "partner:emersion india": "77d*rnmGTqn1",
+        "partner:enovateit": "$2C3dQLfbBf4",
+        "partner:erasmith": "pCShjv40#mP5",
+        "partner:essenvison": "#9ztd6snHUc1",
+        "partner:foresight": "4dLUhGt58$oo",
+        "partner:frontier business systems": "b2yn!47SIpo7",
+        "partner:fuinnotech": "4Jg3Xi3&Yasc",
+        "partner:future businesstech india pvt ltd": "etfM9gY4v&a6",
+        "partner:gks infotech": "sb$4oY53aCEl",
+        "partner:gwc": "e4A0bO4s#flS",
+        "partner:hitachi systems": "175VyJpmQ!bu",
+        "partner:infopercept": "Wb7%2orggC46",
+        "partner:invitty cognitive technologies": "WzV0&ed3c646",
+        "partner:isecurion": "rT&2Nmhi1u7i",
+        "partner:it solutions": "O5vUawx&95X3",
+        "partner:junosys": "b3h*163dSfaV",
+        "partner:la technologies": "r#oNIS0d52jj",
+        "partner:layatech": "ae4XTF7iw%49",
+        "partner:leises": "oMt%7B5dSPj4",
+        "partner:lionden": "w017Fphl@uuJ",
+        "partner:logix infosecurity": "o0J17sd3NZu#",
+        "partner:magnamious": "4BSK0&cq9bIk",
+        "partner:meta infotec": "hI$0zR14XewW",
+        "partner:netlogic solutions": "wi27Me80Y$pu",
+        "partner:netoyad": "7qS1*vId4chL",
+        "partner:nexionpro": "dj2fPY0P3pW@",
+        "partner:nextgen-secure": "RieR%3ctW40E",
+        "partner:novaiq": "a2bnTq98z&FC",
+        "partner:noventiq": "32z7!5dTwfjV",
+        "partner:orbit": "#zg8Aw46pt4G",
+        "partner:orient technologies": "Gb2Rb7dv#Z1o",
+        "partner:orinsec": "1KMjq0Liq#x1",
+        "partner:proactive": "$v8OuNeX5c7k",
+        "partner:protechmanize": "sst525IEprZ#",
+        "partner:psr tech hub": "fV75acHj$I03",
+        "partner:quantasecai": "KdeA@7Wpid96",
+        "partner:quoinx technologies": "g5W!lS412d9o",
+        "partner:regent": "pF7o8j0Fl%qP",
+        "partner:rockladder": "#1HFFv4cip0z",
+        "partner:ryma": "1m9s@9xmzZCX",
+        "partner:safezone": "v0kuSio85*S9",
+        "partner:saramit": "eDvL9@Fvgc27",
+        "partner:secure solution": "zFDi291w9*ok",
+        "partner:securehive": "ipZr0b8!J3h4",
+        "partner:shivalik bank": "9RCc8mf1g1q@",
+        "partner:softcell": "h@i1XW3K9xv2",
+        "partner:starlight": "t9ee1j9Ab@Vs",
+        "partner:tbo": "TO96c1yAx5u#",
+        "partner:tcl": "XF6hTt&65v6g",
+        "partner:teams computer": "Z$4n4fW8S1lt",
+        "partner:tech fruit": "Z2EqomzR@90x",
+        "partner:techjockey": "#9Om3lpSv1g0",
+        "partner:technopulse it": "a680wW!AnMpe",
+        "partner:techsec digital": "#27eHmxlT5nq",
+        "partner:techsol": "9Q4j%06SGqzx",
+        "partner:unique solutions": "9kUo5#umd8fQ",
+        "partner:va2pt": "&YrobBgu7C69",
+        "partner:vcom": "m42Gtz@4a2O7",
+        "partner:vda": "@pRpJ8i2QFs9",
+        "partner:velocis": "z$vnPFb11PL1",
+        "partner:vinca cybertech": "qIqwug19#8A0",
+        "partner:vsecure": "Z*W7Hk7jzf74",
+        "partner:wwt": "DLym6&89ltYH",
+        "partner:wysetek": "4gx4HxRCi@6Y",
+        "partner:xaasinfo tech": "468#WJbt6Adz",
+        "partner:xploreteq": "m7gn1G9EYc#p"
       };
 
       function getOrgPassword(roleType, orgName) {
@@ -13486,6 +13583,32 @@
       // Admin Gate & Share Links Events
       els.openAccessGateBtn.addEventListener('click', openAccessGateModal);
       els.openShareLinksBtn.addEventListener('click', openShareLinksModal);
+      const downloadCredentialsCsvBtn = document.getElementById('downloadCredentialsCsvBtn');
+      if (downloadCredentialsCsvBtn) {
+        downloadCredentialsCsvBtn.addEventListener('click', () => {
+          const baseUrl = window.location.origin + window.location.pathname;
+          const rows = [['Role', 'Organization', 'Assigned Deals', 'Portal URL', 'Random Password']];
+          getAllDistributors().forEach((d) => {
+            const cnt = state.opportunities.filter((o) => entitiesMatch(o.distributor, d)).length;
+            rows.push(['Distributor', d, cnt, `${baseUrl}?role=distributor&org=${encodeURIComponent(d)}`, getOrgPassword('distributor', d)]);
+          });
+          getAllPartners().filter((p) => p !== 'No Partner Involved').forEach((p) => {
+            const cnt = state.opportunities.filter((o) => entitiesMatch(o.partner, p)).length;
+            rows.push(['Partner', p, cnt, `${baseUrl}?role=partner&org=${encodeURIComponent(p)}`, getOrgPassword('partner', p)]);
+          });
+          const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Netskope_Portal_Partner_Distributor_Credentials_${new Date().toISOString().slice(0, 10)}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Downloaded all Partner & Distributor links and random passwords!');
+        });
+      }
 
       document.querySelectorAll('input[name="gateRoleType"]').forEach((radio) => {
         radio.addEventListener('change', (e) => {
