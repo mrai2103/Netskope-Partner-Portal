@@ -360,21 +360,21 @@
 
     <!-- 4A. Pipeline Table View Container -->
     <section id="tableViewContainer" class="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden">
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div class="w-full overflow-x-auto">
+        <table class="w-full table-fixed text-left border-collapse">
           <thead>
             <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              <th class="py-3 px-2.5 w-[13%]">Customer &amp; Activity</th>
-              <th class="py-3 px-2.5 w-[12%]">Partner &amp; Distributor</th>
-              <th class="py-3 px-2.5 w-[15%]">Solution Offering</th>
-              <th class="py-3 px-2.5 w-[14%]">Stage &amp; Months</th>
-              <th class="py-3 px-2.5 w-[7%] text-right">Deal Value</th>
-              <th class="py-3 px-2.5 w-[14%]">Stakeholders</th>
-              <th class="py-3 px-2.5 w-[16%]">Stage Comments (Dated)</th>
-              <th class="py-3 px-2.5 w-[9%] text-right">Actions</th>
+              <th class="py-2.5 px-2 w-[12%]">Customer &amp; ID</th>
+              <th class="py-2.5 px-2 w-[11%]">Partner &amp; Disti</th>
+              <th class="py-2.5 px-2 w-[16%]">Solution Offering</th>
+              <th class="py-2.5 px-2 w-[14%]">Stage &amp; Months</th>
+              <th class="py-2.5 px-2 w-[7%] text-right">Value</th>
+              <th class="py-2.5 px-2 w-[13%]">Stakeholders</th>
+              <th class="py-2.5 px-2 w-[17%]">Stage Comments</th>
+              <th class="py-2.5 px-2 w-[10%] text-right">Actions</th>
             </tr>
           </thead>
-          <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          <tbody id="opportunitiesTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
         </table>
       </div>
       <div id="tableEmptyState" class="hidden py-12 px-4 text-center">
@@ -5563,62 +5563,62 @@
               : '<span class="text-xs text-slate-400">No comments yet</span>';
 
           tr.innerHTML = `
-            <td class="py-3 px-2.5 break-words">
-              <div class="font-bold text-xs sm:text-[13px] text-slate-900 leading-snug">${escapeHtml(opp.customer)}</div>
-              <div class="flex flex-wrap items-center gap-1 mt-1">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">${escapeHtml(opp.activityType || 'DEMO')}</span>
-                <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(opp.id)}</span>
+            <td class="py-2.5 px-2 break-words">
+              <div class="font-bold text-xs text-slate-900 leading-snug">${escapeHtml(opp.customer)}</div>
+              <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                <span class="text-[9px] font-bold px-1 py-0.2 rounded bg-slate-200 text-slate-800">${escapeHtml(opp.activityType || 'DEMO')}</span>
+                <span class="text-[9px] text-slate-400 font-mono">${escapeHtml(opp.id)}</span>
               </div>
-              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(opp.city)}</div>
+              <div class="text-[10px] text-slate-500 mt-0.5 truncate" title="${escapeHtml(opp.city)}">${escapeHtml(opp.city)}</div>
             </td>
-            <td class="py-3 px-2.5 break-words">
-              <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-[#0b132b] text-white leading-tight">
+            <td class="py-2.5 px-2 break-words">
+              <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#0b132b] text-white leading-tight break-words max-w-full">
                 ${escapeHtml(opp.partner)}
               </span>
               <div class="mt-1">
-                <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-orange-50 text-[#ff6b00] border border-orange-200">
                   Disti: ${escapeHtml(opp.distributor)}
                 </span>
               </div>
-              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(opp.region)} Region</div>
+              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(opp.region)}</div>
             </td>
-            <td class="py-3 px-2.5">
+            <td class="py-2.5 px-2 break-words">
               <div class="flex flex-wrap">${solutionsBadges}</div>
               ${
                 opp.rawSolution
-                  ? `<div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1" title="${escapeHtml(opp.rawSolution)}">Sheet: ${escapeHtml(opp.rawSolution)}</div>`
+                  ? `<div class="text-[9px] text-slate-400 mt-0.5 line-clamp-1" title="${escapeHtml(opp.rawSolution)}">Sheet: ${escapeHtml(opp.rawSolution)}</div>`
                   : ''
               }
             </td>
-            <td class="py-3 px-2.5">
+            <td class="py-2.5 px-2">
               <select
                 data-action="quick-stage"
                 data-id="${escapeHtml(opp.id)}"
                 aria-label="Update stage for ${escapeHtml(opp.customer)}"
-                class="w-full text-[11px] font-semibold px-2 py-1 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 ${getStageStyle(opp.stage)}"
+                class="w-full text-[10px] font-semibold px-1.5 py-1 rounded-md border cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 ${getStageStyle(opp.stage)}"
               >
                 ${stageOptionsHtml}
               </select>
               <div class="mt-1 space-y-0.5 text-[10px] text-slate-500">
-                <div>Start: <strong class="text-slate-800">${escapeHtml(opp.startMonth || '—')}</strong></div>
-                <div class="flex flex-wrap items-center justify-between gap-1">
-                  <span>Close: <strong class="text-slate-800">${escapeHtml(opp.closingMonth || '—')}</strong></span>
-                  <span class="text-[9px] font-semibold px-1 py-0.2 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
+                <div class="truncate">Start: <strong class="text-slate-800">${escapeHtml(opp.startMonth || '—')}</strong></div>
+                <div class="flex flex-wrap items-center justify-between gap-0.5">
+                  <span class="truncate">Close: <strong class="text-slate-800">${escapeHtml(opp.closingMonth || '—')}</strong></span>
+                  <span class="text-[9px] font-semibold px-1 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-2.5 text-right whitespace-nowrap">
-              <div class="font-bold text-xs sm:text-[13px] text-slate-900">${formatINR(opp.valueLakhs)}</div>
-              <div class="text-[10px] text-slate-400">₹${Number(opp.valueLakhs)} L</div>
+            <td class="py-2.5 px-2 text-right">
+              <div class="font-bold text-xs text-slate-900">${formatINR(opp.valueLakhs)}</div>
+              <div class="text-[9px] text-slate-400">₹${Number(opp.valueLakhs)}L</div>
             </td>
-            <td class="py-3 px-2.5">
+            <td class="py-2.5 px-2">
               <div class="space-y-0.5 text-[10px]">
                 <div class="flex items-center justify-between gap-1">
                   <span class="text-slate-400 shrink-0">Disti AM:</span>
                   <span class="font-semibold text-slate-800 truncate" title="${escapeHtml(opp.partnerSales || '—')}">${escapeHtml(opp.partnerSales || '—')}</span>
                 </div>
                 <div class="flex items-center justify-between gap-1">
-                  <span class="text-slate-400 shrink-0">Disti Tech:</span>
+                  <span class="text-slate-400 shrink-0">Tech:</span>
                   <span class="font-semibold text-slate-800 truncate" title="${escapeHtml(opp.partnerPresales || '—')}">${escapeHtml(opp.partnerPresales || '—')}</span>
                 </div>
                 <div class="flex items-center justify-between gap-1 pt-0.5 border-t border-slate-100">
@@ -5626,31 +5626,31 @@
                   <span class="font-semibold text-[#0b132b] truncate" title="${escapeHtml(opp.netskopeSales || '—')}">${escapeHtml(opp.netskopeSales || '—')}</span>
                 </div>
                 <div class="flex items-center justify-between gap-1">
-                  <span class="text-slate-400 shrink-0">SE/Tech:</span>
+                  <span class="text-slate-400 shrink-0">SE:</span>
                   <span class="font-semibold text-[#ff6b00] truncate" title="${escapeHtml(opp.se || '—')}">${escapeHtml(opp.se || '—')}</span>
                 </div>
               </div>
             </td>
-            <td class="py-3 px-2.5">
+            <td class="py-2.5 px-2 break-words">
               ${recentCommentsHtml}
             </td>
-            <td class="py-3 px-2.5 text-right whitespace-nowrap">
-              <div class="flex flex-col items-end gap-1">
-                <button
-                  type="button"
-                  data-action="open-activity"
-                  data-id="${escapeHtml(opp.id)}"
-                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer"
-                >
-                  Audit (${activities.length})
-                </button>
+            <td class="py-2.5 px-2 text-right">
+              <div class="flex flex-col items-stretch gap-1">
                 <button
                   type="button"
                   data-action="edit-opp"
                   data-id="${escapeHtml(opp.id)}"
-                  class="inline-flex items-center justify-center w-full px-2 py-1 rounded-md text-[10px] font-semibold bg-[#0b132b] hover:bg-slate-800 text-white transition cursor-pointer"
+                  class="inline-flex items-center justify-center w-full px-1.5 py-1.5 rounded-md text-[10px] font-bold bg-[#0b132b] hover:bg-slate-800 text-white shadow-2xs transition cursor-pointer leading-tight"
                 >
                   Edit Stage / Dates
+                </button>
+                <button
+                  type="button"
+                  data-action="open-activity"
+                  data-id="${escapeHtml(opp.id)}"
+                  class="inline-flex items-center justify-center w-full px-1.5 py-1 rounded-md text-[10px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 hover:border-[#ff6b00] transition cursor-pointer leading-tight"
+                >
+                  + Comment (${activities.length})
                 </button>
               </div>
             </td>
@@ -5814,33 +5814,33 @@
           const card = document.createElement('div');
           card.className = 'bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden';
           card.innerHTML = `
-            <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-[11px] font-mono font-bold text-slate-500">${escapeHtml(opp.id)}</span>
                   <span class="text-xs font-bold px-2 py-0.5 rounded bg-[#0b132b] text-white">${escapeHtml(opp.partner)}</span>
                   <span class="text-xs font-semibold px-2 py-0.5 rounded bg-orange-50 text-[#ff6b00] border border-orange-200">Disti: ${escapeHtml(opp.distributor)}</span>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStageStyle(opp.stage)}">${escapeHtml(opp.stage)}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${getStageStyle(opp.stage)}">${escapeHtml(opp.stage)}</span>
                   <span class="text-[11px] font-semibold px-2 py-0.5 rounded border ${timeline.badgeClass}">${escapeHtml(timeline.label)}</span>
                 </div>
-                <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(opp.customer)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(opp.region)} &bull; ${escapeHtml(opp.activityType || 'DEMO')})</span></h3>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">${escapeHtml(opp.customer)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(opp.region)} &bull; ${escapeHtml(opp.activityType || 'DEMO')})</span></h3>
               </div>
 
-              <div class="flex flex-wrap items-center gap-4 text-xs">
+              <div class="flex flex-wrap items-center gap-3 text-xs shrink-0">
                 <div>
-                  <span class="text-slate-400 block text-[10px] uppercase">Start &rarr; Closing Month</span>
+                  <span class="text-slate-400 block text-[10px] uppercase">Start &rarr; Closing</span>
                   <strong class="text-slate-800">${escapeHtml(opp.startMonth)} &rarr; ${escapeHtml(opp.closingMonth)}</strong>
                 </div>
                 <div>
                   <span class="text-slate-400 block text-[10px] uppercase">Est. Value</span>
                   <strong class="text-sm font-extrabold text-slate-900">${formatINR(opp.valueLakhs)}</strong>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b132b] hover:bg-slate-800 text-white shadow-2xs cursor-pointer">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="edit-opp" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#0b132b] hover:bg-slate-800 text-white shadow-2xs cursor-pointer">
                     <i data-lucide="pencil" class="w-3.5 h-3.5 text-[#ff6b00]"></i>
-                    Edit Stage, Dates &amp; Comment
+                    Edit Stage &amp; Dates
                   </button>
-                  <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-2xs cursor-pointer">
+                  <button type="button" data-action="open-activity" data-id="${escapeHtml(opp.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-2xs cursor-pointer">
                     + Add Comment
                   </button>
                 </div>
