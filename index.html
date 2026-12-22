@@ -12035,11 +12035,18 @@
         const startMonths = getAvailableStartMonths();
         const closeMonths = getAvailableCloseMonths();
 
+        const { roleType: rType, orgName: oName } = state.session;
+        const workspaceOpps = rType === 'distributor'
+          ? state.opportunities.filter((o) => entitiesMatch(o.distributor, oName))
+          : rType === 'partner'
+            ? state.opportunities.filter((o) => entitiesMatch(o.partner, oName))
+            : state.opportunities;
+
         // Start Month Checkboxes
         els.startMonthCheckboxList.innerHTML = startMonths
           .map((m) => {
             const checked = state.selectedStartMonths.includes(m);
-            const count = state.opportunities.filter((o) => o.startMonth === m).length;
+            const count = workspaceOpps.filter((o) => o.startMonth === m).length;
             return `
               <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-orange-50/70 cursor-pointer text-xs font-medium text-slate-800">
                 <span class="flex items-center gap-2">
@@ -12056,7 +12063,7 @@
         els.closeMonthCheckboxList.innerHTML = closeMonths
           .map((m) => {
             const checked = state.selectedCloseMonths.includes(m);
-            const count = state.opportunities.filter((o) => o.closingMonth === m).length;
+            const count = workspaceOpps.filter((o) => o.closingMonth === m).length;
             return `
               <label class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg hover:bg-sky-50/70 cursor-pointer text-xs font-medium text-slate-800">
                 <span class="flex items-center gap-2">
@@ -12287,44 +12294,60 @@
         }
       }
 
-      // Sync Partner & Distributor Dropdowns
+      // Sync Partner & Distributor Dropdowns (Scoped to the logged-in workspace's opportunities)
       function syncEntityDropdowns() {
-        const partners = getAllPartners();
-        const distributors = getAllDistributors();
+        const { roleType, orgName } = state.session;
+        let scopedOpps = state.opportunities;
+        if (roleType === 'distributor') {
+          scopedOpps = state.opportunities.filter((o) => entitiesMatch(o.distributor, orgName));
+        } else if (roleType === 'partner') {
+          scopedOpps = state.opportunities.filter((o) => entitiesMatch(o.partner, orgName));
+        }
 
-        // Top Partner Filter
+        const partners = roleType === 'admin'
+          ? getAllPartners()
+          : Array.from(new Set(scopedOpps.map((o) => (o.partner || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+
+        const distributors = roleType === 'admin'
+          ? getAllDistributors()
+          : Array.from(new Set(scopedOpps.map((o) => (o.distributor || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+
+        // Top Partner Filter (Visible to Admin & Distributor)
         const curPartnerFilter = state.partnerFilter;
         els.partnerFilter.innerHTML = '<option value="ALL">Partner: All Partners</option>';
         partners.forEach((p) => {
+          const count = scopedOpps.filter((o) => o.partner === p).length;
           const opt = document.createElement('option');
           opt.value = p;
-          opt.textContent = p;
+          opt.textContent = `${p} (${count})`;
           els.partnerFilter.appendChild(opt);
         });
         els.partnerFilter.value = partners.includes(curPartnerFilter) ? curPartnerFilter : 'ALL';
 
-        // Top Distributor Filter
+        // Top Distributor Filter (Visible to Admin & Partner)
         const curDistiFilter = state.distributorFilter;
         els.distributorFilter.innerHTML = '<option value="ALL">Distributor: All</option>';
         distributors.forEach((d) => {
+          const count = scopedOpps.filter((o) => o.distributor === d).length;
           const opt = document.createElement('option');
           opt.value = d;
-          opt.textContent = d;
+          opt.textContent = `${d} (${count})`;
           els.distributorFilter.appendChild(opt);
         });
         els.distributorFilter.value = distributors.includes(curDistiFilter) ? curDistiFilter : 'ALL';
 
         // Modal Partner Datalist
-        els.partnerOptionsDatalist.innerHTML = partners
+        els.partnerOptionsDatalist.innerHTML = getAllPartners()
           .map((p) => `<option value="${escapeHtml(p)}"></option>`)
           .join('');
 
         // Modal Distributor Dropdown
+        const allDistis = getAllDistributors();
         const curModalDisti = els.oppDistributorInput.value;
-        els.oppDistributorInput.innerHTML = distributors
+        els.oppDistributorInput.innerHTML = allDistis
           .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`)
           .join('');
-        if (distributors.includes(curModalDisti)) {
+        if (allDistis.includes(curModalDisti)) {
           els.oppDistributorInput.value = curModalDisti;
         }
       }
@@ -12361,7 +12384,7 @@
           }
 
           // 4. Top Single Dropdown Filters
-          if (roleType === 'admin' && state.partnerFilter !== 'ALL' && opp.partner !== state.partnerFilter) {
+          if (roleType !== 'partner' && state.partnerFilter !== 'ALL' && opp.partner !== state.partnerFilter) {
             return false;
           }
           if (roleType !== 'distributor' && state.distributorFilter !== 'ALL' && opp.distributor !== state.distributorFilter) {
