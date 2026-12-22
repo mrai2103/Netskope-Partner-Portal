@@ -444,6 +444,15 @@
       <form id="newOppForm" class="p-6 space-y-5 max-h-[84vh] overflow-y-auto">
         <input type="hidden" id="editingOppId" value="" />
 
+        <!-- Edit-Mode Field Lock Banner (Shown only when editing an existing opportunity) -->
+        <div id="editLockNoticeBanner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5">
+          <i data-lucide="lock" class="w-4 h-4 text-[#ff6b00] shrink-0 mt-0.5"></i>
+          <div>
+            <strong class="font-bold text-[#0b132b]">Edit Mode — Core Deal Fields Locked:</strong>
+            <span>Once an opportunity is created, Partner, Distributor, Region, Customer, City, Solution Offering, Stakeholders, Activity Type, Deal Value, and User Count are permanently locked. Only <strong>Stage</strong>, <strong>Dates / Months</strong>, and <strong>Dated Comments</strong> can be updated and audited.</span>
+          </div>
+        </div>
+
         <!-- Section 1: Partner, Distributor & Customer Account -->
         <div>
           <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#ff6b00] mb-2.5">1. Partner, Distributor &amp; Customer Account</h3>
@@ -5641,7 +5650,7 @@
                   data-id="${escapeHtml(opp.id)}"
                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
                 >
-                  Edit &amp; Add Comment
+                  Edit Stage / Dates
                 </button>
               </div>
             </td>
@@ -6031,18 +6040,70 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
-      // Open Modal in Create or Edit Mode
+      // Helper to lock/unlock non-Stage, non-Date fields in the Opportunity Modal
+      function setModalCoreFieldsLocked(locked) {
+        const lockBanner = document.getElementById('editLockNoticeBanner');
+        if (lockBanner) {
+          if (locked) lockBanner.classList.remove('hidden');
+          else lockBanner.classList.add('hidden');
+        }
+
+        const textInputs = [
+          els.oppPartnerInput,
+          els.oppCustomerInput,
+          els.oppCityInput,
+          els.oppPartnerSalesInput,
+          els.oppPartnerPresalesInput,
+          els.oppNetskopeSalesInput,
+          els.oppSeInput,
+          els.oppValueInput,
+          els.oppUsersInput
+        ];
+
+        textInputs.forEach((inp) => {
+          if (!inp) return;
+          inp.readOnly = locked;
+          if (locked) {
+            inp.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed');
+          } else {
+            inp.classList.remove('bg-slate-100', 'text-slate-500', 'cursor-not-allowed');
+          }
+        });
+
+        const selectInputs = [
+          els.oppDistributorInput,
+          els.oppRegionInput,
+          els.oppActivityTypeInput
+        ];
+
+        selectInputs.forEach((sel) => {
+          if (!sel) return;
+          sel.disabled = locked;
+          if (locked) {
+            sel.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed');
+          } else {
+            sel.classList.remove('bg-slate-100', 'text-slate-500', 'cursor-not-allowed');
+          }
+        });
+
+        // Lock or unlock the Solution Offering multi-select dropdown trigger
+        els.solutionDropdownTrigger.disabled = locked;
+        if (locked) {
+          els.solutionDropdownTrigger.classList.remove('bg-white', 'hover:border-[#ff6b00]', 'cursor-pointer');
+          els.solutionDropdownTrigger.classList.add('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'opacity-85');
+        } else {
+          els.solutionDropdownTrigger.classList.add('bg-white', 'hover:border-[#ff6b00]', 'cursor-pointer');
+          els.solutionDropdownTrigger.classList.remove('bg-slate-100', 'text-slate-500', 'cursor-not-allowed', 'opacity-85');
+        }
+      }
+
+      // Open Modal in Create or Edit Mode (Edit Mode restricts editing strictly to Stage, Dates & Comments)
       function openOpportunityModal(oppIdToEdit = null) {
         els.newOppForm.reset();
         els.solutionErrorMsg.classList.add('hidden');
         els.solutionDropdownSearch.value = '';
         toggleSolutionDropdown(false);
         syncEntityDropdowns();
-
-        els.oppPartnerInput.readOnly = false;
-        els.oppPartnerInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
-        els.oppDistributorInput.disabled = false;
-        els.oppDistributorInput.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
 
         const todayStr = new Date().toISOString().slice(0, 10);
         els.oppCommentDateInput.value = todayStr;
@@ -6052,12 +6113,12 @@
           if (!opp) return;
 
           els.editingOppId.value = opp.id;
-          els.oppModalTitle.textContent = `Edit Opportunity & Log Stage Comment (${opp.id})`;
-          els.oppModalSubtitle.textContent = `All edits and stage comments are recorded with date and user audit trail in the Final Report`;
-          els.saveOppSubmitBtn.textContent = 'Save Changes & Audit Log';
-          els.stageCommentSectionTitle.textContent = '5. Stage Comment & Edit Audit Note * (Required for Audit Trail)';
-          els.oppNoteLabel.textContent = 'Stage Comment / Reason for Update *';
-          els.oppNoteInput.placeholder = 'Describe the stage update, Demo/POC progress, or details edited...';
+          els.oppModalTitle.textContent = `Edit Stage, Dates & Add Comment (${opp.id})`;
+          els.oppModalSubtitle.textContent = `Only Stage, Dates/Months, and Dated Comments are editable once an opportunity is created`;
+          els.saveOppSubmitBtn.textContent = 'Save Stage, Dates & Comment';
+          els.stageCommentSectionTitle.textContent = '5. Add Stage Comment & Milestone Date * (Recorded in Final Audit Report)';
+          els.oppNoteLabel.textContent = 'Stage Comment / Progress Update *';
+          els.oppNoteInput.placeholder = 'Enter your stage comment, Demo/POC update, or timeline note...';
 
           els.oppPartnerInput.value = opp.partner || '';
           els.oppDistributorInput.value = opp.distributor || 'Inflow';
@@ -6078,6 +6139,9 @@
           els.oppUsersInput.value = opp.users || 1000;
 
           state.selectedModalSolutions = Array.isArray(opp.solutions) ? [...opp.solutions] : [];
+
+          // Lock all core fields except Stage, Dates/Months, and Comments
+          setModalCoreFieldsLocked(true);
         } else {
           els.editingOppId.value = '';
           els.oppModalTitle.textContent = 'Register New Opportunity';
@@ -6089,26 +6153,30 @@
 
           state.selectedModalSolutions = [];
 
+          // Unlock all fields for new opportunity registration
+          setModalCoreFieldsLocked(false);
+
           const futureStr = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
           els.oppStartDateInput.value = todayStr;
           els.oppCloseDateInput.value = futureStr;
           els.oppStartMonthInput.value = 'December';
           els.oppCloseMonthInput.value = 'January';
-        }
 
-        if (state.session.roleType === 'partner') {
-          els.oppPartnerInput.value = state.session.orgName;
-          els.oppPartnerInput.readOnly = true;
-          els.oppPartnerInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
-        } else if (state.session.roleType === 'distributor') {
-          els.oppDistributorInput.value = state.session.orgName;
-          els.oppDistributorInput.disabled = true;
-          els.oppDistributorInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+          if (state.session.roleType === 'partner') {
+            els.oppPartnerInput.value = state.session.orgName;
+            els.oppPartnerInput.readOnly = true;
+            els.oppPartnerInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+          } else if (state.session.roleType === 'distributor') {
+            els.oppDistributorInput.value = state.session.orgName;
+            els.oppDistributorInput.disabled = true;
+            els.oppDistributorInput.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+          }
         }
 
         renderSolutionDropdownOptions('');
         renderSelectedSolutionChips();
         els.newOppModal.classList.remove('hidden');
+        if (window.lucide) window.lucide.createIcons();
       }
 
       function renderTimelineList(opp) {
@@ -6513,6 +6581,7 @@
       });
 
       els.selectedSolutionsChips.addEventListener('click', (e) => {
+        if (els.editingOppId.value.trim()) return;
         const removeBtn = e.target.closest('[data-remove-solution]');
         if (removeBtn) {
           e.stopPropagation();
@@ -6671,53 +6740,38 @@
         if (editId) {
           const existing = state.opportunities.find((o) => o.id === editId);
           if (existing) {
+            const newStartDate = els.oppStartDateInput.value;
+            const newCloseDate = els.oppCloseDateInput.value;
             const fieldChanges = [];
+
             if (existing.stage !== stage) fieldChanges.push(`Stage: ${existing.stage} → ${stage}`);
             if (existing.startMonth !== startMonth) fieldChanges.push(`Start Month: ${existing.startMonth} → ${startMonth}`);
             if (existing.closingMonth !== closingMonth) fieldChanges.push(`Closing Month: ${existing.closingMonth} → ${closingMonth}`);
-            if (existing.distributor !== distributorName) fieldChanges.push(`Distributor: ${existing.distributor} → ${distributorName}`);
-            if (existing.partner !== partnerName) fieldChanges.push(`Partner: ${existing.partner} → ${partnerName}`);
-            if (Number(existing.valueLakhs) !== Number(els.oppValueInput.value)) {
-              fieldChanges.push(`Value: ₹${existing.valueLakhs}L → ₹${els.oppValueInput.value}L`);
-            }
-            if (JSON.stringify(existing.solutions) !== JSON.stringify(checkedSolutions)) {
-              fieldChanges.push(`Products updated (${checkedSolutions.length} selected)`);
-            }
+            if (existing.startDate !== newStartDate) fieldChanges.push(`Start Date: ${existing.startDate} → ${newStartDate}`);
+            if (existing.closeDate !== newCloseDate) fieldChanges.push(`Close Date: ${existing.closeDate} → ${newCloseDate}`);
 
-            existing.partner = partnerName;
-            existing.distributor = distributorName;
-            existing.region = els.oppRegionInput.value;
-            existing.customer = els.oppCustomerInput.value.trim();
-            existing.city = els.oppCityInput.value.trim();
-            existing.partnerSales = els.oppPartnerSalesInput.value.trim();
-            existing.partnerPresales = els.oppPartnerPresalesInput.value.trim();
-            existing.netskopeSales = els.oppNetskopeSalesInput.value.trim();
-            existing.se = els.oppSeInput.value.trim();
-            existing.solutions = checkedSolutions;
+            // Strictly update ONLY Stage, Dates/Months, and append Dated Comment (all other core fields remain immutable)
             existing.stage = stage;
             existing.startMonth = startMonth;
             existing.closingMonth = closingMonth;
-            existing.activityType = activityType;
-            existing.startDate = els.oppStartDateInput.value;
-            existing.closeDate = els.oppCloseDateInput.value;
-            existing.valueLakhs = parseFloat(els.oppValueInput.value) || 0;
-            existing.users = parseInt(els.oppUsersInput.value, 10) || 100;
+            existing.startDate = newStartDate;
+            existing.closeDate = newCloseDate;
 
             existing.activities.unshift({
               timestamp: ts,
               commentDate: commentDate,
               author: actor,
               stageSnapshot: stage,
-              actionType: 'Opportunity Edited',
-              milestone: `Stage Comment & Deal Edit (${stage})`,
+              actionType: 'Stage / Date Update',
+              milestone: `Stage & Date Update (${stage})`,
               note: noteText,
-              changes: fieldChanges.length > 0 ? fieldChanges : ['Stage comment logged']
+              changes: fieldChanges.length > 0 ? fieldChanges : ['Dated stage comment added']
             });
 
             saveData();
             els.newOppModal.classList.add('hidden');
             renderAll();
-            showToast(`Updated & audited "${existing.customer}" (${existing.id})!`);
+            showToast(`Updated Stage/Dates & logged comment for "${existing.customer}"!`);
           }
           return;
         }
