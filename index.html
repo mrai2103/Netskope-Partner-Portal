@@ -12,6 +12,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- MODAL 5: Mandatory Password Gate for Partner & Distributor URLs (And Optional Admin Lock) -->
+  <div id="portalAuthModal" class="hidden fixed inset-0 z-[60] bg-[#0b132b]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-[#ff6b00]">
+      <div class="bg-[#0b132b] text-white px-6 py-5 border-b-2 border-[#ff6b00]">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-[#ff6b00] flex items-center justify-center font-extrabold text-white text-xl shadow-sm">
+            N
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#ff6b00] block">Netskope India Channel Hub</span>
+            <h2 id="authModalHeading" class="text-base sm:text-lg font-bold text-white leading-tight">Partner / Distributor Portal Login</h2>
+          </div>
+        </div>
+      </div>
+
+      <form id="portalAuthForm" class="p-6 space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500 font-medium">Assigned Workspace:</span>
+            <span id="authRolePill" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-orange-100 text-[#ff6b00]">Partner</span>
+          </div>
+          <div id="authOrgTitle" class="text-base font-extrabold text-[#0b132b]">Organization Name</div>
+          <p class="text-[11px] text-slate-500 pt-0.5">
+            This URL is strictly locked to your organization's associated opportunities. Switching to another Partner, Distributor, or Admin workspace is disabled.
+          </p>
+        </div>
+
+        <div>
+          <label for="portalPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">Enter Portal Access Password *</label>
+          <div class="relative">
+            <input
+              id="portalPasswordInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter your assigned portal password..."
+              class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/40 focus:border-[#ff6b00]"
+            />
+          </div>
+          <p id="portalAuthError" class="hidden text-xs text-rose-600 font-semibold mt-1.5">
+            Invalid password for this organization. Please check with your Netskope Channel / SE Admin.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-[#ff6b00] hover:bg-[#e65c00] text-white shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <i data-lucide="unlock" class="w-4 h-4"></i>
+          Unlock Workspace
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
     tailwind.config = {
       theme: {
@@ -875,7 +930,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'netskope_india_fy27_all_distis_portal_v6';
+      const STORAGE_KEY = 'netskope_india_fy27_secured_portal_v7';
       const ADMIN_PIN = '2026';
 
       const STAGES = [
@@ -4753,7 +4808,7 @@
   },
   {
     "id": "FY27-DEC-095",
-    "partner": "Emersion india",
+    "partner": "Emersion India",
     "distributor": "Inflow",
     "region": "North",
     "customer": "Newsnation",
@@ -5115,7 +5170,7 @@
   },
   {
     "id": "RAH-FY27-007",
-    "partner": "Cave infosystems",
+    "partner": "Caveo Infosystems",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "IFE",
@@ -5841,7 +5896,7 @@
   },
   {
     "id": "RAH-FY27-025",
-    "partner": "Caveo info system",
+    "partner": "Caveo Infosystems",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "International Facility Engineering",
@@ -5880,7 +5935,7 @@
   },
   {
     "id": "RAH-FY27-026",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Oberoi Realty",
@@ -5961,7 +6016,7 @@
   },
   {
     "id": "RAH-FY27-028",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Godrej Industries",
@@ -6002,7 +6057,7 @@
   },
   {
     "id": "RAH-FY27-029",
-    "partner": "Cyber PWN",
+    "partner": "CyberPawn",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Zee entertainment",
@@ -6122,7 +6177,7 @@
   },
   {
     "id": "RAH-FY27-032",
-    "partner": "Cyber PWN",
+    "partner": "CyberPawn",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Rambus",
@@ -6371,7 +6426,7 @@
   },
   {
     "id": "RAH-FY27-038",
-    "partner": "Fontier",
+    "partner": "Frontier Business Systems",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Experion global",
@@ -6531,7 +6586,7 @@
   },
   {
     "id": "RAH-FY27-042",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "CG Power",
@@ -6573,7 +6628,7 @@
   },
   {
     "id": "RAH-FY27-043",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Zee entertainment",
@@ -6691,7 +6746,7 @@
   },
   {
     "id": "RAH-FY27-046",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Wolkhardt",
@@ -6729,7 +6784,7 @@
   },
   {
     "id": "RAH-FY27-047",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "NEML",
@@ -6971,7 +7026,7 @@
   },
   {
     "id": "RAH-FY27-053",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Nayara Energy",
@@ -7013,7 +7068,7 @@
   },
   {
     "id": "RAH-FY27-054",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Rubicon",
@@ -7055,7 +7110,7 @@
   },
   {
     "id": "RAH-FY27-055",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "IKS Healthcare",
@@ -7094,7 +7149,7 @@
   },
   {
     "id": "RAH-FY27-056",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Bluestar",
@@ -7258,7 +7313,7 @@
   },
   {
     "id": "RAH-FY27-060",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Tata Motors",
@@ -7335,7 +7390,7 @@
   },
   {
     "id": "RAH-FY27-062",
-    "partner": "Fontier",
+    "partner": "Frontier Business Systems",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Experion global",
@@ -7541,7 +7596,7 @@
   },
   {
     "id": "RAH-FY27-067",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Vodafone",
@@ -7580,7 +7635,7 @@
   },
   {
     "id": "RAH-FY27-068",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Greaves Cotton",
@@ -7661,7 +7716,7 @@
   },
   {
     "id": "RAH-FY27-070",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Tata AMC",
@@ -7701,7 +7756,7 @@
   },
   {
     "id": "RAH-FY27-071",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Thermis Medicare",
@@ -7820,7 +7875,7 @@
   },
   {
     "id": "RAH-FY27-074",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "BSE",
@@ -7860,7 +7915,7 @@
   },
   {
     "id": "RAH-FY27-075",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "DCW",
@@ -8020,7 +8075,7 @@
   },
   {
     "id": "RAH-FY27-079",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Nilkamal",
@@ -8217,7 +8272,7 @@
   },
   {
     "id": "RAH-FY27-084",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Goldstar Jewellary",
@@ -8256,7 +8311,7 @@
   },
   {
     "id": "RAH-FY27-085",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "DreamSetGo [DSG]",
@@ -8416,7 +8471,7 @@
   },
   {
     "id": "RAH-FY27-089",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "West",
     "customer": "Mintifi",
@@ -8492,7 +8547,7 @@
   },
   {
     "id": "RAH-FY27-091",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "North",
     "customer": "Bikaji Sweets",
@@ -8532,7 +8587,7 @@
   },
   {
     "id": "RAH-FY27-092",
-    "partner": "~~",
+    "partner": "No Partner Involved",
     "distributor": "RAH Infotech",
     "region": "South",
     "customer": "Subex",
@@ -8909,7 +8964,7 @@
   },
   {
     "id": "IVAL-FY27-004",
-    "partner": "Quoinx",
+    "partner": "Quoinx Technologies",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "Viksit Capital",
@@ -9462,7 +9517,7 @@
   },
   {
     "id": "IVAL-FY27-013",
-    "partner": "TBH",
+    "partner": "No Partner Involved",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "Credila",
@@ -10132,7 +10187,7 @@
   },
   {
     "id": "IVAL-FY27-025",
-    "partner": "Emarson India",
+    "partner": "Emersion India",
     "distributor": "Inflow",
     "region": "North",
     "customer": "BillCut",
@@ -10567,7 +10622,7 @@
   },
   {
     "id": "IVAL-FY27-036",
-    "partner": "TBH",
+    "partner": "No Partner Involved",
     "distributor": "Ivalue",
     "region": "South",
     "customer": "Manipuram Home finance",
@@ -10684,7 +10739,7 @@
   },
   {
     "id": "IVAL-FY27-038",
-    "partner": "Frontier Business Systems Pvt Ltd",
+    "partner": "Frontier Business Systems",
     "distributor": "Ivalue",
     "region": "South",
     "customer": "Digital Connexion",
@@ -10723,7 +10778,7 @@
   },
   {
     "id": "IVAL-FY27-039",
-    "partner": "Netlogic",
+    "partner": "NetLogic Solutions",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "Corona Remedies",
@@ -11079,7 +11134,7 @@
   },
   {
     "id": "IVAL-FY27-044",
-    "partner": "Netlogic Solutions Pvt. Ltd.",
+    "partner": "NetLogic Solutions",
     "distributor": "Ivalue",
     "region": "South",
     "customer": "Hema's Enterprises Pvt Ltd",
@@ -11120,7 +11175,7 @@
   },
   {
     "id": "IVAL-FY27-045",
-    "partner": "TBA",
+    "partner": "No Partner Involved",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "Axis Bank",
@@ -11158,7 +11213,7 @@
   },
   {
     "id": "IVAL-FY27-046",
-    "partner": "TBA",
+    "partner": "No Partner Involved",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "Cipla",
@@ -11296,7 +11351,7 @@
   },
   {
     "id": "IVAL-FY27-049",
-    "partner": "TBA",
+    "partner": "No Partner Involved",
     "distributor": "Ivalue",
     "region": "West",
     "customer": "BQube Global",
@@ -11616,7 +11671,7 @@
   },
   {
     "id": "IVAL-FY27-057",
-    "partner": "Netlogic",
+    "partner": "NetLogic Solutions",
     "distributor": "Inflow",
     "region": "West",
     "customer": "HighVoltage",
@@ -11854,18 +11909,104 @@
         );
       }
 
-      // Parse URL Query Params on Load
+      // Deterministic Password Generator for every Partner & Distributor
+      const EXPLICIT_PASSWORDS = {
+        'distributor:inflow': 'Inflow@NS2026',
+        'distributor:rah infotech': 'RAH@NS2026',
+        'distributor:ivalue': 'Ivalue@NS2026',
+        'partner:protechmanize': 'Protech@NS2026',
+        'partner:essenvison': 'Essen@NS2026',
+        'partner:teams computer': 'Teams@NS2026',
+        'partner:xploreteq': 'Xplore@NS2026'
+      };
+
+      function getOrgPassword(roleType, orgName) {
+        if (roleType === 'admin') return ADMIN_PIN;
+        const key = `${roleType.toLowerCase()}:${(orgName || '').trim().toLowerCase()}`;
+        if (EXPLICIT_PASSWORDS[key]) return EXPLICIT_PASSWORDS[key];
+        const cleanSlug = (orgName || 'Partner').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8) || 'Partner';
+        const capSlug = cleanSlug.charAt(0).toUpperCase() + cleanSlug.slice(1).toLowerCase();
+        return `${capSlug}@NS2026`;
+      }
+
+      function normalizeEntityKey(str) {
+        return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+
+      function entitiesMatch(a, b) {
+        const na = normalizeEntityKey(a);
+        const nb = normalizeEntityKey(b);
+        if (!na || !nb) return false;
+        if (na === nb) return true;
+        // Handle minor spelling variations (e.g. Essenvison/Essenvision, Teams Computer/Team Computers, i-Value/Ivalue, RAH/RAH Infotech)
+        if (na.length >= 5 && nb.length >= 5 && (na.includes(nb) || nb.includes(na))) return true;
+        return false;
+      }
+
+      function getAuthSessionKey(roleType, orgName) {
+        return `ns_portal_auth_${roleType}_${normalizeEntityKey(orgName)}`;
+      }
+
+      function enforcePortalPasswordGate() {
+        const authModal = document.getElementById('portalAuthModal');
+        const authForm = document.getElementById('portalAuthForm');
+        const authHeading = document.getElementById('authModalHeading');
+        const authRolePill = document.getElementById('authRolePill');
+        const authOrgTitle = document.getElementById('authOrgTitle');
+        const pwdInput = document.getElementById('portalPasswordInput');
+        const errEl = document.getElementById('portalAuthError');
+
+        const { roleType, orgName } = state.session;
+        if (roleType === 'admin') {
+          authModal.classList.add('hidden');
+          return;
+        }
+
+        const alreadyAuthed = sessionStorage.getItem(getAuthSessionKey(roleType, orgName)) === '1';
+        if (alreadyAuthed) {
+          authModal.classList.add('hidden');
+          return;
+        }
+
+        authHeading.textContent = `${roleType === 'distributor' ? 'Distributor' : 'Partner'} Portal Login`;
+        authRolePill.textContent = roleType === 'distributor' ? 'Distributor Workspace' : 'Partner Workspace';
+        authOrgTitle.textContent = orgName;
+        pwdInput.value = '';
+        errEl.classList.add('hidden');
+        authModal.classList.remove('hidden');
+
+        authForm.onsubmit = function (e) {
+          e.preventDefault();
+          const entered = pwdInput.value.trim();
+          const expected = getOrgPassword(roleType, orgName);
+          if (entered === expected) {
+            sessionStorage.setItem(getAuthSessionKey(roleType, orgName), '1');
+            authModal.classList.add('hidden');
+            renderAll();
+            showToast(`Authenticated as ${orgName}`);
+          } else {
+            errEl.classList.remove('hidden');
+            pwdInput.focus();
+          }
+        };
+      }
+
+      // Parse URL Query Params (and Hash Fallback) on Load
       function applyUrlScopeParams() {
         try {
-          const params = new URLSearchParams(window.location.search);
-          const role = (params.get('role') || '').toLowerCase();
+          let searchStr = window.location.search;
+          if (!searchStr && window.location.hash && window.location.hash.includes('?')) {
+            searchStr = window.location.hash.slice(window.location.hash.indexOf('?'));
+          }
+          const params = new URLSearchParams(searchStr);
+          const role = (params.get('role') || '').trim().toLowerCase();
           const org = (params.get('org') || '').trim();
 
           if (role === 'partner' && org) {
-            const matchedPartner = getAllPartners().find((p) => p.toLowerCase() === org.toLowerCase()) || org;
+            const matchedPartner = getAllPartners().find((p) => entitiesMatch(p, org)) || org;
             state.session = { roleType: 'partner', orgName: matchedPartner };
           } else if (role === 'distributor' && org) {
-            const matchedDisti = getAllDistributors().find((d) => d.toLowerCase() === org.toLowerCase()) || org;
+            const matchedDisti = getAllDistributors().find((d) => entitiesMatch(d, org)) || org;
             state.session = { roleType: 'distributor', orgName: matchedDisti };
           } else {
             state.session = { roleType: 'admin', orgName: 'Channel / SE Admin' };
@@ -12194,13 +12335,13 @@
         const { roleType, orgName } = state.session;
 
         return state.opportunities.filter((opp) => {
-          // 1. STRICT SCOPED ISOLATION GATE
+          // 1. STRICT SCOPED ISOLATION GATE (Matches all opportunities associated with this Partner or Distributor)
           if (roleType === 'partner') {
-            if ((opp.partner || '').toLowerCase() !== orgName.toLowerCase()) {
+            if (!entitiesMatch(opp.partner, orgName)) {
               return false;
             }
           } else if (roleType === 'distributor') {
-            if ((opp.distributor || '').toLowerCase() !== orgName.toLowerCase()) {
+            if (!entitiesMatch(opp.distributor, orgName)) {
               return false;
             }
           }
@@ -13139,15 +13280,25 @@
         els.partnerShareLinksList.innerHTML = partners
           .map((p) => {
             const link = `${baseUrl}?role=partner&org=${encodeURIComponent(p)}`;
+            const pwd = getOrgPassword('partner', p);
+            const dealCount = state.opportunities.filter((o) => entitiesMatch(o.partner, p)).length;
+            const shareBundle = `Netskope Partner Portal (${p})\nURL: ${link}\nPassword: ${pwd}`;
             return `
               <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs font-bold text-slate-900">${escapeHtml(p)} <span class="text-[10px] font-semibold text-[#ff6b00] ml-1">(Locked Partner View — Login Switch Disabled)</span></div>
-                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(p)}</span>
+                    <span class="text-[10px] font-semibold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">${dealCount} deals</span>
+                    <span class="text-[10px] font-mono font-bold bg-orange-50 text-[#ff6b00] px-2 py-0.5 rounded border border-orange-200">Password: ${escapeHtml(pwd)}</span>
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-500 truncate mt-0.5">${escapeHtml(link)}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 rounded-lg transition cursor-pointer">
-                    Copy Link
+                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition cursor-pointer">
+                    Copy URL
+                  </button>
+                  <button type="button" data-copy-link="${escapeHtml(shareBundle)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-orange-50 hover:bg-[#ff6b00] text-[#ff6b00] hover:text-white border border-orange-200 rounded-lg transition cursor-pointer">
+                    Copy URL + Password
                   </button>
                 </div>
               </div>
@@ -13158,15 +13309,25 @@
         els.distributorShareLinksList.innerHTML = distis
           .map((d) => {
             const link = `${baseUrl}?role=distributor&org=${encodeURIComponent(d)}`;
+            const pwd = getOrgPassword('distributor', d);
+            const dealCount = state.opportunities.filter((o) => entitiesMatch(o.distributor, d)).length;
+            const shareBundle = `Netskope Distributor Portal (${d})\nURL: ${link}\nPassword: ${pwd}`;
             return `
               <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="min-w-0 flex-1">
-                  <div class="text-xs font-bold text-slate-900">${escapeHtml(d)} <span class="text-[10px] font-semibold text-sky-700 ml-1">(Locked Distributor View — Login Switch Disabled)</span></div>
-                  <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(link)}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(d)}</span>
+                    <span class="text-[10px] font-semibold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">${dealCount} deals</span>
+                    <span class="text-[10px] font-mono font-bold bg-sky-50 text-sky-800 px-2 py-0.5 rounded border border-sky-200">Password: ${escapeHtml(pwd)}</span>
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-500 truncate mt-0.5">${escapeHtml(link)}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 rounded-lg transition cursor-pointer">
-                    Copy Link
+                  <button type="button" data-copy-link="${escapeHtml(link)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition cursor-pointer">
+                    Copy URL
+                  </button>
+                  <button type="button" data-copy-link="${escapeHtml(shareBundle)}" class="px-2.5 py-1.5 text-[11px] font-semibold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 rounded-lg transition cursor-pointer">
+                    Copy URL + Password
                   </button>
                 </div>
               </div>
@@ -13676,6 +13837,7 @@
       initNetskopeProductsUI();
       loadData();
       applyUrlScopeParams();
+      enforcePortalPasswordGate();
       renderAll();
       if (window.lucide) window.lucide.createIcons();
     })();
